@@ -1,0 +1,156 @@
+<script setup lang="ts">
+import {ref,computed,onMounted} from 'vue'
+import {ChevronLeft,ChevronRight,Plus,Package,Search,SlidersHorizontal} from '@lucide/vue'
+import type {StockData,Item} from './stock'
+import {formatTR} from './products'
+import {api} from './api'
+import {type Catalog,type Product,tracking,statuses,matches} from './products'
+import Imports from './Imports.vue'
+import TableImport from './TableImport.vue'
+import ProductEditor from './ProductEditor.vue'
+import ProductDetail from './ProductDetail.vue'
+
+const props=defineProps<{path:string,title:string,initial?:number,adding?:boolean}>()
+const emit=defineEmits(['close'])
+const catalog=ref<Catalog>(),product=ref<Product>(),editor=ref(false),busy=ref(false)
+const importing=ref(false),table=ref(false)
+async function imported(count:number){
+  table.value=false
+  category.value=0
+  query.value=state.value=filter.value=''
+  await load()
+  info.value=count+' ürün taslağı oluşturuldu.'
+}
+async function fromReview(id:number){importing.value=false;await load();await load(id)}
+const detail=ref<InstanceType<typeof ProductDetail>>()
+const info=ref(''),error=ref(''),query=ref(''),state=ref(''),filter=ref(''),min=ref(''),max=ref('')
+const category=ref(0)
+const quantities=ref(new Map<number,Item>())
+async function loadQuantities(){
+  try{
+    const stock:StockData=await api(props.path.slice(0,-9)+'/stock')
+    quantities.value=new Map(stock.products.map(p=>[p.id,p]))
+  }catch{quantities.value.clear()}
+}
+function available(id:number){
+  const item=quantities.value.get(id)
+  return item?formatTR(item.totals.available)+' '+item.unit:''
+}
+const fields=computed(()=>[...new Map((catalog.value?.items||[]).flatMap(p=>p.attributes)
+  .filter(f=>['integer','quantity','decimal'].includes(f.type)).map(f=>[f.key+'|'+(f.unit||''),f])).entries()])
+const visible=computed(()=>{
+  const [key,unit]=filter.value.split('|')
+  const search=query.value.trim().toLocaleLowerCase('tr')
+  return catalog.value?.items.filter(p=>
+    (!category.value||p.category_id===category.value)&&(state.value?p.status===state.value:p.status!=='archived')&&
+    (!key||p.attributes.some(f=>matches(f,key,unit,min.value,max.value)))&&
+    [p.code,p.name,p.brand,p.model,p.manufacturer,p.mpn,p.barcode,...p.tags,catalog.value?.categories.find(c=>c.id===p.category_id)?.path]
+      .join(' ').toLocaleLowerCase('tr').includes(search)
+  )||[]
+})
+function back(){
+  info.value=error.value=''
+  if(table.value)table.value=false
+  else if(importing.value)importing.value=false
+  else if(editor.value)editor.value=false
+  else if(product.value){product.value=undefined;void load()}
+  else emit('close')
+}
+async function load(id?:number){
+  busy.value=true;error.value=''
+  try{
+    if(id)product.value=await api(props.path+'/'+id)
+    else catalog.value=await api(props.path)
+  }catch(e){error.value=(e as Error).message}
+  finally{busy.value=false}
+}
+onMounted(async()=>{
+  await load()
+  if(!catalog.value)return
+  void loadQuantities()
+  if(props.initial)await load(props.initial)
+  else if(props.adding&&catalog.value.create&&catalog.value.categories.length)editor.value=true
+})
+let lastBody='',requestId=''
+async function save(action:string,data:Record<string,unknown>){
+  if(busy.value)return
+  const path=props.path+(product.value?'/'+product.value.id:'')
+  const body={action,version:product.value?.version,...data}
+  const signature=path+JSON.stringify(body)
+  if(signature!==lastBody){lastBody=signature;requestId=crypto.randomUUID()}
+  busy.value=true;info.value=error.value=''
+  try{
+    const result=await api(path,product.value?'PATCH':'POST',{...body,request_id:requestId})
+    lastBody=''
+    editor.value=false
+    detail.value?.reset()
+    void loadQuantities()
+    catalog.value=await api(props.path)
+    product.value=await api(props.path+'/'+result.id)
+    info.value='Kayıt tamamlandı.'
+  }catch(e){error.value=(e as Error).message}
+  finally{busy.value=false}
+}
+</script>
+<template>
+<div class="identity products">
+  <button class="back" :disabled="busy" @click="back"><ChevronLeft :size="18"/>{{table||importing?'Ürünler':editor?'Vazgeç':product?'Ürünler':'Envanterler'}}</button>
+  <p class="mb-3">{{title}}</p>
+  <p role="alert" v-if="error">{{error}}</p>
+  <p role="status" v-if="info">{{info}}</p>
+  <template v-if="catalog">
+    <TableImport v-if="table" :path="path.slice(0,-9)+'/table-import'" :catalog="catalog" @busy="busy=$event" @done="imported"/>
+    <Imports v-else-if="importing" :path="path" :catalog="catalog" @open="fromReview" @close="back"/>
+    <ProductEditor v-else-if="editor" :catalog="catalog" :product="product" :busy="busy" @cancel="back" @save="save('save',$event)"/>
+    <ProductDetail v-else-if="product" :available="available(product.id)" :base="path.slice(0,-9)" ref="detail" :catalog="catalog" :p="product" :busy="busy" @save="save" @edit="editor=true;info=error=''"/>
+    <template v-else>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h1>Ürünler</h1>
+        <button v-if="catalog.create" :disabled="busy||!catalog.categories.length" @click="table=true;info=error=''">Tablodan içe aktar</button>
+        <button v-if="catalog.ai" @click="importing=true;info=error=''">AI Import</button><button v-if="catalog.create" class="primary" :disabled="busy||!catalog.categories.length" @click="editor=true;info=error=''"><Plus :size="17"/>Yeni ürün</button>
+      </div>
+      <p v-if="catalog.create&&!catalog.categories.length">Önce Depolama bölümünde bir kategori oluşturun veya kategori erişimi isteyin.</p>
+      <label class="flex items-center gap-2"><Search :size="18"/><input type="search" placeholder="Ad, kod, model, barkod veya etiket" aria-label="Ürün ara" v-model="query"></label>
+      <div class="chips" v-if="catalog.categories.length">
+        <button :aria-pressed="!category" @click="category=0">Tümü</button>
+        <button v-for="c in catalog.categories" :key="c.id" :aria-pressed="category===c.id" @click="category=c.id">{{c.path}}</button>
+      </div>
+      <details>
+        <summary><SlidersHorizontal :size="18"/>Filtreler · {{visible.length}} ürün</summary>
+        <div class="grid gap-2 sm:grid-cols-2">
+          <label>Kayıt durumu<select v-model="state"><option value="">Arşiv dışı</option><option v-for="(label,k) in statuses" :key="k" :value="k">{{label}}</option></select></label>
+          <label>Teknik alan<select v-model="filter"><option value="">Tümü</option><option v-for="[k,f] in fields" :value="k" :key="k">{{f.label}} {{f.unit}}</option></select></label>
+          <template v-if="filter"><label>En az<input inputmode="decimal" v-model="min"></label><label>En çok<input inputmode="decimal" v-model="max"></label></template>
+        </div>
+        <button @click="query=state=filter=min=max=''">Filtreleri temizle</button>
+      </details>
+      <p v-if="!visible.length">Bu görünümde ürün yok.</p>
+      <button v-for="p in visible" :key="p.id" class="product-row" @click="load(p.id)" :disabled="busy">
+        <span v-if="p.cover" class="thumb"><img loading="lazy" :src="path.slice(0,-9)+'/media/product/'+p.id+'/'+p.cover?.id+'/256'" alt=""><small v-if="p.cover?.ai">AI temsili</small></span>
+        <Package v-else class="shrink-0" :size="22"/>
+        <div class="min-w-0 flex-1"><small>{{p.code}} · {{tracking[p.tracking]}}</small><strong class="block">{{p.name}}</strong><small>{{p.brand}} {{p.model}}</small></div>
+        <small>{{statuses[p.status]}}<b v-if="available(p.id)" class="stock-pill">Stok {{available(p.id)}}</b></small><ChevronRight :size="16" class="shrink-0"/>
+      </button>
+    </template>
+    <p v-if="editor&&error" role="alert">{{error}}</p>
+  </template>
+</div>
+</template>
+<style scoped>
+.products{overflow-wrap:anywhere}
+.stock-pill{display:block;border-radius:9px;background:var(--soft);color:var(--fg);padding:4px;margin-top:4px;max-width:110px}
+.products .back{border:0;padding:0}
+.products .product-row{width:100%;text-align:left;padding:14px 10px;border:1px solid var(--edge);border-radius:16px;margin:10px 0;background:var(--card);box-shadow:0 5px 16px #0c5b8d10}
+.products :deep(small){font-size:13px;font-weight:400;color:var(--muted)}
+.products :deep(h2){font-weight:600}
+.products :deep(.record){padding:16px;background:var(--bg);margin-top:12px;border-radius:14px}
+.products :deep(dl){display:grid;grid-template-columns:1fr 2fr;gap:8px 16px;padding:16px 0}
+.products :deep(dt){color:var(--muted)}
+.products :deep(textarea){display:block;margin:6px 0;width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;font-weight:400}
+.products :deep(select),.products :deep(input){max-width:100%;min-width:0}
+.products :deep(.field-panel){padding:12px;background:var(--bg);border-radius:12px}
+.products :deep(.filepick){display:flex;align-items:center;gap:8px;cursor:pointer}
+.products :deep(input[type=file]){height:1px!important;min-height:1px!important;width:1px!important}
+.products :deep([role=alert]){padding:10px;border-left:4px solid #ef5350;background:var(--bg)}
+@media(max-width:440px){.products :deep(button){padding:8px;font-size:13px;gap:5px}}
+</style>

@@ -1,0 +1,8 @@
+# Mimari kararlar
+Laravel/PHP 8.3+ (hosting ve seçilen Laravel sürümüne koşullu), Vue 3, TypeScript, Tailwind, Vite, MySQL 8 veya uyumlu MariaDB, Eloquent, REST, PWA manifest/service worker. Chart.js, Lucide, Poppins, ZXing, QR kütüphanesi, PhpSpreadsheet, Dompdf, Intervention Image, Composer/npm, Pest veya PHPUnit ve Playwright önerilen araçlardır; sürümler doğrulanacak. Modüler monolit; ayrı domain servisleri, controller/policy, job ve storage adaptörleri. Tek DB, workspace/inventory izolasyonu. Aynı origin oturum çerezi ve CSRF önerilir; kesin auth tasarımı uygulama öncesi doğrulanır.
+
+Roller: Super Admin sistem; Admin kendi envanteri; Operator izinli ekleme/düzenleme/giriş/çıkış/transfer/sarf/sayım; Viewer yalnız arama, fotoğraf, teknik bilgi, miktar, konum, QR okuma. Silme, düzeltme, kategori/konum, kullanıcı, fiyat, backup yöneticiye; AI/rapor/export operatöre açık izinle. Özel yetkiler envanter, konum, kategori, işlem ve alan kapsamlı. Varsayılan deny. Yönetici kullanıcı oluşturma, aktif/pasif, rol, parola reset, son giriş, oturum sonlandırma, geçmiş ve kilitleme. PIN/2FA güvenli tasarlanır; PIN sunucu yetkisini atlamaz.
+
+Git: main kararlı, develop aktif, feature/*, fix/*, release/*, hotfix/*. SemVer. Local/testing/staging/production ayrımı. CI test ve bağımlılık taraması; production deploy otomatik yetkisiz yapılmaz. Gerçek veri staging'e taşınmaz.
+
+Önerilen dizin (iskelet henüz yok): app/Domain/{Identity,Inventory,Catalog,Storage,Stock,Projects,Loans,Media,AI,Reports,Backup}, app/Http, database/migrations, resources/js, resources/css, routes, tests/{Unit,Feature}, public, storage (private), docs, assets, schemas. Laravel konvansiyonlarına göre Codex netleştirir.

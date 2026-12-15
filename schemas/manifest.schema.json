@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "manifest draft",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0-draft"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(?:(?:product|sources)\\.json|images/[A-Za-z0-9_-]{1,100}\\.(?:jpg|jpeg|png|webp)|documents/[A-Za-z0-9_-]{1,100}\\.pdf)$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      },
+      "minItems": 2,
+      "maxItems": 34
+    }
+  },
+  "required": [
+    "schema_version",
+    "files"
+  ]
+}

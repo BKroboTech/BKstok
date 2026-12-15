@@ -1,0 +1,5 @@
+* text=auto
+*.png binary
+*.ico binary
+*.webp binary
+*.md text eol=lf

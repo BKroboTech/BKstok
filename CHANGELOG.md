@@ -1,0 +1,42 @@
+# Değişiklik geçmişi
+## [0.28.0] · Ön sürüm — 2026-12-15
+- Üç dilde tanıtım, örnek atölye, kurulum ve güvenlik rehberleri eklendi.
+- BKstok simgesi ve menü yazısı BKmail ve BKtiroid renkleriyle yenilendi. Poppins ExtraBold harfleri, SVG ana dosya ve küçük boyutlara özel favicon eklendi.
+- Cihaz güveni isteğe bağlıdır. Güvenilmeyen yeni açılışlarda parola, aynı sekmede yenilemede sunucu doğrulaması gerekir. Hesap sahibi cihazı, yönetici yalnız envanter erişimini kaldırabilir. [Kurulum ve sınırlar](docs/IDENTITY.md)
+- v0.26 yerel sistem yedeğine --pre-update seçeneği eklendi. Son beş güncelleme öncesi arşivin SHA-256 özetleri kontrol edilir. Eski arşivler korunur.
+- v0.26 medya ve .bkstok yüklemeleri için yerel ClamAV kontrolü eklendi. Hazırlık ve yayın ortamlarında tarayıcı yoksa yükleme durur.
+- v0.26 tam sistem kurtarma testi yabancı anahtar denetimi kapalı hedefin reddini, kurtarma kaydının arşivle eşleşmesini ve konum hiyerarşisini doğruluyor.
+- v0.26 yalıtılmış geri yükleme denemesi, arşivde bulunmayan stok konumlarını, ürünle eşleşmeyen cihazları ve negatif stok miktarlarını reddeder.
+- v0.26 yayın denetiminde uygulama anahtarı ve HTTPS adresi kontrolleri güçlendirildi. [68 maddenin öncelik sırası](docs/PRIORITIES_026.md)
+- v0.25 ana sayfa stok özeti, aylık hareket sayıları, sentetik performans karşılaştırması ve bkstok:preflight komutu eklendi. [Yayın değerlendirmesi](docs/RELEASE_025.md)
+- v0.24 arka plandan dönüşte oturum ve üyelik kontrolü, kurtarma kodlarının gizlenmesi ve mobil görünüm testleri eklendi. [Cihaz kabulü](docs/PWA.md)
+- v0.23 ürün paketine seçili görsel veya PDF ekleme, onaylı taslağa ek aktarımı, eşleşen kaynakları koruma ve birebir görsel eşleşmesi eklendi. [Kapsam](docs/AI_PACKAGE.md)
+- v0.22 otomatik yedek duraklatma, alan eşiği, süre takibi ve yönetici raporuna yedek uyarıları eklendi. [Kapsam ve geçiş](docs/REPORTS_VAULT.md)
+
+- v0.21 tüm çalışma alanları için yerel şifreli sistem veri arşivi, boş MariaDB hedefine dönüş ve medya doğrulaması eklendi. [Kapsam ve işletim](docs/SYSTEM_RECOVERY.md)
+- v0.20 tek kullanımlık 2FA kurtarma kodları, yeni cihaz doğrulaması, oturum iptali ve hesap olayları eklendi. [Geçiş ve kullanım](docs/IDENTITY.md)
+- v0.19 [255 gereksinimin kabul değerlendirmesi](docs/AUDIT_019.md) ve öncelik sırası eklendi. Uygulama davranışı değişmedi.
+- v0.18 yerel envanter yedekleri için isteğe bağlı zamanlama, yalıtılmış doğrulama ve saklama tarihi eklendi. [Kurulum ve sınırlar](docs/REPORTS_VAULT.md)
+- v0.17 AI destekli katalog önizlemesi ve WebP indirme eklendi. OCR ve teknik araştırma yanıtlarının doğrulaması sıkılaştırıldı. [Kapsam ve migration](docs/AI_API.md)
+- v0.16 panodan görsel seçimi, yöneticilere özel TXT ve STEP belgeleri, envanter içi kopya sayısı ve şifreli medya ZIP aktarımı eklendi. [Kapsam](docs/MEDIA.md)
+- v0.15 üyelik yetki matrisi, kişisel giriş geçmişi ve envantere özel güvenlik olayları eklendi. [Kapsam ve sınırlar](docs/IDENTITY.md)
+- v0.14 CSV, JSON ve XLSX ürün taslakları için sütun eşleştirme, hata listesi, tekrar kontrolü ve onaylı toplu kayıt eklendi. [Kullanım ve kapsam](docs/TABLE_IMPORT.md)
+- v0.13 satın alma belgesi bağlantısı, eski arşiv uyumluluğu, yedek kapasitesi ve kayıp dosya uyarıları eklendi. Dolu kutu ve alım girişleri birlikte sınandı. [255 gereksinim karşılaştırması](docs/AUDIT_013.md) güncellendi.
+- v0.12.1 panelde kart ve liste seçimi, konum ve durum filtreleri, sayfalama ve klavye kısayolu eklendi. Yan menü, mobil menü, formlar ve rapor baskı görünümü güncellendi.
+- v0.12 envanter paneli, daraltılabilir yan menü, mobil alt menü, stok özeti, hareket grafiği, konum kısayolları, daraltılabilir depolama ağacı, kategori filtreleri, ürün önizlemeleri ve ürün galerisi eklendi. Açık tema yüzey renkleri düzeltildi.
+- v0.11.1 kapsamında v0.5–v0.11 çalışmaları yerel Git kaydında birleştirildi. Uygulama davranışı ve veritabanı şeması bu adımda değişmedi.
+- v0.11 PWA manifesti, kurulum düğmesi, çevrimdışı uyarı, mobil güvenli alanlar, sekmeler arası çıkış ve yerel kabul testleri eklendi.
+- v0.10 görev bazlı AI ayarları, kapalı OpenAI ve Ollama bağlantıları, açık onay, kota, kullanım geçmişi ve AI Import incelemesi eklendi. Testler sahte yanıtlarla yapıldı.
+- v0.9 kategori raporu, para birimine göre son fiyat değerlemesi, CSV/XLSX/JSON çıktıları, şifreli yerel envanter yedeği, yalıtılmış deneme ve denetim geçmişi eklendi.
+- v0.8 proje rezervasyonu, sarf ve iptal, ödünç, kısmi veya tam iade, gecikme uyarıları, bakım ve kalibrasyon kayıtları eklendi.
+- v0.7 çalışma sürümünde tek ürünlü .bkstok okuma ve yazma, kaynak inceleme, eşleşme uyarısı ve açık onayla ayrı taslak oluşturma eklendi.
+- v0.6.0 çalışma sürümüne ürün, cihaz ve konum medyası, özel orijinal, WebP türevleri, ana görsel, sürüm, SHA-256 kontrolü ve PDF önizleme ekranı eklendi. Açık sınırlar docs/MEDIA.md içinde.
+- v0.5.0 stok bakiyeleri, toplu transfer, eşikler, ihtiyaç listesi, sayım onayı, ters kayıt ve eş zamanlı çıkış testi eklendi.
+- Satın alma ve sayısal teknik alanlarda Türkçe biçim ve gereksiz kesir sıfırlarını gizleme eklendi. Adet ve bireysel takip formlarında kesirli miktar engellendi. Veritabanı hassasiyeti korundu.
+- v0.4.0 ürün kartları, cihaz kimlikleri, yerel QR, teknik alanlar ve filtreler, satın alma geçmişi, dört basamaklı ondalık kontrolleri ve sekmeli ürün ekranı eklendi.
+- v0.3.0 için konum ve kategori ağaçları, kutu taşıma, kayıt izinleri, kategori birleştirme, devralınan teknik alanlar, şablon aktarımı ve yönetim ekranları eklendi.
+- v0.2.0 için envanter bazlı yönetim paneli, rol ve işlem izinleri, üyelik geçmişi, parola sıfırlama, cihaz oturumları, PIN ve TOTP eklendi.
+- v0.1.0 altyapısında Laravel/Vue, tenant üyelikleri, oturum, izleyici yazma engeli, açık/koyu/sistem tema seçimi ve CI eklendi.
+- Aşama 0 için Git dışlama kuralları genişletildi. Yerel MariaDB ve Composer doğrulaması, açık kararlar, v0.1.0 önerisi ve 255 gereksinimin test planı eklendi.
+- Gereksinimler, mimari kararlar, görsel referanslar ve geliştirme başlangıç paketi.
+- Başlangıç paketi sonrasında yerel migration ve testler çalıştırıldı. Canlı kurulum yapılmadı.

@@ -1,0 +1,60 @@
+name: Foundation
+on:
+  pull_request:
+  push:
+    branches: [develop, main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      db:
+        image: mariadb:11.4.14
+        env:
+          MARIADB_RANDOM_ROOT_PASSWORD: "yes"
+          MARIADB_DATABASE: bkstok_test
+          MARIADB_USER: fixture
+          MARIADB_PASSWORD: fixture-ci-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=15
+    env:
+      DB_CONNECTION: mysql
+      DB_HOST: 127.0.0.1
+      DB_DATABASE: bkstok_test
+      DB_USERNAME: fixture
+      DB_PASSWORD: fixture-ci-only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, pdo_sqlite, mbstring, intl, zip, bcmath, gd, exif, sodium
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - run: |
+          mkdir -p storage/framework/{cache/data,sessions,views} storage/logs
+          cp .env.example .env
+          composer validate --strict
+          composer install --no-interaction --prefer-dist
+          composer audit
+          php artisan key:generate
+          php artisan migrate --env=testing
+          php artisan migrate:rollback --env=testing
+          php artisan migrate --env=testing
+          php vendor/bin/phpunit
+      - run: |
+          npm ci --ignore-scripts
+          npm audit
+          npm run check
+          npm run build
+          npx playwright install --with-deps chromium
+          npx playwright test --workers=1

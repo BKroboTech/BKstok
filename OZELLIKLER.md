@@ -1,0 +1,28 @@
+<p align="center"><img src="public/icons/icon-192.png" width="90" alt="BKstok"></p>
+<h1 align="center">Özellikler</h1>
+<p align="center"><a href="README.md">Ana sayfa</a> · <a href="TANITIM.md">Atölye örneği</a> · <a href="KURULUM.md">Kurulum</a></p>
+
+## Günlük kullanım
+
+| İhtiyacınız | BKstok'ta nasıl yapılır? | Ayrıntı |
+|---|---|---|
+| Gerçek ve deneme kayıtlarını ayırmak | Üye olduğunuz envanteri seçin. Rol ve izinler envantere göre değişir. | [Hesaplar](docs/IDENTITY.md) |
+| Aynı modelin yerini bulmak | Kategoriyi, teknik alanları ve iç içe konumları tanımlayın. | [Depolama](docs/STORAGE_CATALOG.md) |
+| Tek cihazı izlemek | Ürün kartında model, barkod ve cihaz kimliğiyle çalışın. | [Ürünler](docs/PRODUCTS.md) |
+| Birden fazla ürün girmek | Tablodan gelen satırları taslak olarak gözden geçirin. | [İçe aktarma](docs/TABLE_IMPORT.md) |
+| Miktar farkını açıklamak | Giriş, çıkış, transfer ve iade hareketlerini inceleyin. Hatalı işlemi ters hareketle düzeltin. | [Stok](docs/STOCK.md) |
+| İş için parça ayırmak | Projeye ayrılan miktarı serbest stoktan ayrı izleyin. | [Projeler](docs/PROJECTS.md) |
+| Değeri hesaplamak | Son birim fiyatı sahip olunan miktarla çarpın. Fiyatsız ürünler ayrı sayılır. Kur dönüşümü yapılmaz. | [Raporlar](docs/REPORTS_VAULT.md) |
+
+## Erişim ve kurtarma
+
+- **Yönetici** üyelikleri yönetir. **Operatör** verilen kapsamda işlem yapar. **Görüntüleyici** kayıtları değiştiremez.
+- İki adımlı doğrulama ve kurtarma kodlarını hazırlayın. Ortak bilgisayarda cihaz güvenini açmayın. Güvenilen tarayıcı profilini kullanan biri hesabınıza erişebilir.
+- Şifreli yedekle anahtarı ayrı saklayın. [Geri yüklemeyi](docs/SYSTEM_RECOVERY.md) yalıtılmış ortamda sınayın.
+
+## Bu sürümün sınırları
+
+- CSV, XLSX ve JSON çıktıları desteklenir. PDF için tarayıcının yazdırma penceresini kullanın.
+- Medya için çalışan bir [dosya tarayıcısı](docs/MEDIA.md) gerekir. Kontrol başarısız olursa yüklemeyi zorlamayın.
+- [AI paketleri](docs/AI_PACKAGE.md) taslak olarak incelenir. Harici hizmetler ve otomatik uzak yedekleme temel kurulumun parçası değildir.
+- [Gereksinim tablosu](docs/TRACEABILITY.md) planlanan işleri de içerir. Bu sayfadaki kapsam v0.28.0 ön sürümüne aittir.

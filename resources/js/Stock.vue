@@ -1,0 +1,163 @@
+<script setup lang="ts">
+import {computed,onMounted,ref} from 'vue'
+import {ChevronLeft,ArrowRightLeft,RefreshCw,Search,ShoppingCart,Box} from '@lucide/vue'
+import {api} from './api'
+import {formatTR as fmt,decimal} from './products'
+import {code,levels,labels,states,ruleLabels,type Line,type StockData,type Item} from './stock'
+import Assignments from './Assignments.vue'
+import StockEntry from './StockEntry.vue'
+const props=defineProps<{path:string,title:string}>()
+const emit=defineEmits(['close'])
+const data=ref<StockData>(),selected=ref<number>(),query=ref(''),tab=ref('Bakiyeler')
+const item=computed(()=>data.value?.products.find(p=>p.id===selected.value))
+const busy=ref(false),alert=ref(''),success=ref(''),queue=ref<Line[]>([]),needs=ref(false)
+const product=(id:number)=>data.value?.products.find(p=>p.id===id)
+const place=(id?:number|null)=>data.value?.locations.find(l=>l.id===id)?.path||'—'
+const serial=(id:number|null)=>item.value?.devices.find(d=>d.id===id)?.serial
+const shortage=(p:Item)=>['empty','critical','low'].includes(p.totals.level)&&Number(p.totals.need)>0
+const filtered=computed(()=>data.value?.products.filter(p=>(!needs.value||shortage(p))&&
+  (p.code+' '+p.name).toLocaleLowerCase('tr').includes(query.value.toLocaleLowerCase('tr'))))
+const history=computed(()=>data.value?.history.filter(h=>h.product_id===selected.value)||[])
+const counts=computed(()=>data.value?.counts.filter(c=>c.product_id===selected.value)||[])
+const tabs=computed(()=>['Bakiyeler',...(data.value?.actions.length?['İşlem','Hareketler']:[]),
+  ...(data.value?.actions.includes('count')?['Sayımlar']:[]),...(data.value?.admin?['Proje ve ödünç','Eşikler']:[])])
+function open(id?:number){
+  selected.value=id;tab.value='Bakiyeler';success.value=alert.value=''
+}
+let requestId='',signature=''
+const revision=ref(0)
+async function load(){
+  busy.value=true;alert.value=''
+  try{data.value=await api(props.path);revision.value++}
+  catch(e){alert.value=(e as Error).message;data.value=undefined}
+  finally{busy.value=false}
+}
+onMounted(load)
+async function post(lines:Line[],batch=false){
+  if(busy.value)return
+  const body=JSON.stringify(lines)
+  if(body!==signature){requestId=crypto.randomUUID();signature=body}
+  busy.value=true;alert.value=success.value=''
+  try{
+    await api(props.path,'POST',{request_id:requestId,lines})
+    signature=''
+    if(batch)queue.value=[]
+    await load()
+    success.value='Kaydedildi.'
+    if(tab.value==='İşlem')tab.value=lines[0].action==='count'?'Sayımlar':'Bakiyeler'
+  }catch(e){alert.value=(e as Error).message}
+  finally{busy.value=false}
+}
+function review(action:string,id:number,bucket='available'){
+  const reason=prompt(labels[action]+' · İşlem nedenini girin')
+  if(!reason?.trim()||!item.value)return
+  post([{action,product_id:item.value.id,reason,bucket,...(action==='reverse'?{movement_id:id}:{count_id:id})}])
+}
+function rules(event:Event){
+  const fields=Object.fromEntries(Array.from(new FormData(event.currentTarget as HTMLFormElement),([k,v])=>[k,decimal(String(v))||null]))
+  post([{product_id:selected.value!,action:'rules',reason:'Stok eşikleri ve ambalaj',...fields}])
+}
+function close(){
+  if(selected.value)open()
+  else if(!queue.value.length||confirm('Bekleyen transferler kaydedilmeden çıkılsın mı?'))emit('close')
+}
+</script>
+<template>
+<div class="stock identity">
+  <div class="flex justify-between items-center gap-2">
+    <button :disabled="busy" @click="close"><ChevronLeft :size="16"/>{{selected?'Stok listesi':'Envanterler'}}</button>
+    <button aria-label="Yenile" :disabled="busy" @click="load"><RefreshCw :size="16"/></button>
+  </div>
+  <p>{{title}}</p>
+  <h1>{{item?item.code+' · '+item.name:'Stok yönetimi'}}</h1>
+  <p v-if="alert" role="alert">{{alert}}</p><p v-if="success" role="status">{{success}}</p>
+  <div v-if="queue.length" class="panel">
+    <strong>Toplu transfer · {{queue.length}}</strong>
+    <div v-for="(l,i) in queue" :key="i" class="flex flex-wrap gap-2 items-center justify-between">
+      <small>{{product(l.product_id)?.code}} · {{place(l.location_id)}} → {{place(l.destination_id)}} · {{l.quantity}} {{l.unit}}</small>
+      <button :disabled="busy" @click="queue.splice(i,1)">Kaldır</button>
+    </div>
+    <button :disabled="busy" class="primary" @click="post(queue,true)"><ArrowRightLeft :size="16"/>Tümünü aktar</button>
+  </div>
+  <template v-if="data&&!item">
+    <template v-if="data.admin">
+      <button class="panel" v-for="r in data.assignments.filter(r=>r.due_on&&r.due_on<=data!.today&&Number(r.remaining)>0)" :key="r.id" @click="open(r.product_id);tab='Proje ve ödünç'">
+        {{r.due_on===data.today?'Bugün iade':'Geciken iade'}} · {{code('O',r.number)}} · {{product(r.product_id)?.name}} · {{r.due_on}}
+      </button>
+    </template>
+    <div class="flex flex-wrap gap-2 items-center my-4">
+      <label class="flex items-center gap-2 min-w-0 flex-1"><Search :size="18"/><input type="search" aria-label="Stok ara" v-model="query" placeholder="Ad veya kod"></label>
+      <button :aria-pressed="needs" @click="needs=!needs"><ShoppingCart :size="17"/>İhtiyaç listesi</button>
+    </div>
+    <p v-if="needs">Düşük stokta hedefe ulaşmak için gereken miktar gösterilir. Sipariş verilmez.</p>
+    <p v-if="!filtered?.length">{{needs?'Hedefi tanımlanmış bir ihtiyaç bulunamadı.':'Görüntülenecek aktif ürün yok.'}}</p>
+    <button class="stock-row" v-for="p in filtered" :key="p.id" @click="open(p.id)">
+      <Box :size="21" class="shrink-0"/><div class="flex-1 min-w-0 text-left"><strong>{{p.name}}</strong><small>{{p.code}}</small></div>
+      <div class="text-right"><strong>{{fmt(needs?p.totals.need:p.totals.available)}} {{p.unit}}</strong><small :class="p.totals.level">{{levels[p.totals.level]}}</small></div>
+    </button>
+  </template>
+  <template v-if="data&&item">
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 my-4">
+      <div class="stat" v-for="(value,name) in {'Kullanılabilir':item.totals.available,'Fiziksel':item.totals.physical,'Sahip olunan':item.totals.owned,'Arızalı':item.totals.faulty,'Rezerve':item.totals.reserved,'Ödünç':item.totals.loaned}" :key="name"><small>{{name}}</small><strong>{{fmt(value)}} {{item.unit}}</strong></div>
+    </div>
+    <p :class="item.totals.level">{{levels[item.totals.level]}} <span v-if="shortage(item)">· İhtiyaç {{fmt(item.totals.need)}} {{item.unit}}</span></p>
+    <div class="flex flex-wrap gap-1 my-4"><button v-for="t in tabs" :key="t" :aria-pressed="tab===t" :disabled="busy" @click="tab=t;alert=success=''">{{t}}</button></div>
+    <template v-if="tab==='Bakiyeler'">
+      <p v-if="!item.balances.length">Henüz stok hareketi yok.</p>
+      <div v-for="b in item.balances" :key="b.id" class="panel">
+        <strong>{{place(b.location_id)}} {{serial(b.device_id)}}</strong>
+        <p>Kullanılabilir · {{fmt(b.available)}} {{item.unit}} · Arızalı · {{fmt(b.faulty)}} {{item.unit}}</p>
+      </div>
+    </template>
+    <Assignments v-if="data.admin&&tab==='Proje ve ödünç'" :key="revision" :item="item" :data="data" :busy="busy" :base="path.slice(0,-6)" @post="post"/>
+    <StockEntry v-if="tab==='İşlem'" :key="revision" :item="item" :data="data" :busy="busy" @post="post" @queue="queue.push($event)"/>
+    <template v-if="tab==='Hareketler'">
+      <p v-if="!history.length">Henüz hareket yok.</p>
+      <article class="panel" v-for="h in history" :key="h.id">
+        <small>{{code('H',h.number)}} · {{h.created_at}} {{serial(h.device_id)}}</small>
+        <strong>{{labels[h.action]}} · {{fmt(h.quantity)}} {{h.unit}}</strong>
+        <p>{{place(h.source_id)}} → {{place(h.destination_id)}}</p>
+        <small v-if="h.source_before!=null">Kaynak {{fmt(h.source_before)}} → {{fmt(h.source_after)}}</small>
+        <small v-if="h.destination_before!=null">Hedef {{fmt(h.destination_before)}} → {{fmt(h.destination_after)}}</small>
+        <p v-if="h.actor_id">#{{h.actor_id}} · {{h.reason}} {{h.document}}</p>
+        <small v-if="history.some(r=>r.reverse_of===h.id)">Ters kayıt oluşturuldu</small>
+        <button v-else-if="data.admin&&!h.reverse_of" :disabled="busy" @click="review('reverse',h.id)">Ters kayıt</button>
+      </article>
+    </template>
+    <template v-if="tab==='Sayımlar'">
+      <p v-if="!counts.length">Henüz sayım yok.</p>
+      <article v-for="c in counts" :key="c.id" class="panel">
+        <small>{{code('S',c.number)}} · {{states[c.status]}} · {{c.created_at}}</small>
+        <strong>{{place(c.location_id)}} {{serial(c.device_id)}}</strong>
+        <p>Beklenen {{fmt(c.expected)}} · Sayılan {{fmt(c.observed)}} · Fark {{fmt(c.difference)}} {{item.unit}}</p>
+        <p>{{c.reason}}</p>
+        <div class="flex flex-wrap gap-2" v-if="data.admin&&c.status==='pending'">
+          <button :disabled="busy" @click="review('approve',c.id)">Kullanılabilire uygula</button>
+          <button :disabled="busy" @click="review('approve',c.id,'faulty')">Arızalıya uygula</button>
+          <button :disabled="busy" @click="review('reject',c.id)">Reddet</button>
+        </div>
+      </article>
+    </template>
+    <form v-if="tab==='Eşikler'&&data.admin" :key="revision" class="grid gap-2" @submit.prevent="rules">
+      <p>İsteğe bağlı · {{item.unit}} cinsinden girin. Boş alanlar devre dışı kalır.</p>
+      <label v-for="(label,k) in ruleLabels" :key="k">{{label}}<input :name="k" inputmode="decimal" :value="String(item.rules?.[k]??'').replace('.',',')" pattern="[0-9]{1,14}([.,][0-9]{1,4})?"></label>
+      <button class="primary" :disabled="busy">Eşikleri kaydet</button>
+    </form>
+    <p v-if="alert" role="alert">{{alert}}</p>
+  </template>
+</div>
+</template>
+<style scoped>
+.stock{overflow-wrap:anywhere}
+.stock h1{margin-top:8px}
+.stock small{display:block;color:var(--muted);font-weight:400}
+.stock .stock-row{display:flex;text-align:left;width:100%;gap:12px;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:14px 4px}
+.panel,.stat{padding:14px;background:var(--bg);border-radius:14px}
+.panel{margin:12px 0}
+.stat strong{font-size:18px}
+.stock :is(.empty,.critical,.low,.normal,.excess){border-left:5px solid;padding-left:8px}
+.stock .critical{border-color:#ff881c}.stock .empty{border-color:#ef5350}.stock .low{border-color:#f59e0b}.stock .normal{border-color:#22c55e}.stock .excess{border-color:#1d91d5}
+.stock [role=alert]{border-left:4px solid #ef5350;padding:10px;background:var(--bg)}
+.stock :deep(select),.stock :deep(input){max-width:100%;min-width:0}
+@media(max-width:440px){.stock :deep(button){font-size:13px;padding:8px;gap:4px}.stat{padding:9px}.stat strong{font-size:15px}}
+</style>
