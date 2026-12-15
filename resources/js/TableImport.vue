@@ -1,11 +1,13 @@
 <script setup lang="ts">
+import {tr} from './locale'
+
 import {computed,ref} from 'vue'
 import {FileSpreadsheet,CheckCircle,TriangleAlert} from '@lucide/vue'
 import {kinds,tracking,type Catalog} from './products'
 
 const props=defineProps<{path:string,catalog:Catalog}>()
 const emit=defineEmits<{done:[count:number],busy:[value:boolean]}>()
-const labels:Record<string,string>={name:'Ürün adı',category:'Kategori yolu',kind:'Ürün türü',tracking:'Takip tipi',unit:'Birim',brand:'Marka',manufacturer:'Üretici',model:'Model',mpn:'MPN',barcode:'Barkod',summary:'Özet',description:'Açıklama'}
+const labels:Record<string,string>={name:tr('Ürün adı'),category:tr('Kategori yolu'),kind:tr('Ürün türü'),tracking:tr('Takip tipi'),unit:tr('Birim'),brand:tr('Marka'),manufacturer:tr('Üretici'),model:tr('Model'),mpn:'MPN',barcode:tr('Barkod'),summary:tr('Özet'),description:tr('Açıklama')}
 type Sheet={headers:string[],sample:string[],count:number}
 type Row={record:number,item:Record<string,string>,errors:string[]}
 const file=ref<File>(),sheet=ref<Sheet>(),mapping=ref<string[]>([])
@@ -25,7 +27,7 @@ function pick(event:Event){
 }
 async function send(action:'inspect'|'preview'|'confirm'){
   if(!file.value||busy.value)return
-  if(file.value.size>1048576){error.value='Dosya en fazla 1 MiB olabilir.';return}
+  if(file.value.size>1048576){error.value=tr('Dosya en fazla 1 MiB olabilir.');return}
   error.value=''
   busy.value=true;emit('busy',true)
   const body=new FormData()
@@ -44,7 +46,7 @@ async function send(action:'inspect'|'preview'|'confirm'){
     const data=await res.json().catch(()=>({}))
     if(!res.ok){
       if(res.status===409)reset()
-      throw Error(res.status===409?'Önizleme değişti, daha önce kullanıldı veya süresi doldu. Listeyi yenileyip tekrar inceleyin.':res.status===403?'Ürün oluşturma yetkiniz yok.':res.status===429?'İstek sınırına ulaşıldı. Bir dakika bekleyin.':data.errors?.file?.[0]||'Dosyayı, alanları ve kategori seçimini kontrol edin.')
+      throw Error(res.status===409?tr('Önizleme değişti, daha önce kullanıldı veya süresi doldu. Listeyi yenileyip tekrar inceleyin.'):res.status===403?tr('Ürün oluşturma yetkiniz yok.'):res.status===429?tr('İstek sınırına ulaşıldı. Bir dakika bekleyin.'):data.errors?.file?.[0]||tr('Dosyayı, alanları ve kategori seçimini kontrol edin.'))
     }
     if(action==='inspect'){
       sheet.value=data
@@ -58,47 +60,47 @@ async function send(action:'inspect'|'preview'|'confirm'){
 </script>
 <template>
 <div class="table-import">
-  <h1 class="flex items-center gap-2"><FileSpreadsheet/>Tablodan içe aktar</h1>
-  <p>Yalnızca yeni ürün taslakları oluşturulur. Mevcut ürünler, stok ve fiyatlar değişmez. Tek sayfalı XLSX, UTF-8 CSV veya JSON seçin. En fazla 1 MiB, 200 ürün ve 40 sütun.</p>
+  <h1 class="flex items-center gap-2"><FileSpreadsheet/>{{ tr('Tablodan içe aktar') }}</h1>
+  <p>{{ tr('Yalnızca yeni ürün taslakları oluşturulur. Mevcut ürünler, stok ve fiyatlar değişmez. Tek sayfalı XLSX, UTF-8 CSV veya JSON seçin. En fazla 1 MiB, 200 ürün ve 40 sütun.') }}</p>
   <fieldset :disabled="busy">
-    <label>Ürün tablosu<input type="file" accept=".xlsx,.csv,.json" @change="pick"></label>
+    <label>{{ tr('Ürün tablosu') }}<input type="file" accept=".xlsx,.csv,.json" @change="pick"></label>
     <template v-if="sheet">
-      <h2>{{sheet.count}} kayıt · Sütun eşleştirme</h2>
-      <p>Ürün adını eşleştirin. İlk kayıt örnek olarak gösterilir. Barkodları baştaki sıfırları korumak için metin olarak kaydedin.</p>
+      <h2>{{sheet.count}} {{ tr('kayıt · Sütun eşleştirme') }}</h2>
+      <p>{{ tr('Ürün adını eşleştirin. İlk kayıt örnek olarak gösterilir. Barkodları baştaki sıfırları korumak için metin olarak kaydedin.') }}</p>
       <div class="mapping" @change="reset">
         <label v-for="(header,i) in sheet.headers" :key="i">{{header}}
           <small>{{sheet.sample[i]||'—'}}</small>
-          <select v-model="mapping[i]" :aria-label="header+' eşleştirmesi'">
-            <option value="">Aktarma</option>
+          <select v-model="mapping[i]" :aria-label="header+(' '+tr('eşleştirmesi'))">
+            <option value="">{{ tr('Aktarma') }}</option>
             <option v-for="(title,key) in labels" :key="key" :value="key">{{title}}</option>
           </select>
         </label>
-        <label>Boş kategori için<select v-model="category"><option value="">Dosyadaki tam yolu kullan</option><option v-for="c in catalog.categories" :value="String(c.id)" :key="c.id">{{c.path}}</option></select></label>
-        <label>Varsayılan ürün türü<select v-model="kind"><option v-for="(title,key) in kinds" :key="key" :value="key">{{title}}</option></select></label>
+        <label>{{ tr('Boş kategori için') }}<select v-model="category"><option value="">{{ tr('Dosyadaki tam yolu kullan') }}</option><option v-for="c in catalog.categories" :value="String(c.id)" :key="c.id">{{c.path}}</option></select></label>
+        <label>{{ tr('Varsayılan ürün türü') }}<select v-model="kind"><option v-for="(title,key) in kinds" :key="key" :value="key">{{title}}</option></select></label>
       </div>
-      <p>Boş birim adet kabul edilir. Takip tipi boşsa adet için miktar, diğer birimler için ölçü seçilir. Birim ve takip tipi kayıttan sonra değiştirilemez.</p>
-      <p v-if="duplicate" role="alert">Aynı hedef alan birden fazla sütunda seçildi.</p>
-      <button class="primary" :disabled="duplicate||!mapping.includes('name')" @click="send('preview')">Aktarımı önizle</button>
+      <p>{{ tr('Boş birim adet kabul edilir. Takip tipi boşsa adet için miktar, diğer birimler için ölçü seçilir. Birim ve takip tipi kayıttan sonra değiştirilemez.') }}</p>
+      <p v-if="duplicate" role="alert">{{ tr('Aynı hedef alan birden fazla sütunda seçildi.') }}</p>
+      <button class="primary" :disabled="duplicate||!mapping.includes('name')" @click="send('preview')">{{ tr('Aktarımı önizle') }}</button>
       <template v-if="rows.length">
-        <h2 aria-live="polite">{{rows.length}} kayıt · {{invalid.length}} hatalı</h2>
-        <label v-if="invalid.length"><input type="checkbox" v-model="onlyErrors"> Yalnız hatalı kayıtlar</label>
-        <p v-if="invalid.length">Hiçbir ürün kaydedilmedi. Hataları düzeltip dosyayı tekrar seçin.</p>
-        <div class="review" tabindex="0" aria-label="Aktarım kayıtları">
+        <h2 aria-live="polite">{{rows.length}} {{ tr('kayıt ·') }} {{invalid.length}} {{ tr('hatalı') }}</h2>
+        <label v-if="invalid.length"><input type="checkbox" v-model="onlyErrors"> {{ tr('Yalnız hatalı kayıtlar') }}</label>
+        <p v-if="invalid.length">{{ tr('Hiçbir ürün kaydedilmedi. Hataları düzeltip dosyayı tekrar seçin.') }}</p>
+        <div class="review" tabindex="0" :aria-label="tr('Aktarım kayıtları')">
           <article v-for="r in onlyErrors?invalid:rows" :key="r.record">
-            <strong><TriangleAlert v-if="r.errors.length"/><CheckCircle v-else/>{{r.record}} · {{r.item.name||'Ad eksik'}}</strong>
-            <p>{{r.item.category||'Kategori eksik'}} · {{kinds[r.item.kind]||r.item.kind}} · {{tracking[r.item.tracking]||r.item.tracking}} · {{r.item.unit}}</p>
+            <strong><TriangleAlert v-if="r.errors.length"/><CheckCircle v-else/>{{r.record}} · {{r.item.name||tr('Ad eksik')}}</strong>
+            <p>{{r.item.category||tr('Kategori eksik')}} · {{kinds[r.item.kind]||r.item.kind}} · {{tracking[r.item.tracking]||r.item.tracking}} · {{r.item.unit}}</p>
             <template v-for="(value,key) in r.item" :key="key"><p v-if="value&&labels[key]&&!['name','kind','tracking','unit','category'].includes(key)">{{labels[key]}} · {{value}}</p></template>
             <p v-for="issue in r.errors" :key="issue" role="alert">{{issue}}</p>
           </article>
         </div>
         <template v-if="token">
-          <label><input type="checkbox" v-model="approved"> {{rows.length}} ürünün taslak olarak oluşturulmasını onaylıyorum.</label>
-          <button class="primary" :disabled="!approved" @click="send('confirm')">Taslakları oluştur</button>
+          <label><input type="checkbox" v-model="approved"> {{rows.length}} {{ tr('ürünün taslak olarak oluşturulmasını onaylıyorum.') }}</label>
+          <button class="primary" :disabled="!approved" @click="send('confirm')">{{ tr('Taslakları oluştur') }}</button>
         </template>
       </template>
     </template>
   </fieldset>
-  <p v-if="busy" role="status">Tablo işleniyor…</p>
+  <p v-if="busy" role="status">{{ tr('Tablo işleniyor…') }}</p>
   <p v-if="error" role="alert">{{error}}</p>
 </div>
 </template>

@@ -1,10 +1,12 @@
+
+import {tr,language} from './locale'
 import type {Field,Row} from './structure'
-export const kinds:Record<string,string>={asset:'Demirbaş',consumable:'Sarf'}
-export const statuses:Record<string,string>={draft:'Taslak',pending:'Onay bekliyor',active:'Aktif',archived:'Arşiv'}
-export const tracking:Record<string,string>={quantity:'Adet',measure:'Ölçü',individual:'Bireysel'}
-export const physical:Record<string,string>={sealed:'Ambalajlı',new:'Yeni',used:'İkinci el',worn:'Yıpranmış',damaged:'Hasarlı',scrap:'Hurda'}
-export const working:Record<string,string>={working:'Çalışıyor',partial:'Kısmi',faulty:'Arızalı',untested:'Test edilmedi',repair:'Onarımda',na:'Uygulanamaz'}
-export const actions:Record<string,string>={create:'Oluşturuldu',save:'Düzenlendi',archive:'Arşivlendi',restore:'Taslağa alındı',purchase:'Satın alma kaydedildi',device:'Cihaz kaydedildi',condition:'Cihaz durumu güncellendi'}
+export const kinds:Record<string,string>={asset:tr('Demirbaş'),consumable:tr('Sarf')}
+export const statuses:Record<string,string>={draft:tr('Taslak'),pending:tr('Onay bekliyor'),active:tr('Aktif'),archived:tr('Arşiv')}
+export const tracking:Record<string,string>={quantity:tr('Adet'),measure:tr('Ölçü'),individual:tr('Bireysel')}
+export const physical:Record<string,string>={sealed:tr('Ambalajlı'),new:tr('Yeni'),used:tr('İkinci el'),worn:tr('Yıpranmış'),damaged:tr('Hasarlı'),scrap:tr('Hurda')}
+export const working:Record<string,string>={working:tr('Çalışıyor'),partial:tr('Kısmi'),faulty:tr('Arızalı'),untested:tr('Test edilmedi'),repair:tr('Onarımda'),na:tr('Uygulanamaz')}
+export const actions:Record<string,string>={create:tr('Oluşturuldu'),save:tr('Düzenlendi'),archive:tr('Arşivlendi'),restore:tr('Taslağa alındı'),purchase:tr('Satın alma kaydedildi'),device:tr('Cihaz kaydedildi'),condition:tr('Cihaz durumu güncellendi')}
 export type Attribute=Field & {value:string|string[]|null,custom?:boolean}
 export type Product={
   cover?:{id:string,ai:boolean}|null,
@@ -22,14 +24,14 @@ export function formatTR(value:string|number){
   const text=typeof value==='number'?value.toFixed(8):value
   if(!/^-?\d+(\.\d+)?$/.test(text))return text
   const [whole,fraction='']=text.split('.')
-  const grouped=whole.replace(/\B(?=(\d{3})+(?!\d))/g,'.')
+  const grouped=whole.replace(/\B(?=(\d{3})+(?!\d))/g,language==='en'?',':'.')
   const digits=fraction.replace(/0+$/,'')
-  return digits?grouped+','+digits:grouped
+  return digits?grouped+(language==='en'?'.':',')+digits:grouped
 }
 export function display(v:Attribute['value'],type:string){
   if(type==='range'&&Array.isArray(v))return v.map(formatTR).join(' – ')
   if(typeof v==='string'&&['integer','decimal','quantity'].includes(type))return formatTR(v)
-  return Array.isArray(v)?v.join(' · '):v==='yes'?'Evet':v==='no'?'Hayır':v??'—'
+  return Array.isArray(v)?v.join(' · '):v==='yes'?tr('Evet'):v==='no'?tr('Hayır'):v??'—'
 }
 export function decimal(text:string){
   return text.trim().replace(',','.')

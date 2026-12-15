@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import {tr,language,languages,changeLanguage} from './locale'
+
 import Overview from './Overview.vue'
 import {Home,Menu,Package,Plus,Ellipsis,ArrowRightLeft,ChartColumn} from '@lucide/vue'
 import {computed,ref, onMounted} from 'vue'
@@ -29,7 +31,7 @@ async function reset(event:Event){
   try{
     await api('/reset','POST',{token:resetToken,...Object.fromEntries(form)})
     location.replace('/')
-  }catch{message.value='Bağlantı veya bilgiler geçersiz. E-postayı ve parolayı kontrol edin.'}
+  }catch{message.value=tr('Bağlantı veya bilgiler geçersiz. E-postayı ve parolayı kontrol edin.')}
   finally{busy.value=false}
 }
 const offline=ref(!navigator.onLine)
@@ -49,10 +51,11 @@ async function logout(){
     signalSession()
     document.querySelector('#app')?.replaceChildren()
     reload()
-  }catch{exitError.value='Çıkış doğrulanamadı. Bağlantıyı kontrol edip tekrar deneyin.';busy.value=false}
+  }catch{exitError.value=tr('Çıkış doğrulanamadı. Bağlantıyı kontrol edip tekrar deneyin.');busy.value=false}
 }
 window.addEventListener('offline',()=>{offline.value=true})
 window.addEventListener('online',()=>{if(offline.value)reload()})
+const lightLabel={tr:'Açık',en:'Light',de:'Hell'}[language]
 const themes = [{name:'Sistem',icon:Monitor},{name:'Açık',icon:Sun},{name:'Koyu',icon:Moon}]
 const theme = ref(localStorage.getItem('bk-theme') || 'Sistem')
 function select(name:string) {
@@ -81,17 +84,17 @@ function go(page:string,id?:number){
 }
 const message = ref('')
 const busy = ref(false)
-const labels:Record<string,string> = {admin:'Yönetici',operator:'Operatör',viewer:'İzleyici'}
+const labels:Record<string,string> = {admin:tr('Yönetici'),operator:tr('Operatör'),viewer:tr('İzleyici')}
 onMounted(async()=>{
   if (!props.user||security.value||resetToken||offline.value) return
-  message.value='Envanterler yükleniyor…'
+  message.value=tr('Envanterler yükleniyor…')
   try {
     const res=await fetch('/api/inventories',{headers:{Accept:'application/json'},cache:'no-store'})
     if (res.status===401) return location.reload()
     if (!res.ok) throw Error()
     inventories.value=await res.json()
-    message.value=inventories.value.length?'':'Henüz size bir envanter atanmadı.'
-  } catch {message.value='Envanterler yüklenemedi. Sayfayı yenileyin.'}
+    message.value=inventories.value.length?'':tr('Henüz size bir envanter atanmadı.')
+  } catch {message.value=tr('Envanterler yüklenemedi. Sayfayı yenileyin.')}
 })
 // Check remote revocation while a trusted session stays visible.
 if(props.user && !props.locked && !props.mustChange && document.querySelector<HTMLElement>('#app')?.dataset.pending!=='1'){
@@ -158,8 +161,8 @@ async function login(event:Event){
       signalSession()
       return location.reload()
     }
-    message.value=res.status===429?'Çok fazla deneme. Bir dakika bekleyin.':res.status===419?'Oturum süresi doldu. Sayfayı yenileyin.':'Kullanıcı adı, parola veya doğrulama kodunu kontrol edin.'
-  } catch {message.value='Sunucuya bağlanılamadı.'}
+    message.value=res.status===429?tr('Çok fazla deneme. Bir dakika bekleyin.'):res.status===419?tr('Oturum süresi doldu. Sayfayı yenileyin.'):tr('Kullanıcı adı, parola veya doğrulama kodunu kontrol edin.')
+  } catch {message.value=tr('Sunucuya bağlanılamadı.')}
   finally {busy.value=false}
 }
 </script>
@@ -167,86 +170,89 @@ async function login(event:Event){
 <div v-if="covered" class="page grid place-items-center" :data-theme="theme">
   <section role="status" class="m-4">
     <h1>BKstok</h1>
-    <p>{{resumeError?'Oturum doğrulanamadı. Bağlantınızı kontrol edin.':'Oturum kontrol ediliyor…'}}</p>
-    <button v-if="resumeError" class="primary px-4 mt-4" @click="resume">Tekrar kontrol et</button>
+    <p>{{resumeError?tr('Oturum doğrulanamadı. Bağlantınızı kontrol edin.'):tr('Oturum kontrol ediliyor…')}}</p>
+    <button v-if="resumeError" class="primary px-4 mt-4" @click="resume">{{ tr('Tekrar kontrol et') }}</button>
   </section>
 </div>
 <div v-show="!covered" :inert="covered" class="page" @keydown.esc="more=false" :class="{workspace:ready,collapsed}" :data-theme="theme">
   <header class="flex items-center justify-between p-4 sm:px-10">
     <div class="brand"><img src="/icons/icon-192.png?v=28" width="44" height="44" alt=""><span><b>BK</b>stok</span></div>
-    <button v-if="ready" class="collapse-menu" aria-label="Yan menüyü daralt veya genişlet" :aria-expanded="!collapsed" @click="collapsed=!collapsed"><Menu/></button>
-    <strong v-if="ready" class="greeting">İyi günler, <span>{{user}}</span></strong>
-    <nav aria-label="Tema" class="flex rounded-2xl">
-      <button v-for="t in themes" :key="t.name" :aria-label="t.name" :title="t.name" :aria-pressed="theme===t.name" @click="select(t.name)"><component :is="t.icon" :size="18"/></button>
+    <button v-if="ready" class="collapse-menu" :aria-label="tr('Yan menüyü daralt veya genişlet')" :aria-expanded="!collapsed" @click="collapsed=!collapsed"><Menu/></button>
+    <strong v-if="ready" class="greeting">{{ tr('İyi günler,') }} <span>{{user}}</span></strong>
+    <select class="bk-language" aria-label="Dil · Language · Sprache" :value="language" @change="changeLanguage">
+      <option v-for="(name,code) in languages" :key="code" :value="code" :title="name" :lang="code">{{ code.toUpperCase() }}</option>
+    </select>
+    <nav :aria-label="tr('Tema')" class="flex rounded-2xl">
+      <button v-for="t in themes" :key="t.name" :aria-label="t.name==='Açık'?lightLabel:tr(t.name)" :title="t.name==='Açık'?lightLabel:tr(t.name)" :aria-pressed="theme===t.name" @click="select(t.name)"><component :is="t.icon" :size="18"/></button>
     </nav>
   </header>
-  <nav v-if="ready" class="rail" aria-label="Ana menü">
-    <button :aria-current="home?'page':undefined" @click="go('home')" aria-label="Ana Sayfa"><Home/><span>Ana Sayfa</span></button>
-    <button :aria-current="products?'page':undefined" @click="go('products')" aria-label="Envanter"><Package/><span>Envanter</span></button>
-    <button v-if="current.role==='admin'||(current.role==='operator'&&current.abilities?.includes('product.create'))" class="create" aria-label="Ürün ekle" @click="go('products',0)"><Plus/><span>Ürün ekle</span></button>
-    <button :aria-current="structure?'page':undefined" @click="go('storage')" aria-label="Depolama"><Warehouse/><span>Depolama</span></button>
-    <button class="wide" :aria-current="stock?'page':undefined" aria-label="Stok işlemleri" @click="go('stock')"><ArrowRightLeft/><span>Stok işlemleri</span></button>
-    <button v-if="canReport" class="wide" :aria-current="reports?'page':undefined" aria-label="Envanter raporları" @click="go('reports')"><ChartColumn/><span>Raporlar</span></button>
-    <button class="wide" :aria-current="security?'page':undefined" aria-label="Ayarlar" @click="go('security')"><ShieldCheck/><span>Ayarlar</span></button>
+  <nav v-if="ready" class="rail" :aria-label="tr('Ana menü')">
+    <button :aria-current="home?'page':undefined" @click="go('home')" :aria-label="tr('Ana Sayfa')"><Home/><span>{{ tr('Ana Sayfa') }}</span></button>
+    <button :aria-current="products?'page':undefined" @click="go('products')" :aria-label="tr('Envanter')"><Package/><span>{{ tr('Envanter') }}</span></button>
+    <button v-if="current.role==='admin'||(current.role==='operator'&&current.abilities?.includes('product.create'))" class="create" :aria-label="tr('Ürün ekle')" @click="go('products',0)"><Plus/><span>{{ tr('Ürün ekle') }}</span></button>
+    <button :aria-current="structure?'page':undefined" @click="go('storage')" :aria-label="tr('Depolama')"><Warehouse/><span>{{ tr('Depolama') }}</span></button>
+    <button class="wide" :aria-current="stock?'page':undefined" :aria-label="tr('Stok işlemleri')" @click="go('stock')"><ArrowRightLeft/><span>{{ tr('Stok işlemleri') }}</span></button>
+    <button v-if="canReport" class="wide" :aria-current="reports?'page':undefined" :aria-label="tr('Envanter raporları')" @click="go('reports')"><ChartColumn/><span>{{ tr('Raporlar') }}</span></button>
+    <button class="wide" :aria-current="security?'page':undefined" :aria-label="tr('Ayarlar')" @click="go('security')"><ShieldCheck/><span>{{ tr('Ayarlar') }}</span></button>
     <div class="wide profile"><b>{{user.slice(0,2).toLocaleUpperCase('tr')}}</b><div>{{user}}<small>{{labels[current.role]}}</small></div></div>
-    <button class="mobile" :aria-expanded="more" @click="more=!more"><Ellipsis/><span>Diğer</span></button>
+    <button class="mobile" :aria-expanded="more" @click="more=!more"><Ellipsis/><span>{{ tr('Diğer') }}</span></button>
   </nav>
   <main class="mx-auto px-4 pb-12" :class="user?'max-w-3xl':'max-w-[460px]'">
     <section v-if="offline">
-      <h1>Bağlantı yok</h1>
-      <p>Envanter erişimi durduruldu. Yeniden bağlandığınızda oturum kontrol edilecek.</p>
-      <button class="primary px-4 mt-4" @click="reload">Yeniden dene</button>
+      <h1>{{ tr('Bağlantı yok') }}</h1>
+      <p>{{ tr('Envanter erişimi durduruldu. Yeniden bağlandığınızda oturum kontrol edilecek.') }}</p>
+      <button class="primary px-4 mt-4" @click="reload">{{ tr('Yeniden dene') }}</button>
     </section>
     <section v-else-if="resetToken" class="identity">
-      <h1>Parolayı yenile</h1>
+      <h1>{{ tr('Parolayı yenile') }}</h1>
       <form class="grid gap-4" @submit.prevent="reset">
-        <label>E-posta<input name="email" type="email" required></label>
-        <label>Yeni parola · en az 12 karakter<input name="password" type="password" minlength="12" autocomplete="new-password" required></label>
-        <button class="primary" :disabled="busy">Parolayı yenile</button>
+        <label>{{ tr('E-posta') }}<input name="email" type="email" required></label>
+        <label>{{ tr('Yeni parola · en az 12 karakter') }}<input name="password" type="password" minlength="12" autocomplete="new-password" required></label>
+        <button class="primary" :disabled="busy">{{ tr('Parolayı yenile') }}</button>
         <p role="alert">{{message}}</p>
       </form>
     </section>
     <section v-else-if="!user">
       <img src="/icons/icon-192.png?v=28" width="76" height="76" alt="" class="mb-6">
-      <h1>Hesabınıza giriş yapın</h1>
-      <p>Envanterlerinize erişmek için bilgilerinizi girin.</p>
+      <h1>{{ tr('Hesabınıza giriş yapın') }}</h1>
+      <p>{{ tr('Envanterlerinize erişmek için bilgilerinizi girin.') }}</p>
       <form @submit.prevent="login" method="post" action="/login" class="grid gap-5 mt-7">
         <input type="hidden" name="_token" :value="loginToken">
-        <label>Kullanıcı adı<span><UserRound/><input name="username" required maxlength="64" autocomplete="username"></span></label>
-        <label>Parola<span><LockKeyhole/><input name="password" required type="password" autocomplete="current-password"></span></label>
+        <label>{{ tr('Kullanıcı adı') }}<span><UserRound/><input name="username" required maxlength="64" autocomplete="username"></span></label>
+        <label>{{ tr('Parola') }}<span><LockKeyhole/><input name="password" required type="password" autocomplete="current-password"></span></label>
         <template v-if="recovering">
           <input type="hidden" name="recovery" :value="replacement?'confirm':'start'">
-          <label>Kurtarma kodu<span><input name="recovery_code" type="password" required maxlength="35" autocomplete="off"></span></label>
+          <label>{{ tr('Kurtarma kodu') }}<span><input name="recovery_code" type="password" required maxlength="35" autocomplete="off"></span></label>
           <template v-if="replacement">
-            <p>Bu anahtarı yeni doğrulama uygulamanıza ekleyin. 10 dakika içinde doğrulayınca eski cihaz anahtarı ve diğer oturumlar iptal edilir.</p>
+            <p>{{ tr('Bu anahtarı yeni doğrulama uygulamanıza ekleyin. 10 dakika içinde doğrulayınca eski cihaz anahtarı ve diğer oturumlar iptal edilir.') }}</p>
             <code class="break-all">{{replacement}}</code>
-            <label>Yeni cihaz kodu<span><input name="code" required inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code"></span></label>
+            <label>{{ tr('Yeni cihaz kodu') }}<span><input name="code" required inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code"></span></label>
           </template>
         </template>
-        <label v-else>İki aşamalı doğrulama kodu (etkinse)<span><input name="code" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code"></span></label>
+        <label v-else>{{ tr('İki aşamalı doğrulama kodu (etkinse)') }}<span><input name="code" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code"></span></label>
         <div v-if="!recovering" class="grid gap-2">
-          <label class="flex items-center gap-2"><input v-model="trust" type="checkbox" name="trust" value="1" style="width:1.1rem;height:1.1rem">Bu cihaza güven</label>
-          <label v-if="trust">Cihaz adı<input name="device_label" required maxlength="64" pattern=".*\S.*" placeholder="Örn. Ev bilgisayarım"></label>
-          <small>{{trust?'Bu tarayıcıda parola ve doğrulama kodu sorulmaz. Ortak cihazlarda seçmeyin.':'Yeni açılışta parola gerekir. Aynı sekmede yenileme oturumu korur.'}}</small>
+          <label class="flex items-center gap-2"><input v-model="trust" type="checkbox" name="trust" value="1" style="width:1.1rem;height:1.1rem">{{ tr('Bu cihaza güven') }}</label>
+          <label v-if="trust">{{ tr('Cihaz adı') }}<input name="device_label" required maxlength="64" pattern=".*\S.*" :placeholder="tr('Örn. Ev bilgisayarım')"></label>
+          <small>{{trust?tr('Bu tarayıcıda parola ve doğrulama kodu sorulmaz. Ortak cihazlarda seçmeyin.'):tr('Yeni açılışta parola gerekir. Aynı sekmede yenileme oturumu korur.')}}</small>
         </div>
-        <button class="primary" :disabled="busy">{{busy?'Bekleyin…':recovering?(replacement?'Cihazı doğrula ve giriş yap':'Yeni cihaz kur'):'Giriş yap'}}<ArrowRight :size="19"/></button>
+        <button class="primary" :disabled="busy">{{busy?tr('Bekleyin…'):recovering?(replacement?tr('Cihazı doğrula ve giriş yap'):tr('Yeni cihaz kur')):tr('Giriş yap')}}<ArrowRight :size="19"/></button>
       </form>
-      <button type="button" class="mt-4 underline" :disabled="busy" @click="recovering=!recovering;replacement='';message=''">{{recovering?'Normal girişe dön':'Doğrulama cihazımı kaybettim'}}</button>
+      <button type="button" class="mt-4 underline" :disabled="busy" @click="recovering=!recovering;replacement='';message=''">{{recovering?tr('Normal girişe dön'):tr('Doğrulama cihazımı kaybettim')}}</button>
       <p role="alert" v-if="message">{{message}}</p>
     </section>
     <section v-else :class="{dashboard:ready&&home}">
       <p v-if="exitError" role="alert">{{exitError}}</p>
       <form @submit.prevent="logout" method="post" action="/logout" class="session flex justify-between items-center gap-3 mb-3">
         <input type="hidden" name="_token" :value="token"><strong class="truncate">{{ready?current.name:user}}</strong><small v-if="ready">{{labels[current.role]}}</small>
-        <button class="px-3"><LogOut :size="18"/>Çıkış</button>
+        <button class="px-3"><LogOut :size="18"/>{{ tr('Çıkış') }}</button>
       </form>
-      <button v-if="ready&&more" class="veil" aria-label="Menüyü kapat" @click="more=false"></button>
-      <div v-if="ready && (home||more)" class="shortcuts" :class="{sheet:more}">
-        <button @click="go('products')"><Boxes/>Ürünler</button>
-        <button @click="go('stock')"><ArrowRightLeft/>Stok</button>
-        <button v-if="canReport" @click="go('reports')"><ChartColumn/>Raporlar</button>
-        <button v-if="current.role==='admin'" @click="go('members')"><Users/>Kullanıcılar</button>
-        <button @click="go('security')"><ShieldCheck/>Hesap güvenliği</button>
+      <button v-if="ready&&more" class="veil" :aria-label="tr('Menüyü kapat')" @click="more=false"></button>
+      <div v-if="ready && (home||more)" class="shortcuts" :data-heading="tr('Hızlı işlemler')" :class="{sheet:more}">
+        <button @click="go('products')"><Boxes/>{{ tr('Ürünler') }}</button>
+        <button @click="go('stock')"><ArrowRightLeft/>{{ tr('Stok') }}</button>
+        <button v-if="canReport" @click="go('reports')"><ChartColumn/>{{ tr('Raporlar') }}</button>
+        <button v-if="current.role==='admin'" @click="go('members')"><Users/>{{ tr('Kullanıcılar') }}</button>
+        <button @click="go('security')"><ShieldCheck/>{{ tr('Hesap güvenliği') }}</button>
       </div>
       <Security v-if="security" :covered="covered" :locked="locked" :must-change="mustChange" @close="security=false"/>
       <Reports v-else-if="reports" :title="reports.name" :path="'/api/workspaces/'+reports.workspace_id+'/inventories/'+reports.id" @close="reports=undefined"/>
@@ -256,11 +262,11 @@ async function login(event:Event){
       <Members v-else-if="selected" :user="user" :title="selected.name" :path="'/api/workspaces/'+selected.workspace_id+'/inventories/'+selected.id+'/members'" @close="selected=undefined"/>
       <template v-else>
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <h1>Envanterlerim</h1>
-        <select v-if="inventories.length>1" v-model="index" aria-label="Envanter seç" class="max-w-full">
+        <h1>{{ tr('Envanterlerim') }}</h1>
+        <select v-if="inventories.length>1" v-model="index" :aria-label="tr('Envanter seç')" class="max-w-full">
           <option v-for="(item,i) in inventories" :key="item.workspace_id+'-'+item.id" :value="i">{{item.name}} · {{labels[item.role]}}</option>
         </select>
-        <button v-if="!ready" @click="security=true">Hesap güvenliği</button>
+        <button v-if="!ready" @click="security=true">{{ tr('Hesap güvenliği') }}</button>
       </div>
       <p v-if="message" role="status">{{message}}</p>
       <Overview v-if="ready" :key="index" :base="'/api/workspaces/'+current.workspace_id+'/inventories/'+current.id" @open="go('products',$event)" @storage="go('storage',$event)" @stock="go('stock')"/>

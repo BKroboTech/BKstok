@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import {tr} from './locale'
+
 import {ref,onMounted} from 'vue'
 import Vault from './Vault.vue'
 import {api} from './api'
@@ -18,7 +20,7 @@ function url(format?:string){
 async function load(){
  busy.value=true;error.value=''
  try{data.value=await api(url());revision.value++}
- catch{data.value=undefined;error.value='Rapor alınamadı. Erişim izninizi kontrol edin.'}
+ catch{data.value=undefined;error.value=tr('Rapor alınamadı. Erişim izninizi kontrol edin.')}
  finally{busy.value=false}
 }
 function printReport(){window.print()}
@@ -27,35 +29,35 @@ onMounted(load)
 <template>
 <section class="identity report grid gap-4">
 <div class="flex flex-wrap gap-2 controls">
-<button @click="$emit('close')">Envanterler</button>
-<button v-if="data?.admin" @click="vault=!vault">{{vault?'Rapora dön':'Yedekler'}}</button><button v-if="!vault" @click="load" :disabled="busy">Yenile</button>
+<button @click="$emit('close')">{{ tr('Envanterler') }}</button>
+<button v-if="data?.admin" @click="vault=!vault">{{vault?tr('Rapora dön'):tr('Yedekler')}}</button><button v-if="!vault" @click="load" :disabled="busy">{{ tr('Yenile') }}</button>
 </div>
-<h1>{{title}} · Envanter raporu</h1>
+<h1>{{title}} {{ tr('· Envanter raporu') }}</h1>
 <p v-if="error" role="alert">{{error}}</p>
 <Vault v-if="data?.admin" :key="path+revision" :expanded="vault" :path="path+'/vault'" class="controls"/><template v-if="!vault&&data">
-<label class="controls">Rapor kategorisi<select :disabled="busy" v-model="category" @change="load">
-<option value="">Tüm kategoriler</option>
+<label class="controls">{{ tr('Rapor kategorisi') }}<select :disabled="busy" v-model="category" @change="load">
+<option value="">{{ tr('Tüm kategoriler') }}</option>
 <option v-for="c in data.categories" :value="String(c.id)" :key="c.id">{{c.path}}</option>
 </select></label>
 <div v-if="data.export&&!busy" class="controls flex flex-wrap items-center gap-3">
 <a v-for="f in ['xlsx','csv','json']" :key="f" :href="url(f)" download class="underline">{{f.toUpperCase()}}</a>
-<button @click="printReport">Yazdır / PDF</button>
+<button @click="printReport">{{ tr('Yazdır / PDF') }}</button>
 </div>
-<p>{{data.rows.length}} aktif ürün</p>
+<p>{{data.rows.length}} {{ tr('aktif ürün') }}</p>
 <div v-if="data.admin">
-<strong>Son alış fiyatıyla sahip olunan stok</strong>
+<strong>{{ tr('Son alış fiyatıyla sahip olunan stok') }}</strong>
 <p v-for="(total,currency) in data.totals" :key="currency">{{fmt(total)}} {{currency}}</p>
-<p>Fiyatı bulunmayan ürün sayısı · {{data.missing}}</p>
+<p>{{ tr('Fiyatı bulunmayan ürün sayısı ·') }} {{data.missing}}</p>
 </div>
 <article v-for="r in data.rows" :key="r.code" class="grid gap-2">
 <small>{{r.category}} · {{r.code}}</small>
 <strong>{{r.name}} · {{levels[r.level]}}</strong>
 <dl class="grid grid-cols-2 sm:grid-cols-3 gap-2">
 <div v-for="(v,k) in {'Kullanılabilir':r.available,'Fiziksel':r.physical,'Sahip olunan':r.owned,'Rezerve':r.reserved,'Ödünç':r.loaned,'Arızalı':r.faulty}" :key="k">
-<dt>{{k}}</dt><dd>{{fmt(v)}} {{r.unit}}</dd>
+<dt>{{tr(k)}}</dt><dd>{{fmt(v)}} {{r.unit}}</dd>
 </div>
 </dl>
-<p v-if="data.admin">{{r.valuation!=null?r.purchased_on+' · '+fmt(r.unit_price!)+' '+r.currency+' × '+fmt(r.owned)+' = '+fmt(r.valuation)+' '+r.currency:'Alış fiyatı yok'}}</p>
+<p v-if="data.admin">{{r.valuation!=null?r.purchased_on+' · '+fmt(r.unit_price!)+' '+r.currency+' × '+fmt(r.owned)+' = '+fmt(r.valuation)+' '+r.currency:tr('Alış fiyatı yok')}}</p>
 </article>
 </template>
 </section>

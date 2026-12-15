@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import {tr,language} from './locale'
+
 import {ref,computed,onMounted} from 'vue'
 import {ChevronLeft,ChevronRight,Plus,Package,Search,SlidersHorizontal} from '@lucide/vue'
 import type {StockData,Item} from './stock'
@@ -19,7 +21,7 @@ async function imported(count:number){
   category.value=0
   query.value=state.value=filter.value=''
   await load()
-  info.value=count+' ürün taslağı oluşturuldu.'
+  info.value=count+(' '+tr('ürün taslağı oluşturuldu.'))
 }
 async function fromReview(id:number){importing.value=false;await load();await load(id)}
 const detail=ref<InstanceType<typeof ProductDetail>>()
@@ -40,12 +42,12 @@ const fields=computed(()=>[...new Map((catalog.value?.items||[]).flatMap(p=>p.at
   .filter(f=>['integer','quantity','decimal'].includes(f.type)).map(f=>[f.key+'|'+(f.unit||''),f])).entries()])
 const visible=computed(()=>{
   const [key,unit]=filter.value.split('|')
-  const search=query.value.trim().toLocaleLowerCase('tr')
+  const search=query.value.trim().toLocaleLowerCase(language)
   return catalog.value?.items.filter(p=>
     (!category.value||p.category_id===category.value)&&(state.value?p.status===state.value:p.status!=='archived')&&
     (!key||p.attributes.some(f=>matches(f,key,unit,min.value,max.value)))&&
     [p.code,p.name,p.brand,p.model,p.manufacturer,p.mpn,p.barcode,...p.tags,catalog.value?.categories.find(c=>c.id===p.category_id)?.path]
-      .join(' ').toLocaleLowerCase('tr').includes(search)
+      .join(' ').toLocaleLowerCase(language).includes(search)
   )||[]
 })
 function back(){
@@ -87,14 +89,14 @@ async function save(action:string,data:Record<string,unknown>){
     void loadQuantities()
     catalog.value=await api(props.path)
     product.value=await api(props.path+'/'+result.id)
-    info.value='Kayıt tamamlandı.'
+    info.value=tr('Kayıt tamamlandı.')
   }catch(e){error.value=(e as Error).message}
   finally{busy.value=false}
 }
 </script>
 <template>
 <div class="identity products">
-  <button class="back" :disabled="busy" @click="back"><ChevronLeft :size="18"/>{{table||importing?'Ürünler':editor?'Vazgeç':product?'Ürünler':'Envanterler'}}</button>
+  <button class="back" :disabled="busy" @click="back"><ChevronLeft :size="18"/>{{table||importing?tr('Ürünler'):editor?tr('Vazgeç'):product?tr('Ürünler'):tr('Envanterler')}}</button>
   <p class="mb-3">{{title}}</p>
   <p role="alert" v-if="error">{{error}}</p>
   <p role="status" v-if="info">{{info}}</p>
@@ -105,31 +107,31 @@ async function save(action:string,data:Record<string,unknown>){
     <ProductDetail v-else-if="product" :available="available(product.id)" :base="path.slice(0,-9)" ref="detail" :catalog="catalog" :p="product" :busy="busy" @save="save" @edit="editor=true;info=error=''"/>
     <template v-else>
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h1>Ürünler</h1>
-        <button v-if="catalog.create" :disabled="busy||!catalog.categories.length" @click="table=true;info=error=''">Tablodan içe aktar</button>
-        <button v-if="catalog.ai" @click="importing=true;info=error=''">AI Import</button><button v-if="catalog.create" class="primary" :disabled="busy||!catalog.categories.length" @click="editor=true;info=error=''"><Plus :size="17"/>Yeni ürün</button>
+        <h1>{{ tr('Ürünler') }}</h1>
+        <button v-if="catalog.create" :disabled="busy||!catalog.categories.length" @click="table=true;info=error=''">{{ tr('Tablodan içe aktar') }}</button>
+        <button v-if="catalog.ai" @click="importing=true;info=error=''">{{ tr('AI Import') }}</button><button v-if="catalog.create" class="primary" :disabled="busy||!catalog.categories.length" @click="editor=true;info=error=''"><Plus :size="17"/>{{ tr('Yeni ürün') }}</button>
       </div>
-      <p v-if="catalog.create&&!catalog.categories.length">Önce Depolama bölümünde bir kategori oluşturun veya kategori erişimi isteyin.</p>
-      <label class="flex items-center gap-2"><Search :size="18"/><input type="search" placeholder="Ad, kod, model, barkod veya etiket" aria-label="Ürün ara" v-model="query"></label>
+      <p v-if="catalog.create&&!catalog.categories.length">{{ tr('Önce Depolama bölümünde bir kategori oluşturun veya kategori erişimi isteyin.') }}</p>
+      <label class="flex items-center gap-2"><Search :size="18"/><input type="search" :placeholder="tr('Ad, kod, model, barkod veya etiket')" :aria-label="tr('Ürün ara')" v-model="query"></label>
       <div class="chips" v-if="catalog.categories.length">
-        <button :aria-pressed="!category" @click="category=0">Tümü</button>
+        <button :aria-pressed="!category" @click="category=0">{{ tr('Tümü') }}</button>
         <button v-for="c in catalog.categories" :key="c.id" :aria-pressed="category===c.id" @click="category=c.id">{{c.path}}</button>
       </div>
       <details>
-        <summary><SlidersHorizontal :size="18"/>Filtreler · {{visible.length}} ürün</summary>
+        <summary><SlidersHorizontal :size="18"/>{{ tr('Filtreler ·') }} {{visible.length}} {{ tr('ürün') }}</summary>
         <div class="grid gap-2 sm:grid-cols-2">
-          <label>Kayıt durumu<select v-model="state"><option value="">Arşiv dışı</option><option v-for="(label,k) in statuses" :key="k" :value="k">{{label}}</option></select></label>
-          <label>Teknik alan<select v-model="filter"><option value="">Tümü</option><option v-for="[k,f] in fields" :value="k" :key="k">{{f.label}} {{f.unit}}</option></select></label>
-          <template v-if="filter"><label>En az<input inputmode="decimal" v-model="min"></label><label>En çok<input inputmode="decimal" v-model="max"></label></template>
+          <label>{{ tr('Kayıt durumu') }}<select v-model="state"><option value="">{{ tr('Arşiv dışı') }}</option><option v-for="(label,k) in statuses" :key="k" :value="k">{{label}}</option></select></label>
+          <label>{{ tr('Teknik alan') }}<select v-model="filter"><option value="">{{ tr('Tümü') }}</option><option v-for="[k,f] in fields" :value="k" :key="k">{{f.label}} {{f.unit}}</option></select></label>
+          <template v-if="filter"><label>{{ tr('En az') }}<input inputmode="decimal" v-model="min"></label><label>{{ tr('En çok') }}<input inputmode="decimal" v-model="max"></label></template>
         </div>
-        <button @click="query=state=filter=min=max=''">Filtreleri temizle</button>
+        <button @click="query=state=filter=min=max=''">{{ tr('Filtreleri temizle') }}</button>
       </details>
-      <p v-if="!visible.length">Bu görünümde ürün yok.</p>
+      <p v-if="!visible.length">{{ tr('Bu görünümde ürün yok.') }}</p>
       <button v-for="p in visible" :key="p.id" class="product-row" @click="load(p.id)" :disabled="busy">
-        <span v-if="p.cover" class="thumb"><img loading="lazy" :src="path.slice(0,-9)+'/media/product/'+p.id+'/'+p.cover?.id+'/256'" alt=""><small v-if="p.cover?.ai">AI temsili</small></span>
+        <span v-if="p.cover" class="thumb"><img loading="lazy" :src="path.slice(0,-9)+'/media/product/'+p.id+'/'+p.cover?.id+'/256'" alt=""><small v-if="p.cover?.ai">{{ tr('AI temsili') }}</small></span>
         <Package v-else class="shrink-0" :size="22"/>
         <div class="min-w-0 flex-1"><small>{{p.code}} · {{tracking[p.tracking]}}</small><strong class="block">{{p.name}}</strong><small>{{p.brand}} {{p.model}}</small></div>
-        <small>{{statuses[p.status]}}<b v-if="available(p.id)" class="stock-pill">Stok {{available(p.id)}}</b></small><ChevronRight :size="16" class="shrink-0"/>
+        <small>{{statuses[p.status]}}<b v-if="available(p.id)" class="stock-pill">{{ tr('Stok') }} {{available(p.id)}}</b></small><ChevronRight :size="16" class="shrink-0"/>
       </button>
     </template>
     <p v-if="editor&&error" role="alert">{{error}}</p>

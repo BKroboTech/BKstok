@@ -1,3 +1,5 @@
+
+import {tr} from './locale'
 import {createApp} from 'vue'
 import '@fontsource/poppins/latin-ext-400.css'
 import '@fontsource/poppins/latin-400.css'
@@ -31,7 +33,7 @@ createApp(App, {token: root.dataset.token, user: root.dataset.user,locked: root.
 
 if(import.meta.env.PROD && window.isSecureContext && 'serviceWorker' in navigator){
   navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'}).catch(()=>{
-    console.warn('BKstok çevrimdışı bağlantı ekranı etkinleştirilemedi.')
+    console.warn(tr('BKstok çevrimdışı bağlantı ekranı etkinleştirilemedi.'))
   })
 }
 if(root.dataset.user){
@@ -42,11 +44,11 @@ if(root.dataset.user){
   const refresh=()=>{
     root.replaceChildren()
     if(!sessionStorage.getItem('bk-tab')||root.dataset.pending!=='1')location.replace('/')
-    else root.textContent='Oturum değişti. Sayfayı yenileyin.'
+    else root.textContent=tr('Oturum değişti. Sayfayı yenileyin.')
   }
   window.addEventListener('storage',e=>{if(e.key==='bk-session')refresh()})
   window.addEventListener('pagehide',()=>{root.hidden=true})
   window.addEventListener('pageshow',e=>{if(e.persisted)location.replace('/')})
 }
 }
-start().catch(()=>{root.textContent='Oturum doğrulanamadı. Sayfayı yenileyin.'})
+start().catch(()=>{root.textContent=tr('Oturum doğrulanamadı. Sayfayı yenileyin.')})

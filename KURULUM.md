@@ -75,6 +75,8 @@ php artisan serve --host=127.0.0.1
 
 Ayrı `.env.testing` oluşturun. `APP_ENV=testing` ve `DB_DATABASE=bkstok_test` kullanın. Test hesabı yalnızca boş test veritabanına erişebilmeli. İlk seferde `php artisan key:generate --env=testing` çalıştırın. Ardından `php artisan migrate --env=testing` ve `php vendor/bin/phpunit` ile doğrulayın. Tarayıcı testleri için Windows'ta Edge, diğer sistemlerde Playwright Chromium kullanın ve `npx playwright test --workers=1` çalıştırın.
 
+Girişte sağ üstten dil seçilebilir. Tarayıcı testlerinde giriş sınırını korumak için [CI dosyasındaki](.github/workflows/foundation.yml) iki ayrı test grubunu kullanın.
+
 ### Canlı ortama geçmeden önce
 
 Web kökünü yalnızca `public/` dizinine yönlendirin. HTTPS, üretim ortamı, kapalı hata gösterimi, ayrı erişim yetkileri ve güvenli çerezleri doğrulayın. Demo veritabanını taşımayın. `php artisan bkstok:preflight` sonucunu inceleyin. Dosya taramasını, zamanlanmış görevleri ve [yalıtılmış geri yüklemeyi](docs/SYSTEM_RECOVERY.md) ayrıca sınayın.

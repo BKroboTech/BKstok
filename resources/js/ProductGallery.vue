@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import {tr} from './locale'
+
 import {onMounted,ref} from 'vue'
 import {api} from './api'
 type Photo={id:string,series:string,revision:number,featured:boolean,kind:string,mime:string,description?:string}
@@ -14,10 +16,10 @@ onMounted(async()=>{
 </script>
 <template>
 <figure v-if="photos.length" class="gallery">
-  <img :src="path+'/'+photos[index].id+'/1024'" :alt="photos[index].description||'Ürün görseli'">
-  <figcaption v-if="photos[index].kind==='ai'">AI temsili</figcaption>
+  <img :src="path+'/'+photos[index].id+'/1024'" :alt="photos[index].description||tr('Ürün görseli')">
+  <figcaption v-if="photos[index].kind==='ai'">{{ tr('AI temsili') }}</figcaption>
   <div v-if="photos.length>1" class="chips">
-    <button v-for="(photo,i) in photos" :key="photo.id" :aria-label="'Görsel '+(i+1)" :aria-pressed="index===i" @click="index=i">
+    <button v-for="(photo,i) in photos" :key="photo.id" :aria-label="(tr('Görsel')+' ')+(i+1)" :aria-pressed="index===i" @click="index=i">
       <img :src="path+'/'+photo.id+'/256'" loading="lazy" alt="">
     </button>
   </div>

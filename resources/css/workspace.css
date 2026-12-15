@@ -89,7 +89,7 @@
 .dashboard .overview{display:contents}
 .dashboard .shortcuts{order:2;margin:12px 0}
 .dashboard .insights,.dashboard .overview>article{order:3;margin-bottom:12px}
-.dashboard .shortcuts:before{content:'Hızlı işlemler';font-weight:600;grid-column:span 2}
+.dashboard .shortcuts:before{content:attr(data-heading);font-weight:600;grid-column:span 2}
 .dashboard .column-head{display:none}
 .shortcuts button{padding:8px 6px;font-size:12px;gap:5px}
 .overview article{padding:12px}
@@ -173,3 +173,8 @@
  .workspace :is(.rail,.shortcuts,.veil){display:none!important}
  .workspace main>section{box-shadow:none;border:0;padding:0}
 }
+
+.page header .bk-language{margin-left:auto;flex:none;border:1px solid #829ab680;border-radius:12px;padding:6px 4px;background:transparent;color:inherit;font:600 14px Poppins,sans-serif;min-height:40px;cursor:pointer}
+.bk-language option{background:white;color:#14243b}
+.page header .bk-language:focus-visible{outline:3px solid #2599df}
+@media(max-width:520px){.page header .bk-language{padding:4px 1px;font-size:12px}.page header .brand span{display:none}.workspace .greeting{min-width:0}.page header nav button{padding:6px;min-width:32px}}

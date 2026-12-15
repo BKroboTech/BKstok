@@ -12,9 +12,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/BKroboTech/BKstok/releases"><img alt="Sürüm" src="https://img.shields.io/badge/sürüm-v0.28.0-orange"></a>
+  <a href="https://github.com/BKroboTech/BKstok/releases"><img alt="Sürüm" src="https://img.shields.io/badge/sürüm-v0.29.0-orange"></a>
   <img alt="PHP 8.3+" src="https://img.shields.io/badge/PHP-8.3%2B-777bb4">
   <img alt="Laravel 13" src="https://img.shields.io/badge/Laravel-13-ff4136">
+  <img alt="TR EN DE" src="https://img.shields.io/badge/dil-TR%20%C2%B7%20EN%20%C2%B7%20DE-orange">
   <img alt="Vue 3" src="https://img.shields.io/badge/Vue-3-42b883">
 </p>
 
@@ -26,14 +27,18 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/light.png" alt="Açık temada mobil panel" width="235">
-  <img src="docs/screenshots/dark.png" alt="Koyu temada mobil panel" width="235">
+  <img src="docs/screenshots/language-login.png" alt="Giriş" width="200">
+  <img src="docs/screenshots/language-tr.png" alt="Türkçe" width="200">
+  <img src="docs/screenshots/language-en.png" alt="English" width="200">
+  <img src="docs/screenshots/language-de.png" alt="Deutsch" width="200">
 </p>
 <p align="center"><sub>Yerel deneme hesabı · Boş örnek envanter · Açık ve koyu tema</sub></p>
 
 ---
 
 ## Türkçe
+
+Sağ üstteki **TR · EN · DE** menüsünden dili seçin. Tercih bu tarayıcıda saklanır. Dil değiştirirken sayfa yenilenir. Önce açık formu kaydedin.
 
 ### Kimler için?
 
@@ -64,17 +69,29 @@ Görüntüler örnek verilerle üretildi. Gerçek envanteri, erişim bilgilerini
 
 ## English
 
+### Features
+
+- Organize products by category, shelf and bin. Track reservations, loans and partial returns.
+- Compare values by currency, export reports and create encrypted local backups.
+- Assign roles per inventory. Trust only personal devices.
+
 **Who is it for?** Workshops, makers and teams sharing tools. Find a part by barcode, see what is available and record a partial return without losing its history.
 
-**Try it locally.** Use a dedicated MariaDB database, PHP 8.3, Composer and Node.js. Follow the [installation guide](KURULUM.md#english). This preview has a Turkish interface. Keep credentials, backups and inventory data private.
+**Try it locally.** Use a dedicated MariaDB database, PHP 8.3, Composer and Node.js. Follow the [installation guide](KURULUM.md#english). Select **EN** in the top right. Save edits first. The page reloads and remembers your choice in this browser. Keep credentials, backups and inventory data private.
 
 ---
 
 ## Deutsch
 
+### Funktionen
+
+- Produkte nach Kategorie, Regal und Box ordnen. Reservierungen, Ausleihen und Teilrückgaben verfolgen.
+- Werte je Währung vergleichen, Berichte exportieren und lokale Sicherungen verschlüsseln.
+- Rollen pro Inventar vergeben. Nur persönlichen Geräten vertrauen.
+
 **Für wen?** Für Werkstätten und Teams, die Geräte gemeinsam nutzen. Teile per Barcode finden, verfügbare Mengen prüfen und Teilrückgaben dokumentieren.
 
-**Lokal ausprobieren.** Eine eigene MariaDB-Datenbank, PHP 8.3, Composer und Node.js verwenden. Zur [Installation](KURULUM.md#deutsch). Diese Vorabversion hat eine türkische Oberfläche. Zugangsdaten, Sicherungen und Bestandsdaten vertraulich behandeln.
+**Lokal ausprobieren.** Eine eigene MariaDB-Datenbank, PHP 8.3, Composer und Node.js verwenden. Zur [Installation](KURULUM.md#deutsch). Oben rechts **DE** wählen. Änderungen vorher speichern. Die Seite wird neu geladen und der Browser merkt sich die Sprache. Zugangsdaten, Sicherungen und Bestandsdaten vertraulich behandeln.
 
 ---
 

@@ -1,12 +1,14 @@
+
+import {tr} from './locale'
 export const labels:Record<string,string>={
-  reserve:'Proje rezervasyonu',release:'Rezervasyon iptali',use_reserved:'Proje sarfı',lend:'Ödünç verme',return:'İade',maintenance:'Bakım ve onarım',calibration:'Kalibrasyon',project:'Yeni proje',
-  initial:'İlk giriş',in:'Giriş',purchase:'Satın alma girişi',out:'Çıkış',transfer:'Transfer',consume:'Sarf',
-  fault:'Arıza',repair:'Onarım',sale:'Satış',donation:'Bağış',loss:'Kayıp',scrap:'Hurda',
-  count:'Sayım',adjust:'Sayım farkı',reverse:'Ters kayıt',approve:'Onayla',reject:'Reddet'
+  reserve:tr('Proje rezervasyonu'),release:tr('Rezervasyon iptali'),use_reserved:tr('Proje sarfı'),lend:tr('Ödünç verme'),return:tr('İade'),maintenance:tr('Bakım ve onarım'),calibration:tr('Kalibrasyon'),project:tr('Yeni proje'),
+  initial:tr('İlk giriş'),in:tr('Stok girişi'),purchase:tr('Satın alma girişi'),out:tr('Stok çıkışı'),transfer:tr('Transfer'),consume:tr('Sarf'),
+  fault:tr('Arıza'),repair:tr('Onarım'),sale:tr('Satış'),donation:tr('Bağış'),loss:tr('Kayıp'),scrap:tr('Hurda'),
+  count:tr('Sayım'),adjust:tr('Sayım farkı'),reverse:tr('Ters kayıt'),approve:tr('Onayla'),reject:tr('Reddet')
 }
-export const levels:Record<string,string>={empty:'Tükendi',critical:'Kritik',low:'Düşük',normal:'Normal',excess:'Fazla'}
-export const states:Record<string,string>={matched:'Eşleşti',approved:'Onaylandı',rejected:'Reddedildi',pending:'Onay bekliyor'}
-export const ruleLabels={critical:'Kritik',minimum:'Minimum',target:'Hedef',maximum:'Maksimum',pack_size:'Bir paketteki miktar'}
+export const levels:Record<string,string>={empty:tr('Tükendi'),critical:tr('Kritik'),low:tr('Düşük'),normal:tr('Normal'),excess:tr('Fazla')}
+export const states:Record<string,string>={matched:tr('Eşleşti'),approved:tr('Onaylandı'),rejected:tr('Reddedildi'),pending:tr('Onay bekliyor')}
+export const ruleLabels={critical:tr('Kritik'),minimum:tr('Minimum'),target:tr('Hedef'),maximum:tr('Maksimum'),pack_size:tr('Bir paketteki miktar')}
 export type Rules=Partial<Record<keyof typeof ruleLabels,string>>
 type Balance={id:number,location_id:number,device_id:number|null,available:string,faulty:string,reserved:string,loaned:string}
 type Totals=Balance & {physical:string,owned:string,need:string,level:string}

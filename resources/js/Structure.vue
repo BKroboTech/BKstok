@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import {tr,language} from './locale'
+
 import MediaPanel from './MediaPanel.vue'
 import {computed,onMounted,ref} from 'vue'
 import {Folder,Cpu,Wrench,Cable,Box,Layers,Battery,Lightbulb,ChevronLeft,ChevronRight,Search,Plus,Archive,Users,Download,Warehouse,Tags,PackageOpen} from '@lucide/vue'
@@ -31,7 +33,7 @@ const hidden=computed(()=>{
 })
 const visible=computed(()=>rows.value.filter(r=>!hidden.value.has(r.id)&&r.archived===archive.value&&
   [r.path,r.kind,r.physical_code,...r.tags??[],...(r.effective??[]).flatMap(f=>[f.label,f.key,f.unit,types[f.type]])]
-    .join(' ').toLocaleLowerCase('tr').includes(search.value.trim().toLocaleLowerCase('tr'))))
+    .join(' ').toLocaleLowerCase(language).includes(search.value.trim().toLocaleLowerCase(language))))
 const destinations=computed(()=>{
   const exclude=new Set([draft.value?.id??selected.value?.id])
   return rows.value.filter(row=>{
@@ -58,7 +60,7 @@ function switchTab(value:boolean){
 }
 function edit(row?:Row,parent_id:number|null=null){
   draft.value=row?JSON.parse(JSON.stringify(row)):{
-    id:0,parent_id,name:'',position:0,path:'',depth:0,archived:false,kind:'Kutu',
+    id:0,parent_id,name:'',position:0,path:'',depth:0,archived:false,kind:tr('Kutu'),
     fields:[],color:'#0D70B0',icon:'Folder',tags:[]
   }
   if(draft.value)draft.value.fields??=[]
@@ -75,8 +77,8 @@ async function save(action:string){
   if(busy.value)return
   const d=draft.value
   const id=d?d.id:selected.value?.id
-  if(action==='merge'&&!confirm('Alt kategoriler, alanlar ve etiketler hedefe taşınacak. Kaynak arşivlenecek. Devam edilsin mi?'))return
-  if(action==='remove'&&!confirm('Bu kayıt listeden kaldırılacak. Devam edilsin mi?'))return
+  if(action==='merge'&&!confirm(tr('Alt kategoriler, alanlar ve etiketler hedefe taşınacak. Kaynak arşivlenecek. Devam edilsin mi?')))return
+  if(action==='remove'&&!confirm(tr('Bu kayıt listeden kaldırılacak. Devam edilsin mi?')))return
   const data=d?{name:d.name,parent_id:d.parent_id,position:d.position,...(cat.value?
     {tags:d.tags,icon:d.icon,color:d.color,fields:d.fields}:{kind:d.kind,physical_code:d.physical_code})}:
     action==='access'?{users:users.value.filter(u=>u.allowed).map(u=>u.id)}:action==='merge'?{target:target.value}:{}
@@ -88,7 +90,7 @@ async function save(action:string){
     await api(path,id?'PATCH':'POST',{action,...data,request_id:pendingKey})
     pendingBody='';search.value='';archive.value=action==='archive'
     await load()
-    if(!message.value)message.value='Değişiklik kaydedildi.'
+    if(!message.value)message.value=tr('Değişiklik kaydedildi.')
   }catch(e){message.value=(e as Error).message}
   finally{busy.value=false}
 }
@@ -96,88 +98,88 @@ async function save(action:string){
 
 <template>
 <div class="structure identity">
-  <button class="back" :disabled="busy" @click="draft||selected?back():$emit('close')"><ChevronLeft :size="18"/>{{draft||selected?'Listeye dön':'Envanterler'}}</button>
+  <button class="back" :disabled="busy" @click="draft||selected?back():$emit('close')"><ChevronLeft :size="18"/>{{draft||selected?tr('Listeye dön'):tr('Envanterler')}}</button>
   <p class="wrap-anywhere">{{title}}</p>
-  <h1>{{draft?(draft.id?'Düzenle ve taşı':cat?'Yeni kategori':'Yeni konum'):selected?.name||'Depolama ve kategoriler'}}</h1>
+  <h1>{{draft?(draft.id?tr('Düzenle ve taşı'):cat?tr('Yeni kategori'):tr('Yeni konum')):selected?.name||tr('Depolama ve kategoriler')}}</h1>
   <p v-if="message" role="status">{{message}}</p>
   <form v-if="draft" class="grid gap-3" @submit.prevent="save('save')">
-    <label>{{cat?'Kategori adı':'Konum adı'}}<input required maxlength="120" v-model="draft.name"></label>
-    <label>{{cat?'Üst kategori':'Üst konum'}}<select v-model="draft.parent_id">
-      <option :value="null">Ana seviye</option>
+    <label>{{cat?tr('Kategori adı'):tr('Konum adı')}}<input required maxlength="120" v-model="draft.name"></label>
+    <label>{{cat?tr('Üst kategori'):tr('Üst konum')}}<select v-model="draft.parent_id">
+      <option :value="null">{{ tr('Ana seviye') }}</option>
       <option v-for="r in destinations" :key="r.id" :value="r.id">{{r.path}}</option>
     </select></label>
     <div class="grid sm:grid-cols-2 gap-3" v-if="!cat">
-      <label>Konum türü<input list="kinds" required maxlength="40" v-model="draft.kind" :disabled="!!draft.code"></label>
-      <datalist id="kinds"><option v-for="k in ['Oda','Dolap','Raf','Çekmece','Kutu','Bölme']" :key="k">{{k}}</option></datalist>
-      <label>Fiziksel kod (isteğe bağlı)<input maxlength="64" v-model="draft.physical_code"></label>
-      <small v-if="draft.kind==='Kutu'">{{draft.code||'Kutu kodu kaydedildiğinde atanır.'}}</small>
+      <label>{{ tr('Konum türü') }}<input list="kinds" required maxlength="40" v-model="draft.kind" :disabled="!!draft.code"></label>
+      <datalist id="kinds"><option v-for="k in [tr('Oda'),tr('Dolap'),tr('Raf'),tr('Çekmece'),tr('Kutu'),tr('Bölme')]" :key="k">{{k}}</option></datalist>
+      <label>{{ tr('Fiziksel kod (isteğe bağlı)') }}<input maxlength="64" v-model="draft.physical_code"></label>
+      <small v-if="draft.kind===tr('Kutu')">{{draft.code||tr('Kutu kodu kaydedildiğinde atanır.')}}</small>
     </div>
-    <label>Sıra<input type="number" required min="0" max="999999" v-model.number="draft.position"></label>
+    <label>{{ tr('Sıra') }}<input type="number" required min="0" max="999999" v-model.number="draft.position"></label>
     <template v-if="cat">
       <div class="flex gap-2 items-center flex-wrap">
-        <label>Renk<input type="color" v-model="draft.color"></label>
+        <label>{{ tr('Renk') }}<input type="color" v-model="draft.color"></label>
         <button v-for="(svg,key) in icons" type="button" :key="key" :title="String(key)" :aria-label="String(key)" :aria-pressed="draft.icon===key" @click="draft.icon=String(key)"><component :is="svg" :size="18"/></button>
       </div>
-      <label>Etiketler (virgülle)<input :value="draft.tags?.join(', ')" @change="draft.tags=split(($event.target as HTMLInputElement).value)"></label>
-      <p v-if="inherited.length">Devralınan alanlar · {{inherited.map(f=>f.label).join(', ')}}</p>
+      <label>{{ tr('Etiketler (virgülle)') }}<input :value="draft.tags?.join(', ')" @change="draft.tags=split(($event.target as HTMLInputElement).value)"></label>
+      <p v-if="inherited.length">{{ tr('Devralınan alanlar ·') }} {{inherited.map(f=>f.label).join(', ')}}</p>
       <Fields v-model="draft.fields"/>
     </template>
-    <button class="primary" :disabled="busy">Kaydet</button>
+    <button class="primary" :disabled="busy">{{ tr('Kaydet') }}</button>
   </form>
   <div v-else-if="selected" class="grid gap-4">
     <p>{{selected.path}}</p>
-    <details v-if="!cat&&!archive"><summary>Konum medyası</summary>
+    <details v-if="!cat&&!archive"><summary>{{ tr('Konum medyası') }}</summary>
       <MediaPanel :key="selected.id" :base="path" :record="selected.id" location/>
     </details>
     <template v-if="access">
-      <strong>Görüntüleme izni</strong>
-      <p>Yalnızca bu kaydı kapsar. Görüntülemek için üst kayıtların tamamına izin gerekir. Yöneticilerin erişimi her zaman açıktır.</p>
-      <p v-if="!users.length">Önce envantere operatör veya izleyici ekleyin.</p>
+      <strong>{{ tr('Görüntüleme izni') }}</strong>
+      <p>{{ tr('Yalnızca bu kaydı kapsar. Görüntülemek için üst kayıtların tamamına izin gerekir. Yöneticilerin erişimi her zaman açıktır.') }}</p>
+      <p v-if="!users.length">{{ tr('Önce envantere operatör veya izleyici ekleyin.') }}</p>
       <label v-for="u in users" :key="u.id" class="flex items-center gap-2"><input type="checkbox" v-model="u.allowed">{{u.username}}</label>
-      <button :disabled="busy" class="primary" @click="save('access')">İzinleri kaydet</button>
+      <button :disabled="busy" class="primary" @click="save('access')">{{ tr('İzinleri kaydet') }}</button>
     </template>
     <template v-else>
       <div v-if="cat">
         <small>{{selected.tags?.join(' · ')}}</small>
-        <h2>Teknik şablon</h2>
-        <p v-if="!selected.effective?.length">Teknik alan tanımlanmadı.</p>
+        <h2>{{ tr('Teknik şablon') }}</h2>
+        <p v-if="!selected.effective?.length">{{ tr('Teknik alan tanımlanmadı.') }}</p>
         <div v-for="f in selected.effective" :key="f.key" class="field-panel my-2">
           <strong>{{f.label}}</strong> · {{types[f.type]}} {{f.unit}}
           <p>{{f.key}} {{f.options?.join(' · ')}} {{selected.fields?.some(a=>a.key===f.key)?'':' · Üst kategoriden'}}</p>
         </div>
-        <button v-if="admin&&selected.fields?.length" @click="saveTemplate(selected)"><Download :size="16"/>Yerel alanları indir</button>
+        <button v-if="admin&&selected.fields?.length" @click="saveTemplate(selected)"><Download :size="16"/>{{ tr('Yerel alanları indir') }}</button>
       </div>
-      <div class="field-panel" v-else>{{selected.kind}} · {{selected.code||'Konum'}}<p>Fiziksel kod · {{selected.physical_code||'Girilmedi'}}</p></div>
-      <p v-if="selected.merged_into">Birleştirildi · {{rows.find(r=>r.id===selected?.merged_into)?.name}}</p>
+      <div class="field-panel" v-else>{{selected.kind}} · {{selected.code||tr('Konum')}}<p>{{ tr('Fiziksel kod ·') }} {{selected.physical_code||tr('Girilmedi')}}</p></div>
+      <p v-if="selected.merged_into">{{ tr('Birleştirildi ·') }} {{rows.find(r=>r.id===selected?.merged_into)?.name}}</p>
       <template v-else-if="admin">
         <div class="flex gap-2 flex-wrap" v-if="!selected.archived">
-          <button class="primary" @click="edit(selected)">Düzenle ve taşı</button>
-          <button @click="edit(undefined,selected.id)"><Plus :size="16"/>Alt kayıt</button>
-          <button :disabled="busy" @click="permissions"><Users :size="16"/>İzinler</button>
-          <button :disabled="busy" @click="save('archive')">Arşivle</button>
+          <button class="primary" @click="edit(selected)">{{ tr('Düzenle ve taşı') }}</button>
+          <button @click="edit(undefined,selected.id)"><Plus :size="16"/>{{ tr('Alt kayıt') }}</button>
+          <button :disabled="busy" @click="permissions"><Users :size="16"/>{{ tr('İzinler') }}</button>
+          <button :disabled="busy" @click="save('archive')">{{ tr('Arşivle') }}</button>
         </div>
-        <button v-else :disabled="busy" @click="save('restore')">Arşivden çıkar</button>
-        <details v-if="cat&&!selected.archived"><summary>Kategorileri birleştir</summary>
-          <label>Hedef kategori<select v-model="target"><option v-for="r in destinations" :key="r.id" :value="r.id">{{r.path}}</option></select></label>
-          <button :disabled="!target||busy" @click="save('merge')">Birleştir</button>
+        <button v-else :disabled="busy" @click="save('restore')">{{ tr('Arşivden çıkar') }}</button>
+        <details v-if="cat&&!selected.archived"><summary>{{ tr('Kategorileri birleştir') }}</summary>
+          <label>{{ tr('Hedef kategori') }}<select v-model="target"><option v-for="r in destinations" :key="r.id" :value="r.id">{{r.path}}</option></select></label>
+          <button :disabled="!target||busy" @click="save('merge')">{{ tr('Birleştir') }}</button>
         </details>
-        <button :disabled="busy" @click="save('remove')">Kaydı sil</button>
+        <button :disabled="busy" @click="save('remove')">{{ tr('Kaydı sil') }}</button>
       </template>
     </template>
   </div>
   <template v-else>
     <div class="grid grid-cols-2 gap-1 my-4">
-      <button :aria-pressed="!cat" :disabled="busy" @click="switchTab(false)"><Warehouse/>Depolama</button>
-      <button :aria-pressed="cat" :disabled="busy" @click="switchTab(true)"><Tags/>Kategoriler</button>
+      <button :aria-pressed="!cat" :disabled="busy" @click="switchTab(false)"><Warehouse/>{{ tr('Depolama') }}</button>
+      <button :aria-pressed="cat" :disabled="busy" @click="switchTab(true)"><Tags/>{{ tr('Kategoriler') }}</button>
     </div>
     <div class="flex flex-wrap gap-2 items-center mb-3">
-      <label class="flex items-center gap-2 flex-1 min-w-0"><Search :size="18"/><input type="search" aria-label="Ara" v-model="search" :placeholder="cat?'Ad, etiket, alan veya birim':'Ad veya kod'"></label>
-      <button v-if="admin" :aria-pressed="archive" aria-label="Arşiv" title="Arşiv" @click="archive=!archive"><Archive :size="17"/></button>
-      <button v-if="admin&&!archive" :disabled="busy" class="primary" @click="edit()"><Plus :size="16"/>Ekle</button>
+      <label class="flex items-center gap-2 flex-1 min-w-0"><Search :size="18"/><input type="search" :aria-label="tr('Ara')" v-model="search" :placeholder="cat?tr('Ad, etiket, alan veya birim'):tr('Ad veya kod')"></label>
+      <button v-if="admin" :aria-pressed="archive" :aria-label="tr('Arşiv')" :title="tr('Arşiv')" @click="archive=!archive"><Archive :size="17"/></button>
+      <button v-if="admin&&!archive" :disabled="busy" class="primary" @click="edit()"><Plus :size="16"/>{{ tr('Ekle') }}</button>
     </div>
-    <div v-if="!visible.length" class="text-center py-8"><PackageOpen class="mx-auto" :size="40"/><p>{{busy?'Yükleniyor…':search?'Eşleşen kayıt yok.':archive?'Arşiv boş.':'Görüntülenecek kayıt yok.'}}</p></div>
+    <div v-if="!visible.length" class="text-center py-8"><PackageOpen class="mx-auto" :size="40"/><p>{{busy?tr('Yükleniyor…'):search?tr('Eşleşen kayıt yok.'):archive?tr('Arşiv boş.'):tr('Görüntülenecek kayıt yok.')}}</p></div>
     <div v-for="r in visible" :key="r.id" class="branch" :style="{paddingLeft:Math.min(4,r.depth)*12+'px'}">
-      <button v-if="!archive&&!search.trim()&&branches.has(r.id)" :aria-label="r.name+' alt kayıtları'" :aria-expanded="!folded.has(r.id)" @click="toggle(r.id)"><ChevronRight :class="{'rotate-90':!folded.has(r.id)}"/></button>
+      <button v-if="!archive&&!search.trim()&&branches.has(r.id)" :aria-label="r.name+(' '+tr('alt kayıtları'))" :aria-expanded="!folded.has(r.id)" @click="toggle(r.id)"><ChevronRight :class="{'rotate-90':!folded.has(r.id)}"/></button>
       <button class="tree-row" @click="selected=r;message=''">
       <component :is="icons[r.icon||'']||(r.code?Box:Warehouse)" class="shrink-0" :size="21" :style="{color:r.color}"/>
       <div class="text-left flex-1 min-w-0 wrap-anywhere">

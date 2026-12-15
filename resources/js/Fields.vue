@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import {tr} from './locale'
+
 import {ref} from 'vue'
 import {Trash2,Plus,Upload} from '@lucide/vue'
 import {type Field,types,split} from './structure'
@@ -20,7 +22,7 @@ async function read(event:Event){
       (!f.options||(Array.isArray(f.options)&&f.options.every(x=>typeof x==='string'))))
     if(!valid)throw Error()
     fields.value=[...fields.value,...data.fields]
-  }catch{error.value='Geçerli bir v1 şablonu seçin. En fazla 100 alan ve 256 KB kabul edilir.'}
+  }catch{error.value=tr('Geçerli bir v1 şablonu seçin. En fazla 100 alan ve 256 KB kabul edilir.')}
 }
 function change(f:Field){
   delete f.options
@@ -29,22 +31,22 @@ function change(f:Field){
 </script>
 <template>
 <fieldset class="grid gap-3 min-w-0">
-  <legend class="font-semibold mb-3">Teknik alanlar</legend>
+  <legend class="font-semibold mb-3">{{ tr('Teknik alanlar') }}</legend>
   <div v-for="(f,i) in fields" :key="i" class="field-panel grid sm:grid-cols-2 gap-2">
-    <label>Alan adı<input v-model="f.label" required maxlength="100" placeholder="Uzunluk"></label>
-    <label>Alan anahtarı<input v-model="f.key" required pattern="[a-z][a-z0-9_]{0,49}" placeholder="length"></label>
-    <label>Veri tipi<select v-model="f.type" @change="change(f)">
+    <label>{{ tr('Alan adı') }}<input v-model="f.label" required maxlength="100" :placeholder="tr('Uzunluk')"></label>
+    <label>{{ tr('Alan anahtarı') }}<input v-model="f.key" required pattern="[a-z][a-z0-9_]{0,49}" placeholder="length"></label>
+    <label>{{ tr('Veri tipi') }}<select v-model="f.type" @change="change(f)">
       <option v-for="(label,k) in types" :key="k" :value="k">{{label}}</option>
     </select></label>
-    <label v-if="f.type==='quantity'">Birim<input v-model="f.unit" required maxlength="24" placeholder="mm"></label>
-    <label v-if="['select','multiselect'].includes(f.type)">Seçenekler (virgülle)
+    <label v-if="f.type==='quantity'">{{ tr('Birim') }}<input v-model="f.unit" required maxlength="24" placeholder="mm"></label>
+    <label v-if="['select','multiselect'].includes(f.type)">{{ tr('Seçenekler (virgülle)') }}
       <input :value="f.options?.join(', ')" required @change="f.options=split(($event.target as HTMLInputElement).value)">
     </label>
-    <button type="button" @click="fields.splice(i,1)" class="self-end"><Trash2 :size="16"/>Alanı kaldır</button>
+    <button type="button" @click="fields.splice(i,1)" class="self-end"><Trash2 :size="16"/>{{ tr('Alanı kaldır') }}</button>
   </div>
   <div class="flex gap-2 flex-wrap">
-    <button type="button" :disabled="fields.length>=100" @click="fields.push({key:'',label:'',type:'text'})"><Plus :size="16"/>Alan ekle</button>
-    <label class="filepick"><Upload :size="16"/>Şablon al<input class="sr-only" type="file" accept=".json" @change="read"></label>
+    <button type="button" :disabled="fields.length>=100" @click="fields.push({key:'',label:'',type:'text'})"><Plus :size="16"/>{{ tr('Alan ekle') }}</button>
+    <label class="filepick"><Upload :size="16"/>{{ tr('Şablon al') }}<input class="sr-only" type="file" accept=".json" @change="read"></label>
   </div>
   <p v-if="error" role="alert">{{error}}</p>
 </fieldset>

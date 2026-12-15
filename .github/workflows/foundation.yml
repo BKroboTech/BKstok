@@ -58,5 +58,5 @@ jobs:
           php vendor/bin/phpunit
           npx playwright install --with-deps chromium
           # Separate fixture databases keep login limits independent.
-          npx playwright test --workers=1 --grep-invert "Kalıcı cihaz|F5 korunur|Envanter paneli"
-          npx playwright test --workers=1 trust.spec.ts workspace.spec.ts
+          npx playwright test --workers=1 --grep-invert 'Kalıcı cihaz|F5 korunur|Envanter paneli|TR EN DE'
+          npx playwright test --workers=1 trust.spec.ts workspace.spec.ts languages.spec.ts

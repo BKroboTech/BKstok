@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import {tr} from './locale'
+
 import {computed,ref,watch} from 'vue'
 import {choices,labels,type Item,type Line,type StockData} from './stock'
 import {decimal,formatTR} from './products'
@@ -37,34 +39,34 @@ function submit(event:Event){
 </script>
 <template>
 <form v-if="options.length" @submit.prevent="submit" class="grid gap-3">
-  <label>İşlem<select v-model="action"><option v-for="a in options" :key="a" :value="a">{{labels[a]}}</option></select></label>
-  <label v-if="serial">Cihaz<select required v-model="device"><option disabled :value="undefined">Seri seçin</option>
+  <label>{{ tr('İşlem') }}<select v-model="action"><option v-for="a in options" :key="a" :value="a">{{labels[a]}}</option></select></label>
+  <label v-if="serial">{{ tr('Cihaz') }}<select required v-model="device"><option disabled :value="undefined">{{ tr('Seri seçin') }}</option>
     <option v-for="d in item.devices" :key="d.id" :value="d.id">{{item.code}}-{{String(d.number).padStart(3,'0')}} · {{d.serial}}</option>
   </select></label>
-  <label v-if="action==='purchase'">Satın alma<select required v-model="purchase"><option disabled :value="undefined">Kayıt seçin</option>
+  <label v-if="action==='purchase'">{{ tr('Satın alma') }}<select required v-model="purchase"><option disabled :value="undefined">{{ tr('Kayıt seçin') }}</option>
     <option v-for="p in item.purchases" :key="p.id" :value="p.id">{{p.purchased_on}} · {{p.supplier}} · {{formatTR(p.quantity)}} {{item.unit}}</option>
   </select></label>
   <div class="grid gap-2 sm:grid-cols-2">
-    <label>{{action==='transfer'?'Kaynak':'Konum'}}<select required v-model="location">
-      <option disabled :value="undefined">Konum seçin</option>
+    <label>{{action==='transfer'?tr('Kaynak'):tr('Konum')}}<select required v-model="location">
+      <option disabled :value="undefined">{{ tr('Konum seçin') }}</option>
       <option v-for="l in data.locations" :key="l.id" :value="l.id">{{l.path}}</option>
     </select></label>
-    <label v-if="action==='transfer'">Hedef<select required v-model="destination"><option disabled :value="undefined">Hedef seçin</option>
+    <label v-if="action==='transfer'">{{ tr('Hedef') }}<select required v-model="destination"><option disabled :value="undefined">{{ tr('Hedef seçin') }}</option>
       <option v-for="l in data.locations" :key="l.id" :value="l.id" :disabled="l.id===location">{{l.path}}</option>
     </select></label>
-    <label v-if="!['fault','repair','count','consume'].includes(action)">Stok grubu<select v-model="bucket"><option value="available">Kullanılabilir</option><option value="faulty">Arızalı</option></select></label>
+    <label v-if="!['fault','repair','count','consume'].includes(action)">{{ tr('Stok grubu') }}<select v-model="bucket"><option value="available">{{ tr('Kullanılabilir') }}</option><option value="faulty">{{ tr('Arızalı') }}</option></select></label>
   </div>
-  <p v-if="action==='count'">Bu konumdaki fiziksel miktarı girin. Fark varsa onaya gönderilir.</p>
+  <p v-if="action==='count'">{{ tr('Bu konumdaki fiziksel miktarı girin. Fark varsa onaya gönderilir.') }}</p>
   <div v-if="action!=='purchase'&&(!serial||action==='count')" class="grid grid-cols-2 gap-2">
-    <label>{{action==='count'?'Sayılan':'Miktar'}}<input required v-model="qty" :inputmode="item.tracking==='measure'?'decimal':'numeric'" :pattern="item.tracking==='measure'?'[0-9]{1,14}([.,][0-9]{1,4})?':'[0-9]{1,14}'"></label>
-    <label>Birim<select v-model="unit"><option v-for="u in choices(item)" :key="u" :value="u">{{u==='@pack'?'Paket':u}}</option></select></label>
+    <label>{{action==='count'?tr('Sayılan'):tr('Miktar')}}<input required v-model="qty" :inputmode="item.tracking==='measure'?'decimal':'numeric'" :pattern="item.tracking==='measure'?'[0-9]{1,14}([.,][0-9]{1,4})?':'[0-9]{1,14}'"></label>
+    <label>{{ tr('Birim') }}<select v-model="unit"><option v-for="u in choices(item)" :key="u" :value="u">{{u==='@pack'?tr('Paket'):u}}</option></select></label>
   </div>
-  <button v-if="action==='transfer'&&!serial&&location" type="button" @click="qty=String(available).replace(/\.0+$/,'').replace('.',',');unit=item.unit">Tümünü seç · {{formatTR(available)}} {{item.unit}}</button>
-  <label>İşlem nedeni<input required v-model="reason" maxlength="255"></label>
-  <label v-if="action!=='count'">Belge referansı (isteğe bağlı)<input v-model="document" maxlength="120"></label>
+  <button v-if="action==='transfer'&&!serial&&location" type="button" @click="qty=String(available).replace(/\.0+$/,'').replace('.',',');unit=item.unit">{{ tr('Tümünü seç ·') }} {{formatTR(available)}} {{item.unit}}</button>
+  <label>{{ tr('İşlem nedeni') }}<input required v-model="reason" maxlength="255"></label>
+  <label v-if="action!=='count'">{{ tr('Belge referansı (isteğe bağlı)') }}<input v-model="document" maxlength="120"></label>
   <div class="flex flex-wrap gap-2">
-    <button class="primary" :disabled="busy">{{action==='count'?'Sayımı kaydet':'Hareketi kaydet'}}</button>
-    <button v-if="action==='transfer'" id="queue" :disabled="busy">Toplu transfere ekle</button>
+    <button class="primary" :disabled="busy">{{action==='count'?tr('Sayımı kaydet'):tr('Hareketi kaydet')}}</button>
+    <button v-if="action==='transfer'" id="queue" :disabled="busy">{{ tr('Toplu transfere ekle') }}</button>
   </div>
 </form>
 </template>

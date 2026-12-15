@@ -1,4 +1,7 @@
 # Değişiklik geçmişi
+## [0.29.0] — 2026-12-15
+- TR, EN ve DE arasında geçiş, tarayıcıda dil tercihi, yerel sayı gösterimi ve mobil oturum testleri eklendi.
+- Dil seçimi sayfayı yeniler. Kullanıcı kayıtları ve izinler değişmez. Veritabanı geçişi gerekmez.
 ## [0.28.0] · Ön sürüm — 2026-12-15
 - Üç dilde tanıtım, örnek atölye, kurulum ve güvenlik rehberleri eklendi.
 - BKstok simgesi ve menü yazısı BKmail ve BKtiroid renkleriyle yenilendi. Poppins ExtraBold harfleri, SVG ana dosya ve küçük boyutlara özel favicon eklendi.
