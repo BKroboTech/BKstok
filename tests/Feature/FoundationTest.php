@@ -32,8 +32,13 @@ class FoundationTest extends TestCase
 
     public function test_private_shell_and_logout_never_cache(): void
     {
-        $this->actingAs($this->user);
+        $proof = bin2hex(random_bytes(32));
+        $this->actingAs($this->user)->withSession(['tab_hash' => hash('sha256', $proof)]);
         foreach (['/', '/api/inventories', $this->url] as $url) {
+            if ($url === '/api/inventories') {
+                $this->getJson($url)->assertUnauthorized();
+                $this->postJson('/tab/open', ['proof' => $proof])->assertOk();
+            }
             $response = $this->get($url)->assertOk();
             $this->assertTrue($response->headers->hasCacheControlDirective('no-store'));
             $this->assertTrue($response->headers->hasCacheControlDirective('private'));
