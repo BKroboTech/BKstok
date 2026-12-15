@@ -174,7 +174,7 @@
  .workspace main>section{box-shadow:none;border:0;padding:0}
 }
 
-.page header .bk-language{margin-left:auto;flex:none;border:1px solid #829ab680;border-radius:12px;padding:6px 4px;background:transparent;color:inherit;font:600 14px Poppins,sans-serif;min-height:40px;cursor:pointer}
+.page header .bk-language{margin-left:auto;flex:none;border:1px solid #829ab680;border-radius:12px;padding:6px 4px;background:transparent;color:inherit;font:600 14px Poppins,sans-serif;min-height:44px;min-width:44px;cursor:pointer}
 .bk-language option{background:white;color:#14243b}
 .page header .bk-language:focus-visible{outline:3px solid #2599df}
-@media(max-width:520px){.page header .bk-language{padding:4px 1px;font-size:12px}.page header .brand span{display:none}.workspace .greeting{min-width:0}.page header nav button{padding:6px;min-width:32px}}
+@media(max-width:520px){.page header .bk-language{padding:4px 1px;font-size:12px}.page header .brand span{display:none}.workspace .greeting{min-width:0}.page header nav button{padding:6px;min-width:44px}}
