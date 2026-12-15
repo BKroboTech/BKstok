@@ -50,11 +50,11 @@ jobs:
           php artisan migrate --env=testing
           php artisan migrate:rollback --env=testing
           php artisan migrate --env=testing
-          php vendor/bin/phpunit
       - run: |
           npm ci --ignore-scripts
           npm audit
           npm run check
           npm run build
+          php vendor/bin/phpunit
           npx playwright install --with-deps chromium
           npx playwright test --workers=1
