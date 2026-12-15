@@ -1,4 +1,4 @@
-import messages from './messages.json'
+import messages from './messages'
 
 export const languages = {tr:'Türkçe', en:'English', de:'Deutsch'} as const
 type Language = keyof typeof languages

@@ -1,4 +1,4 @@
-{
+export default {
   "AI araştırması ve sağlayıcı ayarları": [
     "AI research and providers",
     "KI-Recherche und Anbieter"
@@ -3239,4 +3239,4 @@
     "Stock in",
     "Zugang"
   ]
-}
+} as Record<string,[string,string]>
