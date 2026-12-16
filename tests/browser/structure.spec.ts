@@ -16,6 +16,7 @@ test('Kutu, kategori, şablon ve taşıma',async({page})=>{
   const template=await xlsx
   await page.getByLabel('Excel veya JSON yükle').setInputFiles({name:'sample.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:await (await import('node:fs/promises')).readFile(await template.path())})
   await expect(page.getByText('Değişiklik önizlemesi · 2')).toBeVisible()
+  await expect(page.locator('.exchange ol')).toContainText('Code D1-R1')
   await fits()
   await button('Listeye dön').click()
   await button('Toplu oluştur').click()

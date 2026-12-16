@@ -39,8 +39,8 @@ trait StructureExchange
         $sample = ['Ref' => 'A', 'Parent' => '', 'Name' => $tree->table === 'locations' ? 'Dolap 1' : 'Kitaplar', 'Position' => '1']
             + ($tree->table === 'locations' ? ['Kind' => 'Dolap', 'Code' => 'D1', 'Box' => '']
                 : ['Color' => '#0D70B0', 'Icon' => 'Folder', 'Tags' => '[]', 'Fields' => '[]']) + ['Revision' => ''];
-        $child = ['Ref' => 'B', 'Parent' => 'A'] + ($tree->table === 'locations'
-            ? ['Name' => 'Raf 1', 'Kind' => 'Raf', 'Code' => 'D1-R1'] : ['Name' => 'Bilim']) + $sample;
+        $child = array_replace($sample, ['Ref' => 'B', 'Parent' => 'A'] + ($tree->table === 'locations'
+            ? ['Name' => 'Raf 1', 'Kind' => 'Raf', 'Code' => 'D1-R1'] : ['Name' => 'Bilim']));
         if ($request->input('action') === 'parse') {
             $file = $request->validate(['file' => 'required|file|max:1536|extensions:xlsx'])['file'];
             $table = ProductTable::excel($file->getRealPath(), 1000);
