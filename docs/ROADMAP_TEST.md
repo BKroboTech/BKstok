@@ -1,6 +1,8 @@
 # Geliştirme ve kabul planı
 v0.1 altyapı; v0.2 auth/RBAC; v0.3 konum/kategori; v0.4 ürün; v0.5 stok; v0.6 medya; v0.7 AI Import; v0.8 proje/rezervasyon/ödünç; v0.9 rapor/backup/güvenlik; v0.10 AI API; v0.11 PWA doğrulama; v1.0 kararlı. Mobil ve güvenlik ilk dilimden. Her dilimde gereksinim ID → test → sonuç izlenebilirliği. Unit, DB integration, HTTP policy, browser E2E, gerçek cihaz ve restore testi. CI yeşil olmadan main merge yok (koruma ayarı henüz yapılmadı).
 Kritik kabul senaryoları: viewer doğrudan API ile yazamaz; tenant A tenant B ID/dosya/export/job/cache erişemez; transfer 100+50→70+80 toplam 150; paralel çıkış negatif yaratmaz; retry çift hareket yaratmaz; kutu taşıma tüm adresleri günceller; döngü reddedilir; 100 toplam/20 rezerve/10 ödünç/5 arızalı →65 kullanılabilir/90 fiziksel; sayım farkı ters kayıtla; 25m−150cm=23.5m; seri cihaz iki konumda olamaz; AI taslak onaysız aktif olmaz; bozuk/zararlı paket reddedilir; orijinal foto korunur; backup restore DB ve medya tutarlı; logout sonrası özel cache yok; iPhone/Android kamera, PWA, 320px ve masaüstü light/dark. [v0.11 yerel kabul sonuçları ve açık kontroller](PWA.md).
-Açık kararlar: hosting sürümleri ve limitler, kesin bağımlılık sürümleri, ERD/migration, envanterler arası transfer ayrıntısı, bildirim kanalları, AI sağlayıcı fiyatları ve limitleri, paket şema finali, yedek hedefi/anahtar yönetimi, lisans ve genel yayın. Ürün sahibi onayıyla kapatılır.
+Açık kararlar: hosting sürümleri ve limitler, kesin bağımlılık sürümleri, ERD/migration, envanterler arası transfer ayrıntısı, bildirim kanalları, AI sağlayıcı fiyatları ve limitleri, paket şema finali, yedek hedefi/anahtar yönetimi. Ürün sahibi onayıyla kapatılır.
 
 Değerleme son alım fiyatı ve sahip olunan miktarla para birimi bazında yapılır. Kur dönüşümü yoktur. [v0.19 öncelikleri ve kabul kanıtları](AUDIT_019.md).
+
+16.12.2026 · BKstok herkese açık olarak [MIT lisansıyla](../LICENSE) yayımlandı.

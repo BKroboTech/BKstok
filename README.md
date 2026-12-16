@@ -13,6 +13,7 @@
 
 <p align="center">
   <a href="https://github.com/BKroboTech/BKstok/releases"><img alt="Sürüm" src="https://img.shields.io/badge/sürüm-v0.29.0-orange"></a>
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/lisans-MIT-blue"></a>
   <img alt="PHP 8.3+" src="https://img.shields.io/badge/PHP-8.3%2B-777bb4">
   <img alt="Laravel 13" src="https://img.shields.io/badge/Laravel-13-ff4136">
   <img alt="TR EN DE" src="https://img.shields.io/badge/dil-TR%20%C2%B7%20EN%20%C2%B7%20DE-orange">
@@ -170,10 +171,6 @@ Yeni bir özellik için önce bir [öneri açın](https://github.com/BKroboTech/
 
 ## Lisans / License
 
-© 2026 BKroboTech
+[MIT](LICENSE) © 2026 BKroboTech
 
-BKstok için henüz açık kaynak lisansı verilmemiştir. Üçüncü taraf bileşenler kendi lisanslarına tabidir.
-
-No open-source license has been granted for BKstok. Third-party components retain their own licenses.
-
-Für BKstok wurde bisher keine Open-Source-Lizenz erteilt. Für Drittkomponenten gelten deren eigene Lizenzen.
+BKstok’u ticari amaçlarla da kullanabilir, değiştirebilir ve dağıtabilirsiniz. Kopyalarda ve yazılımın önemli bölümlerinde telif ve izin metnini koruyun. Üçüncü taraf bileşenler kendi lisanslarına tabidir.

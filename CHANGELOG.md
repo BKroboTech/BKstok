@@ -1,5 +1,8 @@
 # Değişiklik geçmişi
 
+## 2026-12-16 · Lisans
+- BKstok, MIT lisansıyla yayımlandı. Telif sahibi BKroboTech.
+
 ## 2026-12-16 · Belgeler
 - Üç dilde tanıtım, örnek stok hareketleri, test komutları ve özel güvenlik bildirimi bağlantısı güncellendi.
 
