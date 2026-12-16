@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/BKroboTech/BKstok/releases"><img alt="Sürüm" src="https://img.shields.io/badge/sürüm-v0.29.0-orange"></a>
+  <a href="https://github.com/BKroboTech/BKstok/releases"><img alt="Sürüm" src="https://img.shields.io/badge/sürüm-v0.30.0-orange"></a>
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/lisans-MIT-blue"></a>
   <img alt="PHP 8.3+" src="https://img.shields.io/badge/PHP-8.3%2B-777bb4">
   <img alt="Laravel 13" src="https://img.shields.io/badge/Laravel-13-ff4136">
@@ -77,6 +77,10 @@ Bir projeye başlamak için dokuz sensör gerekiyor. Listede on tane var. Kutuyu
 
 [Özellikleri ve kullanım sınırlarını inceleyin →](OZELLIKLER.md)
 
+### Hangi sürümü kullanıyorum?
+
+Giriş ekranının altında veya masaüstünde sol menüde **Hakkında** düğmesine bakın. Telefonda **Diğer → Hakkında** yolunu izleyin. Buradaki sürüm notları, kullandığınız sürüme aittir.
+
 ### Kurulum ve gizlilik
 
 [Kurulum rehberi](KURULUM.md) ile boş bir deneme veritabanında başlayın. Sağ üstteki **TR · EN · DE** menüsü seçiminizi tarayıcıda saklar. Dil değişikliği sayfayı yenilediği için açık formu önce kaydedin.
@@ -100,6 +104,8 @@ You need nine sensors. Your list says ten, but two are on loan and one is faulty
 - 📍 **Find the right shelf.** Search by model, barcode or tag and follow the location path.
 - 🤝 **Track partial returns.** Check one item back in and keep the remaining loan open.
 - 📊 **Plan purchases.** Check shortages and review stock value by currency.
+
+Open **About** on desktop or **More → About** on mobile for the installed version and release notes.
 
 ### Features
 
@@ -127,6 +133,8 @@ Für ein Projekt brauchen Sie neun Sensoren. Zehn sind erfasst, zwei verliehen u
 - 📍 **Gezielt suchen.** Über Modell, Barcode oder Etikett bis zum richtigen Fach gelangen.
 - 🤝 **Teilrückgaben erfassen.** Ein Gerät zurücknehmen und die restliche Ausleihe im Blick behalten.
 - 📊 **Einkäufe planen.** Fehlmengen prüfen und den Bestandswert je Währung sehen.
+
+Die installierte Version und die Versionshinweise finden Sie unter **Über**, auf dem Smartphone unter **Mehr → Über**.
 
 ### Funktionen
 

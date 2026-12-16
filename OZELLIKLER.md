@@ -4,6 +4,10 @@
 
 [Günlük kullanım](#günlük-kullanım) · [Erişim ve kurtarma](#erişim-ve-kurtarma) · [Sürüm sınırları](#bu-sürümün-sınırları)
 
+## Hakkında
+
+Giriş ekranında veya sol menüde **Hakkında**, telefonda **Diğer → Hakkında** seçeneğini açın. Sürüm numarası, geliştirici ve iletişim bilgileri, GitHub deposu, ilgili sürümün notları ve MIT lisansı burada yer alır.
+
 ## Dil seçimi
 
 Üst menüde TR, EN veya DE seçin. Tercih tarayıcıya özeldir. Ürün adları, kategori adları ve notlar özgün dilinde kalır. Sunucu mesajları, dosya çıktıları ve çevrimdışı ekran Türkçe metin içerebilir.
@@ -42,4 +46,4 @@
 - CSV, XLSX ve JSON çıktıları desteklenir. PDF için tarayıcının yazdırma penceresini kullanın.
 - Medya için çalışan bir [dosya tarayıcısı](docs/MEDIA.md) gerekir. Kontrol başarısız olursa yüklemeyi zorlamayın.
 - [AI paketleri](docs/AI_PACKAGE.md) taslak olarak incelenir. Harici hizmetler ve otomatik uzak yedekleme temel kurulumun parçası değildir.
-- [Gereksinim tablosu](docs/TRACEABILITY.md) planlanan işleri de içerir. Bu sayfadaki kapsam v0.29.0 sürümüne aittir.
+- [Gereksinim tablosu](docs/TRACEABILITY.md) planlanan işleri de içerir. Bu sayfadaki kapsam v0.30.0 sürümüne aittir.

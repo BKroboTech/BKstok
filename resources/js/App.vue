@@ -2,6 +2,10 @@
 import {tr,language,languages,changeLanguage} from './locale'
 
 import Overview from './Overview.vue'
+import About from './About.vue'
+import {Info} from '@lucide/vue'
+import {version} from '../../package.json'
+const about=ref<InstanceType<typeof About>>()
 import {Home,Menu,Package,Plus,Ellipsis,ArrowRightLeft,ChartColumn} from '@lucide/vue'
 import {computed,ref, onMounted} from 'vue'
 import {Sun, Moon, Monitor, ArrowRight, Boxes, LogOut, UserRound, LockKeyhole} from '@lucide/vue'
@@ -194,6 +198,7 @@ async function login(event:Event){
     <button class="wide" :aria-current="stock?'page':undefined" :aria-label="tr('Stok işlemleri')" @click="go('stock')"><ArrowRightLeft/><span>{{ tr('Stok işlemleri') }}</span></button>
     <button v-if="canReport" class="wide" :aria-current="reports?'page':undefined" :aria-label="tr('Envanter raporları')" @click="go('reports')"><ChartColumn/><span>{{ tr('Raporlar') }}</span></button>
     <button class="wide" :aria-current="security?'page':undefined" :aria-label="tr('Ayarlar')" @click="go('security')"><ShieldCheck/><span>{{ tr('Ayarlar') }}</span></button>
+    <button class="wide" :aria-label="tr('Hakkında')+' · v'+version" @click="about?.open()"><Info/><span>{{tr('Hakkında')}} <small>v{{version}}</small></span></button>
     <div class="wide profile"><b>{{user.slice(0,2).toLocaleUpperCase('tr')}}</b><div>{{user}}<small>{{labels[current.role]}}</small></div></div>
     <button class="mobile" :aria-expanded="more" @click="more=!more"><Ellipsis/><span>{{ tr('Diğer') }}</span></button>
   </nav>
@@ -253,6 +258,7 @@ async function login(event:Event){
         <button v-if="canReport" @click="go('reports')"><ChartColumn/>{{ tr('Raporlar') }}</button>
         <button v-if="current.role==='admin'" @click="go('members')"><Users/>{{ tr('Kullanıcılar') }}</button>
         <button @click="go('security')"><ShieldCheck/>{{ tr('Hesap güvenliği') }}</button>
+        <button v-if="more" @click="about?.open()"><Info/>{{tr('Hakkında')}} · v{{version}}</button>
       </div>
       <Security v-if="security" :covered="covered" :locked="locked" :must-change="mustChange" @close="security=false"/>
       <Reports v-else-if="reports" :title="reports.name" :path="'/api/workspaces/'+reports.workspace_id+'/inventories/'+reports.id" @close="reports=undefined"/>
@@ -273,6 +279,8 @@ async function login(event:Event){
       </template>
     </section>
     <InstallApp v-if="!offline&&!resetToken"/>
+    <button v-if="!ready&&!offline" class="mx-auto text-sm" @click="about?.open()"><Info :size="17"/> {{tr('Hakkında')}} · v{{version}}</button>
   </main>
+  <About v-if="!covered&&!offline" ref="about"/>
 </div>
 </template>

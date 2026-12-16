@@ -1,4 +1,13 @@
 export default {
+  "Hakkında": ["About", "Über"],
+  "BKstok hakkında": ["About BKstok", "Über BKstok"],
+  "Envanter ve stok yönetimi": ["Inventory and stock management", "Inventar- und Bestandsverwaltung"],
+  "Sürüm": ["Version", "Version"],
+  "Geliştirici": ["Developer", "Entwickler"],
+  "GitHub deposu": ["GitHub repository", "GitHub-Repository"],
+  "Sürüm notları": ["Release notes", "Versionshinweise"],
+  "MIT lisansı": ["MIT license", "MIT-Lizenz"],
+  "Kapat": ["Close", "Schließen"],
   "AI araştırması ve sağlayıcı ayarları": [
     "AI research and providers",
     "KI-Recherche und Anbieter"

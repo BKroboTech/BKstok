@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test'
+import {readFileSync} from 'node:fs'
 
 test('TR EN DE · language persists without translating inventory data',async({page})=>{
   await page.setViewportSize({width:375,height:840})
@@ -10,6 +11,15 @@ test('TR EN DE · language persists without translating inventory data',async({p
     await expect(picker).toHaveValue(code)
   }
   await expect(picker).toHaveValue('tr')
+  const {version}=JSON.parse(readFileSync('package.json','utf8'))
+  const about=page.getByRole('dialog')
+  await page.getByRole('button',{name:'Hakkında · v'+version}).click()
+  await expect(about.getByText('Sürüm v'+version)).toBeVisible()
+  await expect(about.getByText('Bahadır KONDUR')).toBeVisible()
+  await expect(about.getByText('info@bahadirkondur.com')).toHaveAttribute('href','mailto:info@bahadirkondur.com')
+  await expect(about.getByText('Sürüm notları')).toHaveAttribute('href','https://github.com/BKroboTech/BKstok/releases/tag/v'+version)
+  await page.keyboard.press('Escape')
+  await expect(about).toBeHidden()
   await page.evaluate(()=>document.fonts.ready)
   await page.screenshot({path:'.tools/language-login.png'})
   await choose('en')
@@ -18,6 +28,11 @@ test('TR EN DE · language persists without translating inventory data',async({p
   await page.getByLabel('Password',{exact:true}).fill(process.env.FIXTURE_PASSWORD!)
   await page.getByRole('button',{name:'Sign in',exact:true}).click()
   await expect(page.getByText('My inventories',{exact:true})).toBeVisible()
+  await page.getByRole('button',{name:'More',exact:true}).click()
+  await page.getByRole('button',{name:'About · v'+version}).click()
+  await expect(about.getByText('About BKstok')).toBeVisible()
+  await about.getByRole('button',{name:'Close'}).click()
+  await page.keyboard.press('Escape')
   await expect(page.locator('.metrics')).toBeVisible()
   await page.evaluate(()=>document.fonts.ready)
   await page.screenshot({path:'.tools/language-en.png'})
@@ -27,6 +42,11 @@ test('TR EN DE · language persists without translating inventory data',async({p
   await page.evaluate(()=>document.fonts.ready)
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
   await page.screenshot({path:'.tools/language-de.png'})
+  await page.setViewportSize({width:1280,height:800})
+  await page.getByRole('button',{name:'Über · v'+version}).click()
+  await expect(about.getByText('Über BKstok')).toBeVisible()
+  await about.getByRole('button',{name:'Schließen'}).click()
+  await page.setViewportSize({width:375,height:840})
   await choose('tr')
   await expect(page.getByText('Envanterlerim',{exact:true})).toBeVisible()
   await page.getByRole('button',{name:'Koyu',exact:true}).click()
