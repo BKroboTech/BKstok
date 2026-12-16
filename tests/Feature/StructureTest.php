@@ -48,6 +48,28 @@ class StructureTest extends TestCase
         $this->actingAs($this->admin);
     }
 
+    public function test_bulk_locations_scope_retry_and_atomicity(): void
+    {
+        $row = ['parent' => null, 'name' => 'A', 'kind' => 'Dolap', 'position' => 1, 'physical_code' => 'D7'];
+        $payload = ['action' => 'bulk', 'parent_id' => null, 'request_id' => (string) Str::uuid(),
+            'items' => [$row, ['parent' => 0, 'physical_code' => 'D7-R1', 'kind' => 'Raf'] + $row]];
+        $this->actingAs($this->viewer)->postJson($this->loc, $payload)->assertForbidden();
+        $this->actingAs($this->admin);
+        $other = $this->add('/api/workspaces/72/inventories/72/locations', $row + ['parent_id' => null]);
+        $this->postJson($this->loc, ['parent_id' => $other] + $payload)->assertNotFound();
+        $bad = $payload;
+        $bad['items'][1]['parent'] = 1;
+        $this->postJson($this->loc, $bad)->assertUnprocessable();
+        $id = $this->add($this->loc, $payload);
+        $this->assertSame($id, $this->add($this->loc, $payload));
+        $this->assertDatabaseHas('locations', ['inventory_id' => 71, 'physical_code' => 'D7-R1', 'parent_id' => $id]);
+        $payload['items'][0]['physical_code'] = 'D8';
+        $this->postJson($this->loc, $payload)->assertConflict();
+        $payload['request_id'] = (string) Str::uuid();
+        $this->postJson($this->loc, $payload)->assertUnprocessable();
+        $this->assertDatabaseMissing('locations', ['inventory_id' => 71, 'physical_code' => 'D8']);
+    }
+
     private function add(string $url, array $data): int
     {
         return $this->postJson($url, $data + ['request_id' => Str::uuid()->toString()])->assertOk()->json('id');

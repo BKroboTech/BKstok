@@ -7,6 +7,12 @@ import {Folder,Cpu,Wrench,Cable,Box,Layers,Battery,Lightbulb,ChevronLeft,Chevron
 import {api} from './api'
 import {type Row,type Field,types,split,saveTemplate} from './structure'
 import Fields from './Fields.vue'
+import BulkLocations from './BulkLocations.vue'
+const bulk=ref(false)
+async function created(count:number){
+  bulk.value=false;search.value='';await load(false)
+  if(!message.value)message.value=tr('Oluşturulan konum sayısı')+' · '+count
+}
 
 const props=defineProps<{path:string,title:string,admin:boolean,initial?:number}>()
 defineEmits(['close'])
@@ -98,6 +104,9 @@ async function save(action:string){
 
 <template>
 <div class="structure identity">
+  <p v-if="bulk">{{title}}</p>
+  <BulkLocations v-if="bulk&&admin" :key="endpoint" :rows="rows" :endpoint="endpoint" @saved="created" @cancel="bulk=false"/>
+  <template v-else>
   <button class="back" :disabled="busy" @click="draft||selected?back():$emit('close')"><ChevronLeft :size="18"/>{{draft||selected?tr('Listeye dön'):tr('Envanterler')}}</button>
   <p class="wrap-anywhere">{{title}}</p>
   <h1>{{draft?(draft.id?tr('Düzenle ve taşı'):cat?tr('Yeni kategori'):tr('Yeni konum')):selected?.name||tr('Depolama ve kategoriler')}}</h1>
@@ -110,7 +119,7 @@ async function save(action:string){
     </select></label>
     <div class="grid sm:grid-cols-2 gap-3" v-if="!cat">
       <label>{{ tr('Konum türü') }}<input list="kinds" required maxlength="40" v-model="draft.kind" :disabled="!!draft.code"></label>
-      <datalist id="kinds"><option v-for="k in [tr('Oda'),tr('Dolap'),tr('Raf'),tr('Çekmece'),tr('Kutu'),tr('Bölme')]" :key="k">{{k}}</option></datalist>
+      <datalist id="kinds"><option v-for="k in [tr('Oda'),tr('Dolap'),tr('Keson'),tr('Raf'),tr('Çekmece'),tr('Kutu'),tr('Bölme')]" :key="k">{{k}}</option></datalist>
       <label>{{ tr('Fiziksel kod (isteğe bağlı)') }}<input maxlength="64" v-model="draft.physical_code"></label>
       <small v-if="draft.kind===tr('Kutu')">{{draft.code||tr('Kutu kodu kaydedildiğinde atanır.')}}</small>
     </div>
@@ -177,6 +186,7 @@ async function save(action:string){
       <button v-if="admin" :aria-pressed="archive" :aria-label="tr('Arşiv')" :title="tr('Arşiv')" @click="archive=!archive"><Archive :size="17"/></button>
       <button v-if="admin&&!archive" :disabled="busy" class="primary" @click="edit()"><Plus :size="16"/>{{ tr('Ekle') }}</button>
     </div>
+    <button v-if="admin&&!cat&&!archive" class="mb-3" :disabled="busy" @click="bulk=true"><Plus :size="16"/>{{tr('Toplu oluştur')}}</button>
     <div v-if="!visible.length" class="text-center py-8"><PackageOpen class="mx-auto" :size="40"/><p>{{busy?tr('Yükleniyor…'):search?tr('Eşleşen kayıt yok.'):archive?tr('Arşiv boş.'):tr('Görüntülenecek kayıt yok.')}}</p></div>
     <div v-for="r in visible" :key="r.id" class="branch" :style="{paddingLeft:Math.min(4,r.depth)*12+'px'}">
       <button v-if="!archive&&!search.trim()&&branches.has(r.id)" :aria-label="r.name+(' '+tr('alt kayıtları'))" :aria-expanded="!folded.has(r.id)" @click="toggle(r.id)"><ChevronRight :class="{'rotate-90':!folded.has(r.id)}"/></button>
@@ -190,6 +200,7 @@ async function save(action:string){
     </button>
     </div>
   </template>
+</template>
 </div>
 </template>
 <style scoped>

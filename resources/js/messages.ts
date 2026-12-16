@@ -1,4 +1,101 @@
 export default {
+  "Fiziksel kod daha önce kullanılmış.": ["Physical code already used.","Physischer Code bereits vergeben."],
+  "Keson": [
+    "Drawer unit",
+    "Rollcontainer"
+  ],
+  "Üst Kapak": [
+    "Upper door",
+    "Obere Tür"
+  ],
+  "Orta Kapak": [
+    "Middle door",
+    "Mittlere Tür"
+  ],
+  "Alt Kapak": [
+    "Lower door",
+    "Untere Tür"
+  ],
+  "Sol": [
+    "Left",
+    "Links"
+  ],
+  "Sağ": [
+    "Right",
+    "Rechts"
+  ],
+  "Sol Dolap": [
+    "Left cabinet",
+    "Linker Schrank"
+  ],
+  "Sağ Dolap": [
+    "Right cabinet",
+    "Rechter Schrank"
+  ],
+  "Kod biçimini kontrol edin.": [
+    "Check the code format.",
+    "Codeformat prüfen."
+  ],
+  "Kod kullanımda": [
+    "Code already in use",
+    "Code bereits vergeben"
+  ],
+  "Başlangıç ve adet pozitif tam sayı olmalı.": [
+    "Use positive whole numbers for start and quantity.",
+    "Start und Anzahl müssen positive ganze Zahlen sein."
+  ],
+  "Bir seferde en fazla 500 konum oluşturabilirsiniz.": [
+    "Create up to 500 locations at once.",
+    "Maximal 500 Lagerorte pro Vorgang."
+  ],
+  "Toplu oluştur": [
+    "Create in bulk",
+    "Mehrere anlegen"
+  ],
+  "Şablonları birleştirin veya kendi dizinizi kurun. Kaydedene kadar konum eklenmez.": [
+    "Combine templates or build a custom series. Locations are added only when you save.",
+    "Vorlagen kombinieren oder eine eigene Serie erstellen. Erst beim Speichern werden Lagerorte angelegt."
+  ],
+  "4 raf ve alt kapak": [
+    "4 shelves and lower door",
+    "4 Fächer und untere Tür"
+  ],
+  "6 kapak": [
+    "6 doors",
+    "6 Türen"
+  ],
+  "5 çekmeceli keson": [
+    "5-drawer unit",
+    "Container mit 5 Schubladen"
+  ],
+  "Özel dizi": [
+    "Custom series",
+    "Eigene Serie"
+  ],
+  "Grubu kaldır": [
+    "Remove group",
+    "Gruppe entfernen"
+  ],
+  "Alt seviye": [
+    "Child level",
+    "Unterebene"
+  ],
+  "Son seviyeyi kaldır": [
+    "Remove last level",
+    "Letzte Ebene entfernen"
+  ],
+  "Konum önizlemesi": [
+    "Location preview",
+    "Vorschau der Lagerorte"
+  ],
+  "Konumları kaydet": [
+    "Save locations",
+    "Lagerorte speichern"
+  ],
+  "Oluşturulan konum sayısı": [
+    "Locations created",
+    "Angelegte Lagerorte"
+  ],
   "Hakkında": ["About", "Über"],
   "BKstok hakkında": ["About BKstok", "Über BKstok"],
   "Envanter ve stok yönetimi": ["Inventory and stock management", "Inventar- und Bestandsverwaltung"],

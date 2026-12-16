@@ -39,6 +39,10 @@ class StructureController
                 return response()->json(['id' => $previous->node_id]);
             }
 
+            if (! $node && $resource === 'locations' && $request->input('action') === 'bulk') {
+                return $this->bulk($request, $tree, $actor, $id, $hash);
+            }
+
             $row = $node ? $tree->query()->where('id', $node)->firstOrFail() : null;
             $action = $node ? $request->validate(['action' => 'required|in:save,archive,restore,remove,merge,access'])['action'] : 'create';
             $parent = $row?->parent_id;
@@ -95,6 +99,46 @@ class StructureController
 
             return response()->json(['id' => $node]);
         }, 3);
+    }
+
+    // In the same locked transaction as single creates. Parent indices only point backwards.
+    private function bulk(Request $request, InventoryTree $tree, object $actor, string $id, string $hash)
+    {
+        $data = $request->validate([
+            'parent_id' => 'present|nullable|integer|min:1',
+            'items' => 'required|array|list|min:1|max:500',
+        ]);
+        $root = $data['parent_id'];
+        if ($root !== null) {
+            $tree->query()->where('id', $root)->where('archived', false)->firstOrFail();
+        }
+        $ids = [];
+        foreach ($data['items'] as $i => $item) {
+            InventoryTree::ensure(is_array($item), 'Geçersiz konum.');
+            $entry = validator($item, [
+                'parent' => 'present|nullable|integer|min:0|lt:'.$i,
+                'name' => 'required|string|max:120',
+                'kind' => 'required|string|max:40',
+                'physical_code' => ['required', 'string', 'max:64', 'regex:/^[A-Z][A-Z0-9-]*$/D', 'not_regex:/^K[0-9]+$/D'],
+                'position' => 'required|integer|min:0|max:999999',
+            ])->validate();
+            InventoryTree::ensure(mb_strtolower($entry['kind']) !== 'kutu', 'Kutuları tek tek ekleyin.');
+            $parent = $entry['parent'] === null ? $root : $ids[(int) $entry['parent']];
+            unset($entry['parent']);
+            try {
+                $ids[$i] = $tree->query()->insertGetId($tree->scope + $entry + ['parent_id' => $parent]);
+            } catch (UniqueConstraintViolationException) {
+                InventoryTree::ensure(false, 'Fiziksel kod daha önce kullanılmış.');
+            }
+            DB::table('structure_events')->insert($tree->scope + [
+                'actor_id' => $actor->user_id, 'resource' => 'locations', 'action' => 'create',
+                'node_id' => $ids[$i], 'old_parent' => null, 'new_parent' => $parent,
+                'request_id' => $i === 0 ? $id : (string) \Illuminate\Support\Str::uuid(), 'fingerprint' => $hash,
+            ]);
+        }
+        $tree->listing($actor);
+
+        return response()->json(['id' => $ids[0]]);
     }
 
     private function validateNode(Request $request, InventoryTree $tree, ?object $row): array

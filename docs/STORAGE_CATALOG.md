@@ -22,3 +22,29 @@ API kökü `/api/workspaces/{workspace}/inventories/{inventory}`. Alt kaynaklar 
 ## Test ve geri dönüş
 
 `php vendor/bin/phpunit`, `npm.cmd run check`, `npm.cmd run build`, `npx playwright test`. MariaDB testleri sentetik iki kapsamla, tarayıcı testleri ayrı SQLite fixture ile çalışır. Migration 000003 için geri alma tabloları kaldırır. Veri içeren ortamda önce doğrulanmış yedek gerekir. Canlı ortamda işlem yapılmadı.
+
+## Toplu konum oluşturma · v0.31.0
+
+**Depolama → Toplu oluştur** yalnızca seçili envanterin yöneticisine açıktır. Ana seviyeyi veya mevcut bir üst konumu seçin. Üst konumun fiziksel kodu varsa önek olarak kullanılır. Kodsuz üstlerde aynı envanterde benzersiz bir başlangıç seçin.
+
+- **4 raf ve alt kapak** bir dolap, dört raf ve tek numarasız alt kapak ekler.
+- **6 kapak** üst, orta ve alt sıralarda soldan sağa ikişer kapak ekler.
+- **5 çekmeceli keson** çekmece sayısı değiştirilebilen bir dizidir.
+- **Özel dizi** ile tür, başlangıç ve adet seçin. **Alt seviye** her üst konum için aynı diziyi tekrarlar. Örneğin iki dolap ve her birinde üç raf, sekiz kayıt oluşturur. En fazla sekiz yeni seviye ve işlem başına 500 konum eklenebilir.
+
+Önizlemedeki toplam ana konumları da içerir. İsim ve kodları kontrol ettikten sonra **Konumları kaydet** düğmesine basın. İptal kaydetmez. Çakışmada işlem bütünüyle geri alınır. Arşivlenmiş ve mantıksal olarak silinmiş kodlar tekrar kullanılamaz. Mevcut kayıtlar birleştirilmez. Mevcut bir dolaba raf eklemek için dolabı üst konum seçip özel diziyi Raf ile başlatın.
+
+| Tür | Kod | Örnek |
+|---|---|---|
+| Dolap ve raf | D, R | D1-R1 |
+| Üst, orta, alt kapak | UK, OK, AK | D2-UK1, D2-OK2, D2-AK1 |
+| Tek alt kapak | AK | D1-AK |
+| Keson ve çekmece | KS, C | KS1-C4 |
+| İç bölme | B | KS1-C4-B1 |
+| Saklama kutusu | K | Tekli eklemede otomatik K01 |
+
+**B** iç bölmeler için önerilen yeni önektir. Kutu ve ürün numaraları bu işlemde üretilmez. Şablonlar boş envanterde örnek kodlar üretir, mevcut kodlara göre başlangıç değişebilir.
+
+**EN** · Storage → Create in bulk. Combine templates or add child levels in a custom series. Check the preview before saving. Only inventory admins can save, up to 500 locations at once.
+
+**DE** · Lagerorte → Mehrere anlegen. Vorlagen kombinieren oder Unterebenen hinzufügen. Vor dem Speichern die Vorschau prüfen. Nur Inventaradministratoren dürfen bis zu 500 Lagerorte pro Vorgang anlegen.

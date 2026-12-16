@@ -10,7 +10,7 @@ export async function api(path:string,method='GET',data?:unknown){
   if(!response.ok){
     if(response.status===422 && /\/(categories|locations|stock)(\/|$)/.test(path)){
       const result=await response.json()
-      throw Error(result.errors?.structure?.[0]||(path.endsWith('/stock')?tr('Miktarı, birimi ve işlem bilgilerini kontrol edin.'):tr('Ad, kod, alan ve seçim değerlerini kontrol edin.')))
+      throw Error((result.errors?.structure?.[0] && tr(result.errors.structure[0]))||(path.endsWith('/stock')?tr('Miktarı, birimi ve işlem bilgilerini kontrol edin.'):tr('Ad, kod, alan ve seçim değerlerini kontrol edin.')))
     }
     if(response.status===422 && path.includes('/products')){
       const result=await response.json()

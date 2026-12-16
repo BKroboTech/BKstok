@@ -4,6 +4,10 @@
 
 [Günlük kullanım](#günlük-kullanım) · [Erişim ve kurtarma](#erişim-ve-kurtarma) · [Sürüm sınırları](#bu-sürümün-sınırları)
 
+## Toplu depolama
+
+**Depolama → Toplu oluştur** ile dolap, raf, kapak, keson, çekmece ve bölmeleri tek işlemde ekleyin. [Şablonlar ve kod sözlüğü](docs/STORAGE_CATALOG.md)
+
 ## Hakkında
 
 Giriş ekranında veya sol menüde **Hakkında**, telefonda **Diğer → Hakkında** seçeneğini açın. Sürüm numarası, geliştirici ve iletişim bilgileri, GitHub deposu, ilgili sürümün notları ve MIT lisansı burada yer alır.

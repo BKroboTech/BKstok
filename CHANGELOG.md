@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## [0.31.0] — 2026-12-16
+
+- Depolama için çok seviyeli toplu oluşturma, üç şablon, kod önizlemesi ve çakışmada tüm işlemi geri alma. Veritabanı değişikliği yok.
+
 ## [0.30.2] — 2026-12-16
 
 - iPhone durum çubuğundaki sabit koyu katman kaldırıldı. Giriş ve envanter başlıkları güvenli alanın 24 px altında başlar.
