@@ -4,6 +4,7 @@
 - BKstok, MIT lisansıyla yayımlandı. Telif sahibi BKroboTech.
 
 ## 2026-12-16 · Belgeler
+- İletişim tablosu ve geliştirici imzası BKtiroid ile aynı düzene getirildi.
 - Üç dilde tanıtım, örnek stok hareketleri, test komutları ve özel güvenlik bildirimi bağlantısı güncellendi.
 
 ## [0.29.0] — 2026-12-15

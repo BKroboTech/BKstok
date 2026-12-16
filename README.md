@@ -141,13 +141,13 @@ Für ein Projekt brauchen Sie neun Sensoren. Zehn sind erfasst, zwei verliehen u
 
 ## İletişim / Contact / Kontakt
 
-| Konu · Topic · Thema | Kanal · Channel · Kontakt |
+| | |
 |---|---|
 | 🐞 Hata ve öneri · Bugs and ideas · Fehler und Ideen | [GitHub Issues](https://github.com/BKroboTech/BKstok/issues) |
-| 🔐 Güvenlik açığı · Security · Sicherheit | [Özel bildirim · Private report · Vertrauliche Meldung](SECURITY.md) |
-| 📦 Sürüm notları · Release notes · Versionshinweise | [GitHub Releases](https://github.com/BKroboTech/BKstok/releases) |
+| 🔐 Güvenlik açığı · Security · Sicherheit | [SECURITY.md](SECURITY.md) |
+| ✉️ Diğer her şey · Everything else · Alles andere | [info@bahadirkondur.com](mailto:info@bahadirkondur.com) |
 
-Gerçek envanter, parola veya sunucu adresi paylaşmayın. · Never post real inventory, passwords or server addresses. · Keine echten Inventardaten, Passwörter oder Serveradressen veröffentlichen.
+Lütfen hiçbir mesajda gerçek envanter verisi, parola veya özel bağlantı paylaşmayın. · Please never share inventory data, passwords or private links. · Bitte keine Inventardaten, Passwörter oder privaten Links senden.
 
 ## Geliştirme / Development
 
@@ -165,12 +165,13 @@ Yeni bir özellik için önce bir [öneri açın](https://github.com/BKroboTech/
 
 ## Geliştirici / Developer
 
-<a href="https://github.com/BKroboTech"><img src="public/icons/icon-192.png" width="64" alt="BKstok"></a>
+Bahadır KONDUR · [info@bahadirkondur.com](mailto:info@bahadirkondur.com)
 
-*by [BKroboTech](https://github.com/BKroboTech)*
+<p>
+  <img src="assets/branding/bkrobotech-logo.png" alt="BKroboTech" width="64">
+  <br><em>by BKroboTech</em>
+</p>
 
 ## Lisans / License
 
-[MIT](LICENSE) © 2026 BKroboTech
-
-BKstok’u ticari amaçlarla da kullanabilir, değiştirebilir ve dağıtabilirsiniz. Kopyalarda ve yazılımın önemli bölümlerinde telif ve izin metnini koruyun. Üçüncü taraf bileşenler kendi lisanslarına tabidir.
+[MIT](LICENSE) © 2026 Bahadır KONDUR / BKroboTech
