@@ -70,6 +70,36 @@ class StructureTest extends TestCase
         $this->assertDatabaseMissing('locations', ['inventory_id' => 71, 'physical_code' => 'D8']);
     }
 
+    public function test_excel_round_trip_and_guarded_sync(): void
+    {
+        $this->actingAs($this->viewer)->postJson($this->loc, ['action' => 'sheet'])->assertForbidden();
+        $this->actingAs($this->admin);
+        $sheet = ['action' => 'sheet'];
+        foreach ([$this->loc, $this->cat] as $url) {
+            $file = $this->postJson($url, $sheet + ['format' => 'xlsx', 'template' => true])->assertOk()->getContent();
+            $upload = \Illuminate\Http\UploadedFile::fake()->createWithContent('test.xlsx', $file);
+            $rows = $this->post($url, ['action' => 'parse', 'file' => $upload], ['Accept' => 'application/json'])->assertOk()->json();
+            $revision = $this->postJson($url, $sheet)->json('revision');
+            $payload = ['action' => 'sync', 'items' => array_reverse($rows), 'revision' => $revision, 'mirror' => false, 'request_id' => (string) Str::uuid()];
+            $this->postJson($url, $payload)->assertOk()->assertJsonPath('changed', 2);
+            $this->postJson($url, $payload)->assertOk();
+            $payload['request_id'] = (string) Str::uuid();
+            $this->postJson($url, $payload)->assertUnprocessable();
+            $current = $this->postJson($url, $sheet)->json();
+            $this->assertCount(2, $current['rows']);
+            $payload['revision'] = $current['revision'];
+            $payload['items'] = $current['rows'];
+            $payload['items'][0]['Parent'] = $current['rows'][1]['Ref'];
+            $this->postJson($url, $payload)->assertUnprocessable();
+            $this->assertSame($current['revision'], $this->postJson($url, $sheet)->json('revision'));
+            $payload['items'] = [$current['rows'][0]];
+            $payload['items'][0]['Name'] = 'Updated';
+            $payload['mirror'] = true;
+            $this->postJson($url, $payload)->assertOk()->assertJsonPath('changed', 2);
+            $this->postJson($url, $sheet)->assertJsonCount(1, 'rows')->assertJsonPath('rows.0.Name', 'Updated');
+        }
+    }
+
     private function add(string $url, array $data): int
     {
         return $this->postJson($url, $data + ['request_id' => Str::uuid()->toString()])->assertOk()->json('id');

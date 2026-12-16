@@ -1,4 +1,328 @@
 export default {
+  "Kitaplar": [
+    "Books",
+    "Bücher"
+  ],
+  "Bilim": [
+    "Science",
+    "Wissenschaft"
+  ],
+  "Popüler Bilim": [
+    "Popular science",
+    "Populärwissenschaft"
+  ],
+  "Fizik": [
+    "Physics",
+    "Physik"
+  ],
+  "Kimya": [
+    "Chemistry",
+    "Chemie"
+  ],
+  "Biyoloji": [
+    "Biology",
+    "Biologie"
+  ],
+  "Astronomi": [
+    "Astronomy",
+    "Astronomie"
+  ],
+  "Matematik": [
+    "Mathematics",
+    "Mathematik"
+  ],
+  "Teknik ve Mühendislik": [
+    "Engineering",
+    "Technik und Ingenieurwesen"
+  ],
+  "Elektronik": [
+    "Electronics",
+    "Elektronik"
+  ],
+  "Elektrik": [
+    "Electrical engineering",
+    "Elektrotechnik"
+  ],
+  "Robotik": [
+    "Robotics",
+    "Robotik"
+  ],
+  "Mekanik": [
+    "Mechanics",
+    "Mechanik"
+  ],
+  "Otomasyon": [
+    "Automation",
+    "Automatisierung"
+  ],
+  "Bilgisayar ve Yazılım": [
+    "Computing and software",
+    "Computer und Software"
+  ],
+  "Programlama": [
+    "Programming",
+    "Programmierung"
+  ],
+  "Yapay Zekâ": [
+    "Artificial intelligence",
+    "Künstliche Intelligenz"
+  ],
+  "Donanım": [
+    "Hardware",
+    "Hardware"
+  ],
+  "Tıp ve Sağlık": [
+    "Medicine and health",
+    "Medizin und Gesundheit"
+  ],
+  "Anatomi": [
+    "Anatomy",
+    "Anatomie"
+  ],
+  "Fizyoloji": [
+    "Physiology",
+    "Physiologie"
+  ],
+  "Beslenme": [
+    "Nutrition",
+    "Ernährung"
+  ],
+  "Genel Sağlık": [
+    "General health",
+    "Allgemeine Gesundheit"
+  ],
+  "Edebiyat": [
+    "Literature",
+    "Literatur"
+  ],
+  "Roman": [
+    "Novels",
+    "Romane"
+  ],
+  "Hikâye": [
+    "Short stories",
+    "Erzählungen"
+  ],
+  "Şiir": [
+    "Poetry",
+    "Lyrik"
+  ],
+  "Biyografi": [
+    "Biography",
+    "Biografie"
+  ],
+  "Psikoloji": [
+    "Psychology",
+    "Psychologie"
+  ],
+  "Kişisel Gelişim": [
+    "Personal development",
+    "Persönlichkeitsentwicklung"
+  ],
+  "Felsefe": [
+    "Philosophy",
+    "Philosophie"
+  ],
+  "Sanat ve Tasarım": [
+    "Art and design",
+    "Kunst und Design"
+  ],
+  "Eğitim": [
+    "Education",
+    "Bildung"
+  ],
+  "Çocuk ve Gençlik": [
+    "Children and young adults",
+    "Kinder und Jugend"
+  ],
+  "Yabancı Dil": [
+    "Foreign languages",
+    "Fremdsprachen"
+  ],
+  "Ekonomi ve Finans": [
+    "Economics and finance",
+    "Wirtschaft und Finanzen"
+  ],
+  "Hobi": [
+    "Hobbies",
+    "Hobbys"
+  ],
+  "Ansiklopedi ve Sözlük": [
+    "Encyclopedias and dictionaries",
+    "Lexika und Wörterbücher"
+  ],
+  "Bileşenler": [
+    "Components",
+    "Komponenten"
+  ],
+  "Dirençler": [
+    "Resistors",
+    "Widerstände"
+  ],
+  "Kondansatörler": [
+    "Capacitors",
+    "Kondensatoren"
+  ],
+  "Sensörler": [
+    "Sensors",
+    "Sensoren"
+  ],
+  "Geliştirme kartları": [
+    "Development boards",
+    "Entwicklungsboards"
+  ],
+  "Yazar": [
+    "Author",
+    "Autor"
+  ],
+  "Yayınevi": [
+    "Publisher",
+    "Verlag"
+  ],
+  "Basım yılı": [
+    "Publication year",
+    "Erscheinungsjahr"
+  ],
+  "Baskı numarası": [
+    "Edition",
+    "Auflage"
+  ],
+  "Sayfa sayısı": [
+    "Pages",
+    "Seitenzahl"
+  ],
+  "Parça numarası": [
+    "Part number",
+    "Teilenummer"
+  ],
+  "Kategori yolunu kontrol edin.": [
+    "Check the category path.",
+    "Kategoriepfad prüfen."
+  ],
+  "En fazla 1000 satır.": [
+    "Up to 1,000 rows.",
+    "Maximal 1.000 Zeilen."
+  ],
+  "Eklenecek yeni kayıt yok.": [
+    "No changes.",
+    "Keine Änderungen."
+  ],
+  "Dosya okunamadı.": [
+    "Cannot read file.",
+    "Datei nicht lesbar."
+  ],
+  "Şablon başlıklarını ve satırları kontrol edin.": [
+    "Check template headers and rows.",
+    "Überschriften und Zeilen prüfen."
+  ],
+  "Üst kayıt bulunamadı veya döngü var.": [
+    "Missing parent or cycle.",
+    "Übergeordneter Eintrag fehlt oder Zyklus erkannt."
+  ],
+  "Ref değerleri benzersiz olmalı.": [
+    "Ref values must be unique.",
+    "Ref muss eindeutig sein."
+  ],
+  "Ad ve Ref zorunlu.": [
+    "Name and Ref are required.",
+    "Name und Ref sind erforderlich."
+  ],
+  "Liste değişti. Yeniden dışa aktarın.": [
+    "List changed. Export again.",
+    "Liste geändert. Erneut exportieren."
+  ],
+  "Toplu kategori oluştur": [
+    "Create categories in bulk",
+    "Kategorien gesammelt anlegen"
+  ],
+  "Depolama aktarımı": [
+    "Storage import and export",
+    "Lagerorte importieren und exportieren"
+  ],
+  "Excel şablonu indir": [
+    "Download Excel template",
+    "Excel-Vorlage herunterladen"
+  ],
+  "Excel dışa aktar": [
+    "Export Excel",
+    "Excel exportieren"
+  ],
+  "JSON dışa aktar": [
+    "Export JSON",
+    "JSON exportieren"
+  ],
+  "Excel veya JSON yükle": [
+    "Upload Excel or JSON",
+    "Excel oder JSON hochladen"
+  ],
+  "Ref benzersiz olmalı. Parent üst satırın Ref değeridir. Yeni satırda Revision boş kalır. Mevcut Ref ve Revision değerlerini koruyun.": [
+    "Use a unique Ref. Parent is the parent’s Ref. Leave Revision blank for new rows. Keep existing Ref and Revision values.",
+    "Ref muss eindeutig sein. Parent ist die Ref des übergeordneten Eintrags. Revision für neue Zeilen leer lassen. Bestehende Ref und Revision beibehalten."
+  ],
+  "Kutu kodu otomatik atanır. Yeni satırda Box boş kalır.": [
+    "Box codes are automatic. Leave Box empty for new rows.",
+    "Boxcodes werden automatisch vergeben. Box bei neuen Zeilen leer lassen."
+  ],
+  "Kitaplık şablonu": [
+    "Library template",
+    "Bibliotheksvorlage"
+  ],
+  "Elektronik şablonu": [
+    "Electronics template",
+    "Elektronikvorlage"
+  ],
+  "Her satıra bir kategori yolu": [
+    "One category path per line",
+    "Ein Kategoriepfad je Zeile"
+  ],
+  "İlk seviyeye eklenecek ortak alanlar": [
+    "Shared fields for the first level",
+    "Gemeinsame Felder der ersten Ebene"
+  ],
+  "Eşitle ve dosyada olmayan aktif kayıtları arşivle": [
+    "Sync and archive active entries missing from the file",
+    "Synchronisieren und fehlende aktive Einträge archivieren"
+  ],
+  "Dosyada olmayan kayıtlar korunur.": [
+    "Missing entries are kept.",
+    "Fehlende Einträge bleiben erhalten."
+  ],
+  "Değişiklik önizlemesi": [
+    "Preview changes",
+    "Änderungsvorschau"
+  ],
+  "Değişiklikleri uygula": [
+    "Apply changes",
+    "Änderungen übernehmen"
+  ],
+  "İşlenen kayıt": [
+    "Processed entries",
+    "Verarbeitete Einträge"
+  ],
+  "Toplu kategori ve aktarım": [
+    "Bulk categories and import/export",
+    "Kategorien und Datenaustausch"
+  ],
+  "Kategori filtresi": [
+    "Category filter",
+    "Kategoriefilter"
+  ],
+  "Ürün etiketi": [
+    "Product tag",
+    "Produktetikett"
+  ],
+  "Ürün adında geçen": [
+    "Product name contains",
+    "Produktname enthält"
+  ],
+  "Güncelle": [
+    "Update",
+    "Aktualisieren"
+  ],
+  "Ayrıntılar": [
+    "Details",
+    "Details"
+  ],
   "Fiziksel kod daha önce kullanılmış.": ["Physical code already used.","Physischer Code bereits vergeben."],
   "Keson": [
     "Drawer unit",

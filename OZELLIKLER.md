@@ -4,6 +4,10 @@
 
 [Günlük kullanım](#günlük-kullanım) · [Erişim ve kurtarma](#erişim-ve-kurtarma) · [Sürüm sınırları](#bu-sürümün-sınırları)
 
+## Kitaplık ve Excel aktarımı
+
+[Şablon ve sütun kılavuzu](docs/STORAGE_CATALOG.md) · Kategorileri ve konumları Excel veya JSON ile düzenleyin. Envanterde kategori, alt konum, etiket ve ürün adını birlikte filtreleyin.
+
 ## Toplu depolama
 
 **Depolama → Toplu oluştur** ile dolap, raf, kapak, keson, çekmece ve bölmeleri tek işlemde ekleyin. [Şablonlar ve kod sözlüğü](docs/STORAGE_CATALOG.md)

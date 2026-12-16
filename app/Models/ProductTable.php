@@ -97,7 +97,7 @@ final class ProductTable
         return $root;
     }
 
-    private static function excel(string $path): array
+    public static function excel(string $path, int $limit = 200): array
     {
         $zip = new ZipArchive;
         self::check($zip->open($path, ZipArchive::RDONLY) === true, 'Excel çalışma kitabı açılamadı.');
@@ -151,7 +151,7 @@ final class ProductTable
                 }
                 if (array_filter($row, 'strlen')) {
                     $rows[] = array_pad($row, count($rows[0] ?? []), '');
-                    self::check(count($rows) <= 201, 'En fazla 200 ürün yükleyin.');
+                    self::check(count($rows) <= $limit + 1, 'En fazla '.$limit.' satır yükleyin.');
                 }
             }
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {tr,language} from './locale'
+import {tr} from './locale'
 
 import {ref,computed,onMounted} from 'vue'
 import {ChevronLeft,ChevronRight,Plus,Package,Search,SlidersHorizontal} from '@lucide/vue'
@@ -18,15 +18,25 @@ const catalog=ref<Catalog>(),product=ref<Product>(),editor=ref(false),busy=ref(f
 const importing=ref(false),table=ref(false)
 async function imported(count:number){
   table.value=false
-  category.value=0
-  query.value=state.value=filter.value=''
+  resetFilters()
   await load()
   info.value=count+(' '+tr('ürün taslağı oluşturuldu.'))
 }
 async function fromReview(id:number){importing.value=false;await load();await load(id)}
 const detail=ref<InstanceType<typeof ProductDetail>>()
 const info=ref(''),error=ref(''),query=ref(''),state=ref(''),filter=ref(''),min=ref(''),max=ref('')
-const category=ref(0)
+const category=ref(0),locationFilter=ref(0),tag=ref(''),nameFilter=ref('')
+const tags=computed(()=>[...new Set(catalog.value?.items.flatMap(p=>p.tags)||[])].sort())
+function descendants(rows:{id:number,parent_id:number|null}[],root:number){
+  const ids=new Set([root])
+  for(const row of rows)if(row.parent_id&&ids.has(row.parent_id))ids.add(row.id)
+  return ids
+}
+function fold(s:string){return s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ı','i')}
+function resetFilters(){
+  category.value=locationFilter.value=0
+  nameFilter.value=tag.value=query.value=state.value=filter.value=min.value=max.value=''
+}
 const quantities=ref(new Map<number,Item>())
 async function loadQuantities(){
   try{
@@ -42,12 +52,18 @@ const fields=computed(()=>[...new Map((catalog.value?.items||[]).flatMap(p=>p.at
   .filter(f=>['integer','quantity','decimal'].includes(f.type)).map(f=>[f.key+'|'+(f.unit||''),f])).entries()])
 const visible=computed(()=>{
   const [key,unit]=filter.value.split('|')
-  const search=query.value.trim().toLocaleLowerCase(language)
+  const search=fold(query.value.trim())
+  const cats=descendants(catalog.value?.categories||[],category.value)
+  const places=descendants(catalog.value?.locations||[],locationFilter.value)
+  const needle=fold(nameFilter.value.trim())
   return catalog.value?.items.filter(p=>
-    (!category.value||p.category_id===category.value)&&(state.value?p.status===state.value:p.status!=='archived')&&
+    (!category.value||cats.has(p.category_id||0))&&
+    (!tag.value||p.tags.includes(tag.value))&&(!needle||fold(p.name).includes(needle))&&
+    (!locationFilter.value||p.location_ids?.some(id=>places.has(id))||
+      quantities.value.get(p.id)?.balances.some(b=>places.has(b.location_id)&&[b.available,b.reserved,b.loaned,b.faulty].some(x=>Number(x)>0)))&&(state.value?p.status===state.value:p.status!=='archived')&&
     (!key||p.attributes.some(f=>matches(f,key,unit,min.value,max.value)))&&
-    [p.code,p.name,p.brand,p.model,p.manufacturer,p.mpn,p.barcode,...p.tags,catalog.value?.categories.find(c=>c.id===p.category_id)?.path]
-      .join(' ').toLocaleLowerCase(language).includes(search)
+    fold([p.code,p.name,p.brand,p.model,p.manufacturer,p.mpn,p.barcode,...p.tags,catalog.value?.categories.find(c=>c.id===p.category_id)?.path]
+      .join(' ')).includes(search)
   )||[]
 })
 function back(){
@@ -120,11 +136,15 @@ async function save(action:string,data:Record<string,unknown>){
       <details>
         <summary><SlidersHorizontal :size="18"/>{{ tr('Filtreler ·') }} {{visible.length}} {{ tr('ürün') }}</summary>
         <div class="grid gap-2 sm:grid-cols-2">
+          <label>{{tr('Kategori filtresi')}}<select v-model="category"><option :value="0">{{tr('Tümü')}}</option><option v-for="c in catalog.categories" :key="c.id" :value="c.id">{{c.path}}</option></select></label>
+          <label>{{tr('Depolama alanı')}}<select v-model="locationFilter"><option :value="0">{{tr('Tümü')}}</option><option v-for="l in catalog.locations" :key="l.id" :value="l.id">{{l.path}} {{l.physical_code}}</option></select></label>
+          <label>{{tr('Ürün etiketi')}}<select v-model="tag"><option value="">{{tr('Tümü')}}</option><option v-for="t in tags" :key="t" :value="t">{{t}}</option></select></label>
+          <label>{{tr('Ürün adında geçen')}}<input type="search" v-model="nameFilter"></label>
           <label>{{ tr('Kayıt durumu') }}<select v-model="state"><option value="">{{ tr('Arşiv dışı') }}</option><option v-for="(label,k) in statuses" :key="k" :value="k">{{label}}</option></select></label>
           <label>{{ tr('Teknik alan') }}<select v-model="filter"><option value="">{{ tr('Tümü') }}</option><option v-for="[k,f] in fields" :value="k" :key="k">{{f.label}} {{f.unit}}</option></select></label>
           <template v-if="filter"><label>{{ tr('En az') }}<input inputmode="decimal" v-model="min"></label><label>{{ tr('En çok') }}<input inputmode="decimal" v-model="max"></label></template>
         </div>
-        <button @click="query=state=filter=min=max=''">{{ tr('Filtreleri temizle') }}</button>
+        <button @click="resetFilters">{{ tr('Filtreleri temizle') }}</button>
       </details>
       <p v-if="!visible.length">{{ tr('Bu görünümde ürün yok.') }}</p>
       <button v-for="p in visible" :key="p.id" class="product-row" @click="load(p.id)" :disabled="busy">

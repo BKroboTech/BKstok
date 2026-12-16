@@ -1,5 +1,10 @@
 # Değişiklik geçmişi
 
+## [0.32.0] — 2026-12-17
+
+- Kitaplık ve elektronik şablonları, toplu kategori yolları, Excel ve JSON aktarımı, değişiklik önizlemesi ve isteğe bağlı arşiv eşitlemesi.
+- Envanterde hiyerarşik konum ve kategori, ürün etiketi ve ad filtreleri. Yeni veritabanı şeması gerekmiyor.
+
 ## [0.31.0] — 2026-12-16
 
 - Altı Symfony bileşeni 7.4.27 güvenlik sürümüne güncellendi. Kurulumda composer.lock ile bağımlılıkları yenileyin.

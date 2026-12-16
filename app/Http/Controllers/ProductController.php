@@ -60,6 +60,11 @@ class ProductController
                     return response()->json($this->detail($scope, $row, $admin));
                 }
                 $items = $query->orderByDesc('id')->get(['id', 'number', 'name', 'category_id', 'kind', 'tracking', 'status', 'brand', 'manufacturer', 'model', 'mpn', 'barcode', 'tags', 'attributes', 'unit']);
+                $links = DB::table('product_locations')->where($scope)->whereIn('location_id', $locations->keys())
+                    ->whereIn('product_id', $items->pluck('id'))->get(['product_id', 'location_id'])->groupBy('product_id');
+                foreach ($items as $item) {
+                    $item->location_ids = $links->get($item->id, collect())->pluck('location_id')->all();
+                }
                 MediaController::attachCovers($scope, $items);
                 foreach ($items as $item) {
                     $this->decode($item);

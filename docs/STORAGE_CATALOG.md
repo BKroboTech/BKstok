@@ -48,3 +48,31 @@ API kökü `/api/workspaces/{workspace}/inventories/{inventory}`. Alt kaynaklar 
 **EN** · Storage → Create in bulk. Combine templates or add child levels in a custom series. Check the preview before saving. Only inventory admins can save, up to 500 locations at once.
 
 **DE** · Lagerorte → Mehrere anlegen. Vorlagen kombinieren oder Unterebenen hinzufügen. Vor dem Speichern die Vorschau prüfen. Nur Inventaradministratoren dürfen bis zu 500 Lagerorte pro Vorgang anlegen.
+
+## Excel ve JSON ile toplu düzenleme · v0.32.0
+
+Yönetici olarak **Depolama → Kategoriler → Toplu kategori ve aktarım** veya **Depolama → Depolama → Excel / JSON** ekranını açın.
+
+1. Yeni liste için **Excel şablonu indir** ile iki örnek satır alın. Örnekleri kendi kayıtlarınızla değiştirin. Mevcut listeyi değiştirmek için **Excel dışa aktar** veya **JSON dışa aktar** kullanın. Yalnızca aktif ağaç aktarılır. Dosyayı güvenli saklayın.
+2. Tek sayfa kullanın. Başlık sırasını koruyun, formül veya birleştirilmiş hücre kullanmayın. En fazla 1000 veri satırı. Excel dosyası en fazla 1,5 MiB, açılan sayfa XML dosyası 2 MiB. Büyük listelerde yeni kayıtları gruplara ayırın ve eşitlemeyi kapatın.
+3. Dosyayı aynı envanterin aynı sekmesinde **Excel veya JSON yükle** ile seçin. Önizlemede yolları ve **Ayrıntılar** altında değişen değerleri inceleyin.
+4. Varsayılan mod yalnızca ekler ve günceller. Tam dışa aktarımda en az bir özgün satır kalıyorsa **Eşitle** seçeneği dosyada bulunmayan aktif kayıtları arşivler. Kısmi listelerde bunu kullanmayın. Arşivleme ürün bağlarını veya stok kayıtlarını silemez. Bağlı veya hatalı satırda tüm işlem geri alınır.
+5. **Değişiklikleri uygula** ile onaylayın. Sonraki düzenleme için yeniden dışa aktarın. Eski dosya, başka envanterin kimliği veya döngü reddedilir.
+
+| Sütun | Kullanım |
+|---|---|
+| Ref | Yeni satıra A, B, Raf1 gibi benzersiz bir anahtar yazın. Latin harfle başlayın. ID ve sayı birleşimi mevcut kayıtlar içindir. |
+| Parent | Üst kaydın Ref değeri. Ana seviye için boş bırakın. Satır sırası önemli değildir. |
+| Name, Position | Görünen ad ve sıralama için 0–999999 arasında tam sayı. |
+| Revision | Mevcut satırlarda Ref ile birlikte koruyun. Yeni satırda boş bırakın. |
+| Kind, Code, Box | Konum türü, isteğe bağlı fiziksel kod ve otomatik kutu kimliği. Yeni kutu için Kind alanına Kutu yazın ve Box hücresini boş bırakın. Mevcut Box değişmez. |
+| Color, Icon | Kategori için örnek değerler #0D70B0 ve Folder. |
+| Tags, Fields | JSON dizileri. Boş dizi için [] kullanın. Örnekler ["kitap"] ve [{"key":"author","label":"Yazar","type":"text"}]. Yalnızca yerel alanları yazın. Alt kategoriler ortak alanları devralır. |
+
+**Kitaplık şablonu** veya **Elektronik şablonu** ile başlayabilir ya da her satıra bir yol yazabilirsiniz. Kitaplar / Bilim / Popüler Bilim gibi yollar aynı üstleri paylaşır. İlk seviyedeki ortak alanları inceleyip **Önizle** düğmesine basın. Aynı isimli mevcut üstler tekrar kullanılır. Mevcut alan anahtarları korunur.
+
+**Envanter → Filtreler** menüsünde üst kategori ve konum altlarını da kapsar. Depolama filtresi ürün kartına bağlı konumları veya pozitif stok bakiyesi bulunan yerleri içerir. Ürün etiketi tam eşleşir. Ürün adında geçen metin araması büyük/küçük harf ve Türkçe karakter farklarını tolere eder.
+
+**EN** · Download a template for new rows or export the active tree for edits. Preserve Ref and Revision. Set Parent to a parent Ref. Review changes before applying. Only enable sync for a complete list, as missing entries are archived.
+
+**DE** · Vorlage für neue Zeilen laden oder den aktiven Baum zum Bearbeiten exportieren. Ref und Revision beibehalten. Parent verweist auf die übergeordnete Ref. Änderungen vor dem Übernehmen prüfen. Nur vollständige Listen synchronisieren, da fehlende Einträge archiviert werden.

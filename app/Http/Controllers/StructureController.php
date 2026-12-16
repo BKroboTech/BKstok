@@ -11,6 +11,8 @@ use Illuminate\Validation\Rule;
 
 class StructureController
 {
+    use StructureExchange;
+
     public function handle(Request $request, int $workspace, int $inventory, string $resource, ?int $node = null)
     {
         $scope = ['workspace_id' => $workspace, 'inventory_id' => $inventory];
@@ -30,6 +32,9 @@ class StructureController
                 return response()->json($tree->permissions($node));
             }
             DB::table('inventories')->where('workspace_id', $workspace)->where('id', $inventory)->lockForUpdate()->firstOrFail();
+            if (! $node && in_array($request->input('action'), ['sheet', 'parse'], true)) {
+                return $this->sheet($tree, $actor, $request);
+            }
             $id = $request->validate(['request_id' => 'required|uuid'])['request_id'];
             $hash = hash('sha256', json_encode([$actor->user_id, $resource, $node, $request->method(), $request->except('_token')]));
             $previous = DB::table('structure_events')->where($scope)->where('request_id', $id)->first();
@@ -39,6 +44,9 @@ class StructureController
                 return response()->json(['id' => $previous->node_id]);
             }
 
+            if (! $node && $request->input('action') === 'sync') {
+                return $this->syncTree($tree, $actor, $request, $id, $hash);
+            }
             if (! $node && $resource === 'locations' && $request->input('action') === 'bulk') {
                 return $this->bulk($request, $tree, $actor, $id, $hash);
             }
