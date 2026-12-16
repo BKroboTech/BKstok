@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## [0.30.2] — 2026-12-16
+
+- iPhone durum çubuğundaki sabit koyu katman kaldırıldı. Giriş ve envanter başlıkları güvenli alanın 24 px altında başlar.
+
 ## [0.30.1] — 2026-12-16
 
 - iPhone ana ekranı için yeni simge adresi ve bağımsız uygulamada koyu durum çubuğu zemini.

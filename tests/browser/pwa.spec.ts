@@ -11,7 +11,17 @@ test('PWA kurulumu, oturum ve çevrimdışı gizlilik',async({},testInfo)=>{
   const home=await page.goto('/')
   expect(home?.headers()['cache-control']).toContain('no-store')
   await expect(page.locator('link[rel=manifest]')).toHaveAttribute('href','/manifest.webmanifest')
-  await expect(page.locator('meta[name="apple-mobile-web-app-status-bar-style"]')).toHaveAttribute('content','black-translucent')
+  await expect(page.locator('meta[name="apple-mobile-web-app-status-bar-style"]')).toHaveAttribute('content','default')
+  const checkTop=async()=>{
+    for(const inset of [0,54,62]){
+      await page.evaluate(px=>document.documentElement.style.setProperty('--safe-top',px+'px'),inset)
+      const header=page.locator('.page:visible > header')
+      await expect(header).toHaveCSS('padding-top','24px')
+      expect(await header.evaluate(el=>el.getBoundingClientRect().top+scrollY)).toBeGreaterThanOrEqual(inset)
+    }
+    await page.evaluate(()=>document.documentElement.style.removeProperty('--safe-top'))
+  }
+  await checkTop()
   const appleIcon='/icons/bkstok-ios-180.png'
   await expect(page.locator('link[rel=apple-touch-icon]')).toHaveAttribute('href',appleIcon)
   const icon=await page.request.get(appleIcon)
@@ -39,6 +49,7 @@ test('PWA kurulumu, oturum ve çevrimdışı gizlilik',async({},testInfo)=>{
   await page.getByLabel('Cihaz adı').fill('PWA')
   await page.getByRole('button',{name:'Giriş yap'}).click()
   await expect(page.getByText('Envanterlerim')).toBeVisible()
+  await checkTop()
   const visibility=async(hidden:boolean)=>page.evaluate(value=>{
     Object.defineProperty(document,'hidden',{value,configurable:true})
     document.dispatchEvent(new Event('visibilitychange'))
