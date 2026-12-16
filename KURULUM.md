@@ -2,6 +2,8 @@
 <h1 align="center">Kurulum · Installation</h1>
 <p align="center"><a href="README.md">BKstok</a> · <a href="#türkçe">Türkçe</a> · <a href="#english">English</a> · <a href="#deutsch">Deutsch</a></p>
 
+<p align="center"><a href="README.md">Ana sayfa</a> · <a href="TANITIM.md">Tanıtım</a> · <a href="OZELLIKLER.md">Özellikler</a> · <a href="KURULUM.md">Kurulum</a> · <a href="SECURITY.md">Güvenlik</a></p>
+
 ## Türkçe
 
 Bu adımlar boş bir **yerel deneme ortamı** içindir. Var olan kurulumda anahtar üretmeyin veya ortam dosyasını değiştirmeyin.
@@ -27,7 +29,10 @@ cd BKstok
 ZIP kullandıysanız arşivi açın ve `artisan` dosyasının bulunduğu dizine geçin. Aşağıdaki komutlar Bash ve PowerShell için ortaktır.
 
 ```sh
-php -r "is_dir('storage/framework/cache/data') || mkdir('storage/framework/cache/data',0750,true); is_dir('storage/framework/sessions') || mkdir('storage/framework/sessions',0750,true); is_dir('storage/framework/views') || mkdir('storage/framework/views',0750,true); is_dir('storage/logs') || mkdir('storage/logs',0750,true);"
+php -r "is_dir('storage/framework/cache/data') || mkdir('storage/framework/cache/data',0750,true);"
+php -r "is_dir('storage/framework/sessions') || mkdir('storage/framework/sessions',0750,true);"
+php -r "is_dir('storage/framework/views') || mkdir('storage/framework/views',0750,true);"
+php -r "is_dir('storage/logs') || mkdir('storage/logs',0750,true);"
 php -r "if (!file_exists('.env')) copy('.env.example','.env');"
 composer install
 npm ci --ignore-scripts
@@ -73,9 +78,14 @@ php artisan serve --host=127.0.0.1
 
 ### Testler
 
-Ayrı `.env.testing` oluşturun. `APP_ENV=testing` ve `DB_DATABASE=bkstok_test` kullanın. Test hesabı yalnızca boş test veritabanına erişebilmeli. İlk seferde `php artisan key:generate --env=testing` çalıştırın. Ardından `php artisan migrate --env=testing` ve `php vendor/bin/phpunit` ile doğrulayın. Tarayıcı testleri için Windows'ta Edge, diğer sistemlerde Playwright Chromium kullanın ve `npx playwright test --workers=1` çalıştırın.
+Ayrı `.env.testing` oluşturun. `APP_ENV=testing` ve `DB_DATABASE=bkstok_test` kullanın. Test hesabı yalnızca boş test veritabanına erişebilmeli. İlk seferde `php artisan key:generate --env=testing` çalıştırın. Ardından `php artisan migrate --env=testing` ve `php vendor/bin/phpunit` ile doğrulayın.
 
-Girişte sağ üstten dil seçilebilir. Tarayıcı testlerinde giriş sınırını korumak için [CI dosyasındaki](.github/workflows/foundation.yml) iki ayrı test grubunu kullanın.
+Windows üzerinde Edge, diğer sistemlerde Playwright Chromium kullanın. Giriş denemelerinin birbirini etkilememesi için [GitHub testlerindeki](.github/workflows/foundation.yml) iki grubu ayrı çalıştırın.
+
+```sh
+npx playwright test --workers=1 --grep-invert 'Kalıcı cihaz|F5 korunur|Envanter paneli|TR EN DE'
+npx playwright test --workers=1 trust.spec.ts workspace.spec.ts languages.spec.ts
+```
 
 ### Canlı ortama geçmeden önce
 

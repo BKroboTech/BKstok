@@ -32,81 +32,148 @@
   <img src="docs/screenshots/language-en.png" alt="English" width="200">
   <img src="docs/screenshots/language-de.png" alt="Deutsch" width="200">
 </p>
-<p align="center"><sub>Yerel deneme hesabı · Boş örnek envanter · Açık ve koyu tema</sub></p>
+<p align="center"><sub>Ekran görüntüleri tamamen uydurma örnek veriyle alınmıştır.</sub></p>
 
 ---
 
 ## Türkçe
 
-Sağ üstteki **TR · EN · DE** menüsünden dili seçin. Tercih bu tarayıcıda saklanır. Dil değiştirirken sayfa yenilenir. Önce açık formu kaydedin.
+Bir projeye başlamak için dokuz sensör gerekiyor. Listede on tane var. Kutuyu açıyorsunuz, sekiz tane çıkıyor. Üstelik biri arızalı. Diğer ikisini geçen hafta kime vermiştiniz?
+
+**BKstok, bir parçanın nerede olduğunu ve bugün kaç tanesini kullanabileceğinizi gösterir.** Atölyenizdeki rafları ve kutuları tanımlayın, malzemeleri projelere ayırın, ödünç verdiğiniz cihazları geri dönene kadar izleyin. Kendi sunucunuza kurup bilgisayardan veya telefondan kullanabilirsiniz.
 
 ### Kimler için?
 
-Atölyesinde yüzlerce küçük parça saklayanlar, cihaz ödünç veren ekipler ve aynı malzemeyi tekrar satın almadan önce rafını kontrol etmek isteyenler için.
+- **Elektronik ve robotik meraklıları** — Sensörleri, kartları ve küçük parçaları modeline veya teknik özelliklerine göre arayanlar.
+- **Atölyeler ve teknik servisler** — Aynı model cihazları seri numarası, arıza ve bakım geçmişiyle ayrı ayrı takip edenler.
+- **Okullar ve proje ekipleri** — Ortak aletleri ödünç veren, malzemeleri birden fazla proje arasında paylaştıran ekipler.
+- **Küçük işletmeler** — Raftaki miktarı, son alış fiyatını ve yeniden alınması gereken ürünleri birlikte görmek isteyenler.
+- **Kişisel koleksiyon sahipleri** — Evdeki ve atölyedeki eşyalarını ayrı envanterlerde tutmak isteyenler.
 
 ### Size ne kazandırır?
 
-Elinizde on sensör var. İkisi ödünçte, biri arızalı. Yeni bir iş için kaçını kullanabilirsiniz? BKstok, sahip olduğunuz on sensörle kullanabileceğiniz yedi sensörü ayrı gösterir. [Bir atölye örneğini izleyin →](TANITIM.md)
+- 📍 **Doğru kutuyu ilk seferde açın.** Ürün kartından *Atölye → Raf 2 → Mavi kutu* yolunu izleyin.
+- 📦 **İşe başlamadan eksiği görün.** On sensörün ikisi ödünçte, biri arızalıysa kullanabileceğiniz yedi sensör vardır. Dokuz gereken bir iş için iki tane eksiktir.
+- 🤝 **Kısmi iadeleri unutmayın.** İki sensörden biri geri geldiğinde onu teslim alın. Diğerinin kimde olduğunu ve beklenen iade tarihini izlemeye devam edin.
+- 🧰 **Bir projenin malzemesini diğerine harcamayın.** Ayırdığınız miktarı ve serbest stoğu ayrı görün.
+- 🛒 **Alışveriş listesini stoktan çıkarın.** Hedef belirlediğiniz ürünlerde eksik miktarı kontrol edin. Sipariş kararını siz verin.
+- 📊 **Elinizdekilerin değerini görün.** Son alış fiyatına göre hesaplanan tutarları her para birimi için ayrı inceleyin. Fiyatı eksik ürünleri fark edin.
+- 🔐 **Erişimi ekip arkadaşınıza göre belirleyin.** Aynı kişi bir envanteri yönetirken diğerinde yalnızca kayıtları görüntüleyebilir.
+
+> Bir sensör sağlam döndüğünde kullanılabilir miktar sekize çıkar. Peki toplam değer değişir mi? [Örnek atölyede adım adım görün →](TANITIM.md)
 
 ### Özellikler
 
-- Barkod, model veya etiketle arayın ve ürünün konumunu bulun.
-- Proje için malzeme ayırın, ödünçleri izleyin, kısmi iade alın.
-- Her envanterde kimin ne yapabileceğini belirleyin.
-- Son alım fiyatına göre değeri para birimi bazında inceleyin.
+- **Envanter ve depolama** · Birden fazla envanter, iç içe konumlar, kategori şablonları ve özel teknik alanlar.
+- **Ürün ve cihaz kartları** · Barkod, QR, seri numarası, görseller, teknik belgeler ve garanti tarihleri.
+- **Stok hareketleri** · Giriş, çıkış, toplu transfer, sayım ve hatalı hareketler için ters kayıt.
+- **Proje ve ödünç** · Rezervasyon, tüketim, kısmi iade, arızalı dönüş ve bakım kayıtları.
+- **İçe aktarma** · XLSX, CSV, JSON ve BKstok paketlerinden incelenebilir taslaklar.
+- **Raporlar** · Para birimine göre değerleme, CSV, XLSX, JSON ve tarayıcıdan PDF olarak yazdırma.
+- **Hesap güvenliği** · İki aşamalı doğrulama, kurtarma kodları, güvenilir cihazlar ve oturum yönetimi.
+- **Yedekleme** · Şifreli yerel arşivler ve canlı verileri değiştirmeden geri yükleme denemesi.
+- **Görünüm** · Türkçe, English, Deutsch · açık, koyu veya sistem teması · telefona kurulabilir web uygulaması.
 
-[Özellikleri ve sınırlarını karşılaştırın →](OZELLIKLER.md)
+[Özellikleri ve kullanım sınırlarını inceleyin →](OZELLIKLER.md)
 
-### Kurulum
+### Kurulum ve gizlilik
 
-PHP 8.3, Composer, MariaDB ve Node.js ile kendi ortamınızda çalıştırın. İlk deneme için ayrı bir veritabanı kullanın. [Adım adım kurulum →](KURULUM.md)
+[Kurulum rehberi](KURULUM.md) ile boş bir deneme veritabanında başlayın. Sağ üstteki **TR · EN · DE** menüsü seçiminizi tarayıcıda saklar. Dil değişikliği sayfayı yenilediği için açık formu önce kaydedin.
 
-### Gizlilik
-
-Görüntüler örnek verilerle üretildi. Gerçek envanteri, erişim bilgilerini ve yedekleri GitHub'a göndermeyin. Bu sürüm ön sürümdür. Canlı kullanımdan önce kurulum ve geri yükleme kontrollerini tamamlayın.
+Harici yapay zekâ hizmetlerini kullanırken hangi bilgileri göndereceğinizi kontrol edin. Ortak bilgisayarda **Bu cihaza güven** seçeneğini kapalı tutun.
 
 ---
 
 ## English
 
+You need nine sensors. Your list says ten, but two are on loan and one is faulty. **BKstok shows the seven you can use today**, where to find them and when the others are due back.
+
+### Who is it for?
+
+- **Makers** who need to find a specific component among dozens of small bins.
+- **Repair shops** that track individual devices by serial number and service history.
+- **Schools and teams** that share tools and reserve parts for different projects.
+
+### What do you gain?
+
+- 📍 **Find the right shelf.** Search by model, barcode or tag and follow the location path.
+- 🤝 **Track partial returns.** Check one item back in and keep the remaining loan open.
+- 📊 **Plan purchases.** Check shortages and review stock value by currency.
+
 ### Features
 
-- Organize products by category, shelf and bin. Track reservations, loans and partial returns.
-- Compare values by currency, export reports and create encrypted local backups.
-- Assign roles per inventory. Trust only personal devices.
+- **Inventory** · Multiple inventories, nested locations, product cards and custom fields.
+- **Stock** · Transfers, counts, reservations, loans, repairs and movement history.
+- **Data** · Review imports as drafts, export reports and test encrypted local backups.
+- **Access** · Per-inventory roles, two-factor authentication and trusted devices.
 
-**Who is it for?** Workshops, makers and teams sharing tools. Find a part by barcode, see what is available and record a partial return without losing its history.
-
-**Try it locally.** Use a dedicated MariaDB database, PHP 8.3, Composer and Node.js. Follow the [installation guide](KURULUM.md#english). Select **EN** in the top right. Save edits first. The page reloads and remembers your choice in this browser. Keep credentials, backups and inventory data private.
+[Install locally](KURULUM.md#english) and choose **EN** at the top right. Save edits first. The page reloads and remembers your choice. Use trusted devices only on personal browser profiles.
 
 ---
 
 ## Deutsch
 
+Für ein Projekt brauchen Sie neun Sensoren. Zehn sind erfasst, zwei verliehen und einer defekt. **BKstok zeigt, welche sieben Sie heute einsetzen können**, wo sie liegen und wann die anderen zurückkommen sollen.
+
+### Für wen?
+
+- **Elektronikfans**, die ein bestimmtes Bauteil in vielen kleinen Boxen suchen.
+- **Werkstätten**, die Geräte anhand von Seriennummer und Wartungsverlauf unterscheiden.
+- **Schulen und Projektteams**, die Werkzeuge verleihen und Material reservieren.
+
+### Was bringt Ihnen BKstok?
+
+- 📍 **Gezielt suchen.** Über Modell, Barcode oder Etikett bis zum richtigen Fach gelangen.
+- 🤝 **Teilrückgaben erfassen.** Ein Gerät zurücknehmen und die restliche Ausleihe im Blick behalten.
+- 📊 **Einkäufe planen.** Fehlmengen prüfen und den Bestandswert je Währung sehen.
+
 ### Funktionen
 
-- Produkte nach Kategorie, Regal und Box ordnen. Reservierungen, Ausleihen und Teilrückgaben verfolgen.
-- Werte je Währung vergleichen, Berichte exportieren und lokale Sicherungen verschlüsseln.
-- Rollen pro Inventar vergeben. Nur persönlichen Geräten vertrauen.
+- **Inventar** · Mehrere Inventare, verschachtelte Lagerorte, Produktkarten und eigene Felder.
+- **Bestand** · Umlagerungen, Inventur, Reservierungen, Ausleihen und Reparaturen.
+- **Daten** · Importe als Entwürfe prüfen, Berichte exportieren und verschlüsselte Sicherungen testen.
+- **Zugriff** · Rollen je Inventar, Zwei-Faktor-Authentifizierung und vertrauenswürdige Geräte.
 
-**Für wen?** Für Werkstätten und Teams, die Geräte gemeinsam nutzen. Teile per Barcode finden, verfügbare Mengen prüfen und Teilrückgaben dokumentieren.
-
-**Lokal ausprobieren.** Eine eigene MariaDB-Datenbank, PHP 8.3, Composer und Node.js verwenden. Zur [Installation](KURULUM.md#deutsch). Oben rechts **DE** wählen. Änderungen vorher speichern. Die Seite wird neu geladen und der Browser merkt sich die Sprache. Zugangsdaten, Sicherungen und Bestandsdaten vertraulich behandeln.
+[Lokale Installation](KURULUM.md#deutsch) · Oben rechts **DE** wählen. Änderungen vorher speichern. Die Seite wird neu geladen und der Browser merkt sich die Sprache. Nur persönlichen Browserprofilen vertrauen.
 
 ---
 
 ## İletişim / Contact / Kontakt
 
-[GitHub Issues](https://github.com/BKroboTech/BKstok/issues) · Yalnızca anonim örnekler kullanın. Güvenlik açıkları için [özel bildirim yönergesini](SECURITY.md) izleyin.
+| Konu · Topic · Thema | Kanal · Channel · Kontakt |
+|---|---|
+| 🐞 Hata ve öneri · Bugs and ideas · Fehler und Ideen | [GitHub Issues](https://github.com/BKroboTech/BKstok/issues) |
+| 🔐 Güvenlik açığı · Security · Sicherheit | [Özel bildirim · Private report · Vertrauliche Meldung](SECURITY.md) |
+| 📦 Sürüm notları · Release notes · Versionshinweise | [GitHub Releases](https://github.com/BKroboTech/BKstok/releases) |
+
+Gerçek envanter, parola veya sunucu adresi paylaşmayın. · Never post real inventory, passwords or server addresses. · Keine echten Inventardaten, Passwörter oder Serveradressen veröffentlichen.
 
 ## Geliştirme / Development
 
-[Kurulum ve testler](KURULUM.md) · [Değişiklik geçmişi](CHANGELOG.md) · [Gereksinim takibi](docs/TRACEABILITY.md)
+[Kurulum ve test ortamını](KURULUM.md#testler) hazırlayın. PHP testleri için yalnızca boş bir `bkstok_test` veritabanı kullanın.
+
+```sh
+npm run check
+npm run build
+php vendor/bin/phpunit
+```
+
+[Gereksinimler](docs/REQUIREMENTS.md) · [Mimari](docs/ARCHITECTURE.md) · [Test kapsamı](docs/TRACEABILITY.md) · [Değişiklik geçmişi](CHANGELOG.md)
+
+Yeni bir özellik için önce bir [öneri açın](https://github.com/BKroboTech/BKstok/issues/new). · Please open an issue first. · Bitte zuerst ein Issue eröffnen.
 
 ## Geliştirici / Developer
 
-**BKroboTech**
+<a href="https://github.com/BKroboTech"><img src="public/icons/icon-192.png" width="64" alt="BKstok"></a>
+
+*by [BKroboTech](https://github.com/BKroboTech)*
 
 ## Lisans / License
 
-Proje için açık kaynak lisansı verilmemiştir. Bağımlılıklar kendi lisanslarına tabidir.
+© 2026 BKroboTech
+
+BKstok için henüz açık kaynak lisansı verilmemiştir. Üçüncü taraf bileşenler kendi lisanslarına tabidir.
+
+No open-source license has been granted for BKstok. Third-party components retain their own licenses.
+
+Für BKstok wurde bisher keine Open-Source-Lizenz erteilt. Für Drittkomponenten gelten deren eigene Lizenzen.

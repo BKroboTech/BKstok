@@ -1,4 +1,8 @@
 # Değişiklik geçmişi
+
+## 2026-12-16 · Belgeler
+- Üç dilde tanıtım, örnek stok hareketleri, test komutları ve özel güvenlik bildirimi bağlantısı güncellendi.
+
 ## [0.29.0] — 2026-12-15
 - TR, EN ve DE arasında geçiş, tarayıcıda dil tercihi, yerel sayı gösterimi ve mobil oturum testleri eklendi.
 - Dil seçimi sayfayı yeniler. Kullanıcı kayıtları ve izinler değişmez. Veritabanı geçişi gerekmez.

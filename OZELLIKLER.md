@@ -1,6 +1,8 @@
 <p align="center"><img src="public/icons/icon-192.png" width="90" alt="BKstok"></p>
 <h1 align="center">Özellikler</h1>
-<p align="center"><a href="README.md">Ana sayfa</a> · <a href="TANITIM.md">Atölye örneği</a> · <a href="KURULUM.md">Kurulum</a></p>
+<p align="center"><a href="README.md">Ana sayfa</a> · <a href="TANITIM.md">Tanıtım</a> · <a href="OZELLIKLER.md">Özellikler</a> · <a href="KURULUM.md">Kurulum</a> · <a href="SECURITY.md">Güvenlik</a></p>
+
+[Günlük kullanım](#günlük-kullanım) · [Erişim ve kurtarma](#erişim-ve-kurtarma) · [Sürüm sınırları](#bu-sürümün-sınırları)
 
 ## Dil seçimi
 
@@ -18,6 +20,17 @@
 | İş için parça ayırmak | Projeye ayrılan miktarı serbest stoktan ayrı izleyin. | [Projeler](docs/PROJECTS.md) |
 | Değeri hesaplamak | Son birim fiyatı sahip olunan miktarla çarpın. Fiyatsız ürünler ayrı sayılır. Kur dönüşümü yapılmaz. | [Raporlar](docs/REPORTS_VAULT.md) |
 
+### Hangi kayıt neyi değiştirir?
+
+| İşlem | Kullanılabilir miktar | Sahip olunan miktar |
+|---|---|---|
+| Ürün kartına konum ekleme | Değişmez | Değişmez |
+| Yalnızca satın alma kaydı oluşturma | Değişmez | Değişmez |
+| Satın alma girişini stoğa işleme | Artar | Artar |
+| Projeye ayırma veya ödünç verme | Azalır | Değişmez |
+| Sağlam iade alma | Artar | Değişmez |
+| Ayrılmış malzemeyi projede tüketme | Değişmez | Azalır |
+
 ## Erişim ve kurtarma
 
 - **Yönetici** üyelikleri yönetir. **Operatör** verilen kapsamda işlem yapar. **Görüntüleyici** kayıtları değiştiremez.
@@ -29,4 +42,4 @@
 - CSV, XLSX ve JSON çıktıları desteklenir. PDF için tarayıcının yazdırma penceresini kullanın.
 - Medya için çalışan bir [dosya tarayıcısı](docs/MEDIA.md) gerekir. Kontrol başarısız olursa yüklemeyi zorlamayın.
 - [AI paketleri](docs/AI_PACKAGE.md) taslak olarak incelenir. Harici hizmetler ve otomatik uzak yedekleme temel kurulumun parçası değildir.
-- [Gereksinim tablosu](docs/TRACEABILITY.md) planlanan işleri de içerir. Bu sayfadaki kapsam v0.29.0 ön sürümüne aittir.
+- [Gereksinim tablosu](docs/TRACEABILITY.md) planlanan işleri de içerir. Bu sayfadaki kapsam v0.29.0 sürümüne aittir.
