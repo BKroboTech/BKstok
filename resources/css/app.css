@@ -45,5 +45,5 @@ html { background: #eaf2f8 }
 html:has(.page[data-theme="Açık"]) { background: #eaf2f8 }
 html:has(.page[data-theme="Koyu"]) { background: #0c1929 }
 @media screen and (max-width: 767px), screen and (display-mode: standalone) and (pointer: coarse) {
-  .page > header, .page.workspace > header { padding-top: 24px }
+  #app > .page > header { padding-top: 24px }
 }
