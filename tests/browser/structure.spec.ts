@@ -102,5 +102,15 @@ test('Kutu, kategori, şablon ve taşıma',async({page})=>{
   await button('Kaydet').click()
   await page.getByText('Elektronik alan testi',{exact:true}).click()
   await expect(page.getByText('Gerilim',{exact:true})).toBeVisible()
+  await page.getByText('Envanter',{exact:true}).first().click()
+  const chips=page.locator('.chips button')
+  await expect(chips.filter({hasText:'Popüler Bilim'})).toBeVisible()
+  for(const width of [1440,375]){
+    await page.setViewportSize({width,height:850})
+    await fits()
+    expect(await chips.evaluateAll(items=>items.every(el=>el.scrollWidth<=el.clientWidth+1))).toBe(true)
+    await chips.last().click()
+    await expect(chips.last()).toHaveAttribute('aria-pressed','true')
+  }
   await fits()
 })

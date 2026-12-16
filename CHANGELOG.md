@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## [0.32.1] — 2026-12-17
+
+- Envanterde uzun kategori adlarının üst üste binmesi düzeltildi.
+
 ## [0.32.0] — 2026-12-17
 
 - Kitaplık ve elektronik şablonları, toplu kategori yolları, Excel ve JSON aktarımı, değişiklik önizlemesi ve isteğe bağlı arşiv eşitlemesi.
