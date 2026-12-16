@@ -11,6 +11,12 @@ test('PWA kurulumu, oturum ve çevrimdışı gizlilik',async({},testInfo)=>{
   const home=await page.goto('/')
   expect(home?.headers()['cache-control']).toContain('no-store')
   await expect(page.locator('link[rel=manifest]')).toHaveAttribute('href','/manifest.webmanifest')
+  await expect(page.locator('meta[name="apple-mobile-web-app-status-bar-style"]')).toHaveAttribute('content','black-translucent')
+  const appleIcon='/icons/bkstok-ios-180.png'
+  await expect(page.locator('link[rel=apple-touch-icon]')).toHaveAttribute('href',appleIcon)
+  const icon=await page.request.get(appleIcon)
+  expect(icon.ok()).toBeTruthy()
+  expect((await icon.body()).equals(await (await page.request.get('/apple-touch-icon.png')).body())).toBeTruthy()
   const manifest=await (await page.request.get('/manifest.webmanifest')).json()
   expect(manifest).toMatchObject({name:'BKstok',scope:'/',start_url:'/',display:'standalone',lang:'tr'})
   for(const icon of manifest.icons){

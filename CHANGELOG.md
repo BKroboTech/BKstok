@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## [0.30.1] — 2026-12-16
+
+- iPhone ana ekranı için yeni simge adresi ve bağımsız uygulamada koyu durum çubuğu zemini.
+
 ## [0.30.0] — 2026-12-16
 - Giriş ekranı, masaüstü menüsü ve mobil Diğer menüsüne üç dilli Hakkında penceresi eklendi. Sürüm, geliştirici, iletişim, depo, sürüm notları ve lisans bağlantıları gösterilir.
 - Yalnızca arayüz derlemesi gerekir. Veritabanı geçişi ve yeni izin gerekmez.
