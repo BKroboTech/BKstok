@@ -2,6 +2,8 @@
 
 ## [0.31.0] — 2026-12-16
 
+- Altı Symfony bileşeni 7.4.27 güvenlik sürümüne güncellendi. Kurulumda composer.lock ile bağımlılıkları yenileyin.
+
 - Depolama için çok seviyeli toplu oluşturma, üç şablon, kod önizlemesi ve çakışmada tüm işlemi geri alma. Veritabanı değişikliği yok.
 
 ## [0.30.2] — 2026-12-16
