@@ -1,5 +1,5 @@
 # AI ve veri paketi
-Manuel / harici AI Import / entegre AI API. Manuel tam çalışır. Sağlayıcı adaptörleri OpenAI, Gemini, Claude, DeepSeek, Ollama ve diğerleri; yetenek ve fiyatlar doğrulanmadan destek iddiası yok. Görev bazlı model: fotoğraf, OCR, tanıma, web, teknik alan, açıklama, kategori, görsel, doğrulama. Plus API ücretini kapsamaz. Kullanıcı bazlı izin, günlük/aylık limit, tahmin, kullanım geçmişi, hata/retry, uyarı; viewer ücretli işlem başlatamaz. Harici veri gönderimi onay/gizlilik kontrolü.
+v0.33.0 · [Ücretsiz ürün asistanı](AI_API.md). Ücretli sağlayıcı ve Ollama çağrıları kapatıldı. Aşağıdaki tasarım hedeflerinin bir bölümü gelecek sürümler içindir.
 Akış: fotoğraf → OCR/marka/model → duplicate → üretici/web/datasheet → teknik alan/kategori/etiket/açıklama → katalog → kaynak doğrulama → kullanıcı miktar/konum/durum onayı → kod/QR → aktif kayıt. Toplu kutu analizi ayrı taslaklar, belirsizse ek fotoğraf. Doğrulanmış alan üzerine onaysız yazma yok. Kaynak durumları üretici, etiket, kullanıcı, üçüncü taraf, AI tahmini, çelişkili, bilinmiyor. Bilinmeyen null; seri, gerçek miktar/konum/durum kullanıcıdan. Duplicate MPN/marka/model/barkod/seri/özellik/görsel/ad; kullanıcı mevcut stoğa/konuma/cihaza ekle, ayrı ürün veya iptal seçer.
 .bkstok ZIP: manifest.json, product.json, sources.json, images/, documents/. Sürüm ve hash kontrolü, dosya listesi, güvenli açma, şema doğrulama, önizleme, kullanıcı onayı, transaction, idempotency. Kodları uygulama atar. Harici kaynak dosyaları yalnız izinli ise paketlenir; aksi halde URL. Paket şemaları bu arşivde başlangıç önerisidir, uygulama öncesi onay ve test gerekir. Envanter paketi çoklu ürün için sonraki şema revizyonunda tanımlanır.
 
@@ -32,4 +32,4 @@ En fazla 35 dosya, açılmış toplam 8 MiB, JSON başına 256 KiB, ek başına 
 
 tests/Feature/ImportTest.php ve tests/browser/products.spec.ts yerel yapay örnekleri kullanır. Harici AI çağrısı, web araştırması veya otomatik OCR yapılmaz. Paketin ocr_text alanı varsa görüntülenir. Görsel benzerliği, seri eşleştirme, kutu fotoğrafından toplu analiz ve çoklu ek dışa aktarımı açık kalır. Kullanıcı belirtilen URL'leri açmadıkça uygulama bu adreslere istek göndermez.
 
-[v0.10 sağlayıcı bağlantıları ve inceleme akışı](AI_API.md)
+[v0.33.0 ücretsiz asistan ve inceleme akışı](AI_API.md)

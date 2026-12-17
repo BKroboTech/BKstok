@@ -75,7 +75,9 @@ async function submit(cancel=false){
  try{
  if(cancel){await api(endpoint,'POST',{cancel:row.value.id});row.value=undefined;await load();return}
  const {brand,model,mpn,barcode}=p.value
- const result=await api(props.path,'POST',{name:name.value,brand,model,mpn,barcode,kind:kind.value,tracking:track.value,unit:track.value==='measure'?unit.value:'adet',tags:[],category_id:category.value,status:'draft',approved:approved.value,selected:selected.value,import_id:row.value.id,request_id:requestId})
+ const reviewed=(key:string)=>p.value?.attributes.find((a,i)=>selected.value.includes(i)&&a.name===key&&a.verification==='user'&&typeof a.value==='string')?.value as string|undefined
+ const tags=(reviewed('tags')||'').split(',').map(t=>t.trim()).filter(Boolean)
+ const result=await api(props.path,'POST',{name:name.value,brand,model,mpn,barcode,kind:kind.value,tracking:track.value,unit:track.value==='measure'?unit.value:'adet',tags,description:reviewed('description'),category_id:category.value,status:'draft',approved:approved.value,selected:selected.value,import_id:row.value.id,request_id:requestId})
  emit('open',result.id)
  }catch(e){message.value=(e as Error).message}
  finally{busy.value=false}

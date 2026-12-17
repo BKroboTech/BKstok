@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## [0.33.0] — 2026-12-17
+
+- Ücretsiz ürün asistanı. Yerel barkod ve fotoğraf analizi, ISBN sorgusu, JSON ve paket oluşturma. Ücretli çağrılar ve Ollama kapalı. Şema değişmedi.
+
 ## [0.32.1] — 2026-12-17
 
 - Envanterde uzun kategori adlarının üst üste binmesi düzeltildi.

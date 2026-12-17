@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/BKroboTech/BKstok/releases"><img alt="Sürüm" src="https://img.shields.io/badge/sürüm-v0.32.1-orange"></a>
+  <a href="https://github.com/BKroboTech/BKstok/releases"><img alt="Sürüm" src="https://img.shields.io/badge/sürüm-v0.33.0-orange"></a>
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/lisans-MIT-blue"></a>
   <img alt="PHP 8.3+" src="https://img.shields.io/badge/PHP-8.3%2B-777bb4">
   <img alt="Laravel 13" src="https://img.shields.io/badge/Laravel-13-ff4136">
@@ -38,6 +38,8 @@
 ---
 
 ## Türkçe
+
+📚 [Ücretsiz ürün asistanı · ISBN, barkod ve fotoğraf](docs/AI_API.md)
 
 Bir projeye başlamak için dokuz sensör gerekiyor. Listede on tane var. Kutuyu açıyorsunuz, sekiz tane çıkıyor. Üstelik biri arızalı. Diğer ikisini geçen hafta kime vermiştiniz?
 

@@ -5,6 +5,7 @@
     "@lucide/vue": "^1.91.0",
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-vue": "^6.1.1",
+    "@zxing/library": "^0.21.3",
     "laravel-vite-plugin": "^3.2.1",
     "qrcode.vue": "^3.11.1",
     "tailwindcss": "^4.3.5",
@@ -20,7 +21,7 @@
     "dev": "vite"
   },
   "name": "bkstok",
-  "version": "0.32.1",
+  "version": "0.33.0",
   "private": true,
   "devDependencies": {
     "@playwright/test": "^1.66.0"
