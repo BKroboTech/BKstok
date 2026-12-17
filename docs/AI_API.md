@@ -9,3 +9,7 @@ Envanter → AI Import altında tek ürünle çalışın. Asistan için ürün o
 5. Olası eşleşmeleri inceleyin. Aktarılacak alanları seçip kategoriyi, takip tipini ve birimi kontrol edin. **Taslak oluştur** işlemi stok eklemez.
 
 API anahtarı, ücretli geçiş, Ollama veya arka planda fotoğraf gönderimi yoktur. Katalog erişilemezse manuel giriş ve dosya aktarımı çalışır. Önceki sağlayıcı profilleri kullanılmaz. Eski incelemeler korunur. Veritabanı şeması değişmedi.
+
+### Dosya seçimi · v0.33.1
+
+Barkod fotoğrafında **Fotoğraf çek veya seç**, hazır .bkstok dosyalarında **Paket seç** düğmesini kullanın. Seçilen dosya adları düğmenin altında görünür. Kamera seçenekleri cihazınıza göre değişebilir.

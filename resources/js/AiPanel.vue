@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import FilePicker from "./FilePicker.vue"
 import {ref,reactive} from 'vue'
 import {language} from './locale'
 import {api} from './api'
@@ -93,11 +94,11 @@ async function pack(download:boolean){
 <h2>{{t('Ücretsiz ürün asistanı','Free product assistant','Kostenloser Produktassistent')}}</h2>
 <fieldset :disabled="busy" class="grid gap-3 min-w-0">
 <label>ISBN / {{fields.barcode}}<input v-model="code" @input="values.barcode=code.trim();confirmed=false" maxlength="24" placeholder="978…"></label>
-<label>{{t('Barkod fotoğrafı','Barcode photo','Barcodefoto')}}<input type="file" accept="image/*" @change="run(()=>scan($event.target as HTMLInputElement))"></label>
+<label>{{t('Barkod fotoğrafı','Barcode photo','Barcodefoto')}}<FilePicker kind="barcode"><input :aria-label="t('Barkod fotoğrafı','Barcode photo','Barcodefoto')" type="file" accept="image/*" @change="run(()=>scan($event.target as HTMLInputElement))"></FilePicker></label>
 <small>{{t('Sorguda yalnız ISBN gönderilir. Yeni sonuç aşağıdaki formu değiştirir.','Only ISBN is sent. New results replace the form.','Nur ISBN wird gesendet. Ergebnisse ersetzen das Formular.')}}</small>
 <button type="button" :disabled="!code" @click="run(lookup)">{{t('ISBN ile Open Library’de ara','Search Open Library by ISBN','ISBN bei Open Library suchen')}}</button>
 <details><summary>{{t('Cihazda fotoğraf analizi','On-device vision','Lokale Bildanalyse')}}</summary>
-<label>{{t('1–3 fotoğraf · desteklenen cihazlarda','1–3 photos · supported devices','1–3 Fotos · unterstützte Geräte')}}<input type="file" multiple accept="image/*" @change="files=Array.from(($event.target as HTMLInputElement).files||[])"></label>
+<label>{{t('1–3 fotoğraf · desteklenen cihazlarda','1–3 photos · supported devices','1–3 Fotos · unterstützte Geräte')}}<FilePicker kind="image"><input :aria-label="t('1–3 fotoğraf · desteklenen cihazlarda','1–3 photos · supported devices','1–3 Fotos · unterstützte Geräte')" type="file" multiple accept="image/*" @change="files=Array.from(($event.target as HTMLInputElement).files||[])"></FilePicker></label>
 <button type="button" :disabled="!files.length||files.length>3" @click="run(analyze)">{{t('Cihazda analiz et','Analyze locally','Lokal analysieren')}}</button></details>
 <details><summary>ChatGPT · JSON</summary>
 <p>{{t('Sorguyu fotoğraflarla birlikte ChatGPT’ye gönder. JSON yanıtını aşağıya yapıştır.','Send prompt with photos in ChatGPT. Paste JSON below.','Anfrage mit Fotos an ChatGPT senden. JSON unten einfügen.')}}</p>

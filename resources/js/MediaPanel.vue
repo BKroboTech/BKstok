@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import FilePicker from "./FilePicker.vue"
 import {tr} from './locale'
 
 import {computed,ref,watch} from 'vue'
@@ -72,10 +73,10 @@ async function feature(id:string){
 <fieldset :disabled="busy" class="grid gap-3 min-w-0">
 <p v-if="!gallery.gd">{{ tr('Görsel yükleme için sunucuda GD ve WebP gerekli.') }}</p>
 <label class="rounded-xl border border-dashed p-3">{{ tr('Dosyaları bırakın veya seçin') }}
-<input type="file" :aria-label="tr('Medya dosyaları')" :multiple="!previous" :accept="'image/jpeg,image/png,image/webp,application/pdf'+(gallery.admin?',.txt,.step,.stp':'')+(gallery.heic?',.heic,.heif':'')" @change="pick(($event.target as HTMLInputElement).files);($event.target as HTMLInputElement).value=''"></label>
+<FilePicker kind="file"><input type="file" :aria-label="tr('Medya dosyaları')" :multiple="!previous" :accept="'image/jpeg,image/png,image/webp,application/pdf'+(gallery.admin?',.txt,.step,.stp':'')+(gallery.heic?',.heic,.heif':'')" @change="pick(($event.target as HTMLInputElement).files);($event.target as HTMLInputElement).value=''"></FilePicker></label>
 <div class="rounded-xl border border-dashed p-3" tabindex="0" role="group" :aria-label="tr('Panodan görsel ekleme')">{{ tr('Görsel yapıştırmak için bu alana odaklanıp Ctrl+V veya ⌘+V kullanın.') }}</div>
 <p v-if="gallery.admin">{{ tr('TXT ve STEP belgeleri yalnız yöneticiye açıktır. Aynı türdeki dosyaları birlikte seçin.') }}</p>
-<label>{{ tr('Kamera') }}<input type="file" accept="image/*" capture="environment" @change="pick(($event.target as HTMLInputElement).files);($event.target as HTMLInputElement).value=''"></label>
+<label>{{ tr('Kamera') }}<FilePicker kind="camera"><input :aria-label="tr('Kamera')" type="file" accept="image/*" capture="environment" @change="pick(($event.target as HTMLInputElement).files);($event.target as HTMLInputElement).value=''"></FilePicker></label>
 <p v-if="!gallery.heic">{{ tr('HEIC desteği yok. JPEG, PNG veya WebP kullanın.') }}</p>
 <label>{{ tr('Dosya sürümü') }}<select v-model="previous" @change="kind=current?.find(f=>f.id===previous)?.kind||'photo'"><option value="">{{ tr('Yeni kayıt') }}</option><option v-for="f in current" :key="f.id" :value="f.id">{{f.name||kinds[f.kind]+' '+f.id.slice(0,6)}} · v{{f.revision}}</option></select></label>
 <label>{{ tr('Medya türü') }}<select v-model="kind" :disabled="!!previous"><template v-for="(name,key) in kinds" :key="key"><option v-if="gallery.admin||!['invoice','warranty','text','cad'].includes(String(key))" :value="key">{{name}}</option></template></select></label>
@@ -114,5 +115,5 @@ async function feature(id:string){
 </section>
 </template>
 <style scoped>
-.media{overflow-wrap:anywhere}.media :is(input,select,fieldset,label,button){min-width:0;max-width:100%}.media input[type=file]{width:100%;font-size:12px}.media summary,.media a{cursor:pointer;text-decoration:underline}
+.media{overflow-wrap:anywhere}.media :is(input,select,fieldset,label,button){min-width:0;max-width:100%}.media summary,.media a{cursor:pointer;text-decoration:underline}
 </style>

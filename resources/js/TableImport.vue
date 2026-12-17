@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import FilePicker from "./FilePicker.vue"
 import {tr} from './locale'
 
 import {computed,ref} from 'vue'
@@ -63,7 +64,7 @@ async function send(action:'inspect'|'preview'|'confirm'){
   <h1 class="flex items-center gap-2"><FileSpreadsheet/>{{ tr('Tablodan içe aktar') }}</h1>
   <p>{{ tr('Yalnızca yeni ürün taslakları oluşturulur. Mevcut ürünler, stok ve fiyatlar değişmez. Tek sayfalı XLSX, UTF-8 CSV veya JSON seçin. En fazla 1 MiB, 200 ürün ve 40 sütun.') }}</p>
   <fieldset :disabled="busy">
-    <label>{{ tr('Ürün tablosu') }}<input type="file" accept=".xlsx,.csv,.json" @change="pick"></label>
+    <label>{{ tr('Ürün tablosu') }}<FilePicker kind="table"><input :aria-label="tr('Ürün tablosu')" type="file" accept=".xlsx,.csv,.json" @change="pick"></FilePicker></label>
     <template v-if="sheet">
       <h2>{{sheet.count}} {{ tr('kayıt · Sütun eşleştirme') }}</h2>
       <p>{{ tr('Ürün adını eşleştirin. İlk kayıt örnek olarak gösterilir. Barkodları baştaki sıfırları korumak için metin olarak kaydedin.') }}</p>
@@ -113,6 +114,5 @@ fieldset,.mapping{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);min-
 .review article{padding:12px;border-bottom:1px solid var(--edge)}
 .review strong{display:flex;align-items:center;gap:10px}
 .review svg{flex:none;width:20px}
-.table-import input[type=file]{display:block;max-width:100%;height:auto;padding:10px 0}
 input::file-selector-button{background:var(--soft);padding:10px;border-radius:12px;margin-right:8px;cursor:pointer}
 </style>

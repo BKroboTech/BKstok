@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import FilePicker from "./FilePicker.vue"
 import {tr} from './locale'
 
 import {computed,onMounted,ref} from 'vue'
@@ -90,7 +91,7 @@ async function submit(cancel=false){
 <p v-if="message" role="status">{{message}}</p>
 <template v-if="!row">
 <AiPanel :path="path.slice(0,-9)+'/ai'" @inspect="openAi"/>
-<label>{{ tr('Ürün paketleri (.bkstok)') }}<input class="w-full min-w-0 text-xs" type="file" multiple accept=".bkstok" :disabled="busy" @change="upload($event.target as HTMLInputElement)"></label>
+<label>{{ tr('Ürün paketleri (.bkstok)') }}<FilePicker kind="pack"><input :aria-label="tr('Ürün paketleri (.bkstok)')" class="w-full min-w-0 text-xs" type="file" multiple accept=".bkstok" :disabled="busy" @change="upload($event.target as HTMLInputElement)"></FilePicker></label>
 <p>{{ tr('Her paket ayrı incelenir. Yükleme ürün veya stok oluşturmaz.') }}</p>
 <h2>{{ tr('İnceleme geçmişi') }}</h2>
 <button v-for="r in rows" :key="r.id" :disabled="busy" @click="inspect(r)">{{r.payload.product.name}} · {{labels[r.state]}} · {{r.updated_at}}</button>
@@ -110,7 +111,7 @@ async function submit(cancel=false){
 <p v-for="(file,i) in row.payload.attachments" :key="file">{{file}} · {{attachmentNames[row.attachment_kinds[i]]}} · {{row.payload.transferred?.[file]?tr('Aktarıldı'):tr('Aktarılmadı')}}</p>
 <p v-if="row.state==='pending'">{{ tr('Ekler otomatik kaydedilmez. Taslağı oluşturduktan sonra yönetici olarak bu incelemeyi tekrar açabilirsiniz.') }}</p>
 <form v-if="catalog.admin&&row.state==='approved'&&catalog.items.some(x=>x.id===row?.product_id&&x.status==='draft')" class="grid gap-2" @submit.prevent="attach">
-<label>{{ tr('Onaylanan paket') }}<input name="file" type="file" accept=".bkstok" required></label>
+<label>{{ tr('Onaylanan paket') }}<FilePicker kind="pack"><input :aria-label="tr('Onaylanan paket')" name="file" type="file" accept=".bkstok" required></FilePicker></label>
 <label>{{ tr('Aktarılacak ek') }}<select name="attachment" v-model="picked" required><option disabled value="">{{ tr('Ek seçin') }}</option>
 <option v-for="file in row.payload.attachments" :key="file" :disabled="!!row.payload.transferred?.[file]">{{file}}</option></select></label>
 <label><input type="checkbox" :key="picked" name="confirmed" value="1" required> {{ tr('Dosyayı ve türünü kontrol ettim. Taslak ürünün medyasına eklenmesini onaylıyorum.') }}</label>

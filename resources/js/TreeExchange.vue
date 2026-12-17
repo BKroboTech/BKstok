@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import FilePicker from "./FilePicker.vue"
 import {computed,onMounted,ref,watch} from 'vue'
 import {tr} from './locale'
 import {api} from './api'
@@ -177,7 +178,7 @@ async function save(){
     <button @click="excel(true)">{{tr('Excel şablonu indir')}}</button>
     <button :disabled="!original.length" @click="excel(false)">{{tr('Excel dışa aktar')}}</button>
     <button :disabled="!original.length" @click="json">{{tr('JSON dışa aktar')}}</button>
-    <label class="filepick">{{tr('Excel veya JSON yükle')}}<input type="file" class="sr-only" accept=".xlsx,.json" @change="read"></label>
+    <label>{{tr('Excel veya JSON yükle')}}<FilePicker kind="table"><input :aria-label="tr('Excel veya JSON yükle')" type="file" accept=".xlsx,.json" @change="read"></FilePicker></label>
   </div>
   <p>{{tr('Ref benzersiz olmalı. Parent üst satırın Ref değeridir. Yeni satırda Revision boş kalır. Mevcut Ref ve Revision değerlerini koruyun.')}}</p>
   <p v-if="!cat">{{tr('Kutu kodu otomatik atanır. Yeni satırda Box boş kalır.')}}</p>

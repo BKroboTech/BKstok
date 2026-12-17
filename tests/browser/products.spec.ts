@@ -216,6 +216,18 @@ test('Ürün, teknik filtre, satın alma ve cihaz',async({page})=>{
   await button('Ürünler').click()
   await button('AI Import').click()
   await page.setViewportSize({width:320,height:860})
+  for(const width of [1440,320]){
+    await page.setViewportSize({width,height:860})
+    const pickers=page.locator('.upload-control:visible')
+    await expect(pickers).toHaveCount(2)
+    for(const picker of await pickers.all()){
+      await expect(picker.locator('svg')).toBeVisible()
+      const box=await picker.locator('input').boundingBox()
+      expect(box!.width).toBeGreaterThan(100)
+      expect(box!.height).toBeGreaterThanOrEqual(44)
+    }
+    await fits()
+  }
   const left=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011']
   const invert=(s:string)=>s.replace(/[01]/g,x=>x==='1'?'0':'1')
   const bits='101'+[7,8,0,3,0,6].map((n,i)=>'LGGLGL'[i]==='L'?left[n]:invert(left[n]).split('').reverse().join('')).join('')+'01010'+[4,0,6,1,5,7].map(n=>invert(left[n])).join('')+'101'

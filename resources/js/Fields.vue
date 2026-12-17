@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import FilePicker from "./FilePicker.vue"
 import {tr} from './locale'
 
 import {ref} from 'vue'
-import {Trash2,Plus,Upload} from '@lucide/vue'
+import {Trash2,Plus} from '@lucide/vue'
 import {type Field,types,split} from './structure'
 
 const fields=defineModel<Field[]>({required:true})
@@ -46,7 +47,7 @@ function change(f:Field){
   </div>
   <div class="flex gap-2 flex-wrap">
     <button type="button" :disabled="fields.length>=100" @click="fields.push({key:'',label:'',type:'text'})"><Plus :size="16"/>{{ tr('Alan ekle') }}</button>
-    <label class="filepick"><Upload :size="16"/>{{ tr('Şablon al') }}<input class="sr-only" type="file" accept=".json" @change="read"></label>
+    <label>{{ tr('Şablon al') }}<FilePicker kind="file"><input :aria-label="tr('Şablon al')" type="file" accept=".json" @change="read"></FilePicker></label>
   </div>
   <p v-if="error" role="alert">{{error}}</p>
 </fieldset>

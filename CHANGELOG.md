@@ -1,5 +1,9 @@
 # Değişiklik geçmişi
 
+## [0.33.1] — 2026-12-17
+
+- 10 dosya seçim alanına ikonlu, mobil uyumlu ortak düğme ve seçilen dosya adı eklendi. Kamera ve çoklu seçim korundu. Yetki veya şema değişikliği yok.
+
 ## [0.33.0] — 2026-12-17
 
 - Ücretsiz ürün asistanı. Yerel barkod ve fotoğraf analizi, ISBN sorgusu, JSON ve paket oluşturma. Ücretli çağrılar ve Ollama kapalı. Şema değişmedi.

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import FilePicker from "./FilePicker.vue"
 import {tr,language} from './locale'
 
 import SecurityEvents from './SecurityEvents.vue'
@@ -97,7 +98,7 @@ async function run(e:Event){
 <fieldset class="grid gap-3" :disabled="busy">
 <label v-if="action==='verify'||action==='download'">{{ tr('Yedek seçin') }}<select name="reference" v-model="reference" required><option value="">{{ tr('Tarih ve boyut') }}</option>
 <option v-for="a in status.archives" :key="a.reference" :value="a.reference" :disabled="!a.bytes">{{a.cycle?cycles[a.cycle]+' · en az '+a.retain_until+' tarihine kadar':tr('Manuel')}} · {{a.created_at}} · {{a.bytes?size(a.bytes):tr('Dosya yok')}} · {{a.reference.slice(0,6)}}</option></select></label>
-<label v-if="action==='upload'">{{ tr('Şifreli arşiv') }}<input type="file" accept=".bksafe" name="archive" required></label>
+<label v-if="action==='upload'">{{ tr('Şifreli arşiv') }}<FilePicker kind="archive"><input :aria-label="tr('Şifreli arşiv')" type="file" accept=".bksafe" name="archive" required></FilePicker></label>
 <label>{{ tr('Hesap parolası') }}<input required type="password" autocomplete="current-password" name="current_password"></label>
 <template v-if="action==='media'">
 <p>{{ tr('Tüm orijinaller ve sürümler dahil edilir. Belgeler ve fotoğraf konumları özel bilgi içerebilir. AES-256 destekleyen bir arşiv uygulaması gerekir. En fazla 1.000 dosya ve 32 MiB.') }}</p>

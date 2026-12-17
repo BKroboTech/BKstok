@@ -218,9 +218,6 @@ async function save(action:string){
 .branch .tree-row{min-width:0;flex:1}
 h1,h2{margin:10px 0 16px;font-weight:600}
 :deep(.field-panel){border-radius:16px;background:var(--bg);padding:14px}
-:deep(.filepick){position:relative;cursor:pointer;display:flex;gap:8px;align-items:center;padding:10px;border-radius:12px;border:1px solid var(--line)}
-:deep(.filepick:focus-within){outline:2px solid #1d91d5}
-:deep(.filepick input[type=file]){position:absolute!important;width:1px!important;min-height:1px!important;height:1px!important;padding:0!important}
 .structure .tree-row{display:flex;width:100%;padding:14px 10px;border:0;border-bottom:1px solid var(--line);border-radius:0}
 .tree-row small{display:block;color:var(--muted);font-weight:400}
 .structure .back{border:0;padding:0}

@@ -171,8 +171,6 @@ async function save(action:string,data:Record<string,unknown>){
 .products :deep(textarea){display:block;margin:6px 0;width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;font-weight:400}
 .products :deep(select),.products :deep(input){max-width:100%;min-width:0}
 .products :deep(.field-panel){padding:12px;background:var(--bg);border-radius:12px}
-.products :deep(.filepick){display:flex;align-items:center;gap:8px;cursor:pointer}
-.products :deep(input[type=file]){height:1px!important;min-height:1px!important;width:1px!important}
 .products :deep([role=alert]){padding:10px;border-left:4px solid #ef5350;background:var(--bg)}
 @media(max-width:440px){.products :deep(button){padding:8px;font-size:13px;gap:5px}}
 </style>

@@ -21,7 +21,7 @@
     "dev": "vite"
   },
   "name": "bkstok",
-  "version": "0.33.0",
+  "version": "0.33.1",
   "private": true,
   "devDependencies": {
     "@playwright/test": "^1.66.0"
