@@ -1,5 +1,13 @@
 # Değişiklik geçmişi
 
+Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır; proje [Semantik Sürümleme](https://semver.org/lang/tr/) kullanır. 0.33.1 ve öncesi sade madde listesidir.
+
+## [0.33.2] — 2026-12-20
+
+### Eklendi
+- `docs/GIT_WORKFLOW.md` (+ `.en.md`, `.de.md`): BKroboTech projeleri için ortak dal, commit, sürüm ve release notu düzeni.
+- `VERSION` dosyası (`package.json` ile aynı sürüm), `.gitleaks.toml` ve tam geçmişi tarayan gizli bilgi taraması iş akışı.
+
 ## [0.33.1] — 2026-12-17
 
 - 10 dosya seçim alanına ikonlu, mobil uyumlu ortak düğme ve seçilen dosya adı eklendi. Kamera ve çoklu seçim korundu. Yetki veya şema değişikliği yok.
