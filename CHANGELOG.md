@@ -2,6 +2,21 @@
 
 Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır; proje [Semantik Sürümleme](https://semver.org/lang/tr/) kullanır. 0.33.1 ve öncesi sade madde listesidir.
 
+## [0.33.3] - 2026-12-20
+
+### Eklendi
+- Üç dilde kurulum ve kullanım kılavuzları ile etiket doğrulamalı kaynak ZIP, SHA-256 ve sürüm notu otomasyonu eklendi.
+
+### Değişti
+- Arayüz sürümü kökteki `VERSION` dosyasından alınır. README aynı dosyaya bağlanır.
+
+### Düzeltildi
+- Git iş akışı belgelerindeki ikinci sürüm kaynağı kaldırıldı.
+
+### Güvenlik
+- Tüm Git geçmişi denetlenir. Test istisnası tek bir eski sahte parola bulgusuyla sınırlandı.
+- Yerel ayarlar Git kapsamı dışında tutulur. İletişim adresi arayüzden ve testten kaldırıldı.
+
 ## [0.33.2] — 2026-12-20
 
 ### Güvenlik

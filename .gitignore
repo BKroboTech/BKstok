@@ -49,3 +49,5 @@ uploads/
 
 # Encrypted inventory archives
 *.bksafe
+local/
+config.php
