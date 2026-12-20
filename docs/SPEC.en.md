@@ -7,3 +7,5 @@ The root `VERSION` file is authoritative. Share manual test results and obtain e
 CI checks dependencies and all Git history. An annotated tag on main produces a source ZIP, SHA-256 and changelog notes. Keep the contact address in README and SECURITY only. Preserve old tags and commits. No schema, access or hosting changes.
 
 [REQUIREMENTS](REQUIREMENTS.md) · [TRACEABILITY](TRACEABILITY.md)
+
+Release checkout uses the event commit. The annotated tag, HEAD and origin/main must resolve to the same commit. CI rehearses packaging in a temporary repository without publishing.
