@@ -4,7 +4,7 @@ import {tr,language,languages,changeLanguage} from './locale'
 import Overview from './Overview.vue'
 import About from './About.vue'
 import {Info} from '@lucide/vue'
-import {version} from '../../package.json'
+import {version} from './version'
 const about=ref<InstanceType<typeof About>>()
 import {Home,Menu,Package,Plus,Ellipsis,ArrowRightLeft,ChartColumn} from '@lucide/vue'
 import {computed,ref, onMounted} from 'vue'

@@ -98,13 +98,24 @@ Release metni `CHANGELOG.md`'deki ilgili bölümden üretilir. Başlık: `<Proje
 `VERSION`, `docs/INSTALL*.md`, `docs/USER_GUIDE*.md` (her biri TR/EN/DE), `.gitignore`, `.gitleaks.toml`,
 `.github/workflows/ci.yml` ve `release.yml`.
 
-> BKstok notu: kurulum, tanıtım ve özellikler `KURULUM.md`, `TANITIM.md`, `OZELLIKLER.md` dosyalarındadır; TR/EN/DE tek `README.md` içindedir. Sürüm `VERSION` ile `package.json` içinde aynı tutulur.
+> Tek sürüm kaynağı kökteki `VERSION` dosyasıdır. Yayın öncesi elle test sonuçlarını paylaşın ve sürüme özel onay alın.
 
 ## Diller
 
 Her proje **Türkçe (varsayılan), İngilizce ve Almanca** yayınlanır: arayüz (`lang/tr.json`, `lang/en.json`,
 `lang/de.json`) ve belgeler (`*.md`, `*.en.md`, `*.de.md`). Bir test, tüm dil dosyalarının aynı anahtarlara
 sahip olduğunu denetler.
+
+## GitHub vitrini (About)
+
+Her repo GitHub ana sayfasında aynı düzende görünür.
+
+- **Açıklama (description):** tek cümle, İngilizce, en çok 140 karakter. Biçim: `Self-hosted PWA <ne olduğu>: <3–5 özellik>. TR · EN · DE.` Örnek: `Self-hosted PWA webmail for your own domain: IMAP sign-in, compose, search, drafts. TR · EN · DE.`
+- Açıklamada proje adı, alan adı, e-posta, URL, emoji ve kişisel bilgi olmaz. Sonu `TR · EN · DE.` ile biter.
+- **Konular (topics):** 5–8 adet, küçük harf, tireli. Her projede `self-hosted`, `pwa`, `php` bulunur; ardından alana özgü 2–5 konu (ör. `webmail`, `imap`, `inventory`, `health`).
+- **Website alanı boş kalır** (kişisel alan adı yazılmaz).
+- Lisans (MIT) ve görünürlük GitHub'ın kendi alanlarından görünür; README'deki rozetlerle çelişmemelidir.
+- Açıklama ve konular her ana sürümde (MAJOR) ve özellik değişince gözden geçirilir; `gh repo edit` ile güncellenir.
 
 ## Gizlilik
 

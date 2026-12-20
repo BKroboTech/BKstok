@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import {ref} from 'vue'
-import {X, Mail, ExternalLink, GitBranch, BookOpen, Scale} from '@lucide/vue'
-import {version} from '../../package.json'
+import {X, ExternalLink, GitBranch, BookOpen, Scale} from '@lucide/vue'
+import {version} from './version'
 import {tr} from './locale'
 
 const dialog=ref<HTMLDialogElement>()
 const developer='BKroboTech'
-const email='info@bahadirkondur.com'
 const profile='https://github.com/'+developer
 const repo=profile+'/BKstok'
 const links=[
@@ -28,7 +27,6 @@ defineExpose({open:()=>dialog.value?.showModal()})
       <small>{{tr('Geliştirici')}}</small>
       <b>Bahadır KONDUR</b>
       <a :href="profile" target="_blank" rel="noopener noreferrer">@{{developer}} <ExternalLink :size="14"/></a>
-      <a :href="'mailto:'+email"><Mail :size="16"/>{{email}}</a>
     </div>
     <a v-for="link in links" :key="link.href" :href="link.href" target="_blank" rel="noopener noreferrer" class="resource">
       <component :is="link.icon" :size="18"/>{{link.label}}<ExternalLink :size="14"/>
