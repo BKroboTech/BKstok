@@ -7,3 +7,5 @@ Die Datei `VERSION` im Stammverzeichnis ist maßgeblich. Teilen Sie die manuelle
 CI prüft Abhängigkeiten und den gesamten Git-Verlauf. Ein annotierter Tag auf main erzeugt Quellcode-ZIP, SHA-256 und Versionshinweise. Die Kontaktadresse steht nur in README und SECURITY. Alte Tags und Commits bleiben erhalten. Schema, Zugriffsrechte und Hosting bleiben unverändert.
 
 [REQUIREMENTS](REQUIREMENTS.md) · [TRACEABILITY](TRACEABILITY.md)
+
+Der Release-Job verwendet den Commit des Ereignisses. Annotierter Tag, HEAD und origin/main müssen auf denselben Commit verweisen. CI testet die Paketierung in einem temporären Repository ohne Veröffentlichung.

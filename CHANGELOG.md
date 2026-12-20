@@ -2,6 +2,11 @@
 
 Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır; proje [Semantik Sürümleme](https://semver.org/lang/tr/) kullanır. 0.33.1 ve öncesi sade madde listesidir.
 
+## [Yayımlanmadı]
+
+### Düzeltildi
+- Yayın işinde açıklamalı etiketin yerel kopyasının commit ile değiştirilmesi önlendi. Etiket hedefi ve main ucu ayrıca doğrulanır.
+
 ## [0.33.3] - 2026-12-20
 
 ### Eklendi

@@ -68,10 +68,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - run: python3 tests/history.py
       - run: python3 tests/release_test.py
+      - run: python3 tests/release_checkout_test.py
       - run: |
           docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/repo" zricethezav/gitleaks:v8.18.4 \
             detect --source /repo --config /repo/.gitleaks.toml --redact --log-opts="--all -m" --gitleaks-ignore-path=/repo/.gitleaksignore
