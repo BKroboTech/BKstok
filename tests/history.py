@@ -27,6 +27,8 @@ def blob(oid):
 
 seen = set()
 legacy = set(git('rev-list', '559f88488631c3fd2b775c9f416221b738a3b9e4', '173ea1c98f26c57008f3654fe67b082fced31be9').split())
+# Reviewed documentation commit predating removal of the old contact links.
+legacy.add('80ba7b3d73b2b029881bdee90f19ff8533fbf03c')
 email = re.compile(r'[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}')
 private_path = re.compile(r'(?i)(?:[a-z]:[\\/](?:users|projects|ai_works)[\\/]|/(?:Users|home)/[\w.-]+/)')
 blocked = re.compile(r'(?i)(^|/)(local|private-local|config\.php|\.env(?:\..*)?|.*\.(?:sql|sqlite3?|bak|key|pem|dump|bksafe))($|/)')
