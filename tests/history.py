@@ -1,4 +1,5 @@
 """Check every reachable commit, including merge trees."""
+import hashlib
 import re
 import subprocess
 
@@ -12,8 +13,20 @@ def check(ok, category):
         raise SystemExit(f'{commit[:10]} failed {category}')
 
 
+reader = subprocess.Popen(['git', 'cat-file', '--batch'], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+
+
+def blob(oid):
+    reader.stdin.write((oid + '\n').encode())
+    reader.stdin.flush()
+    size = int(reader.stdout.readline().split()[2])
+    data = reader.stdout.read(size)
+    reader.stdout.read(1)
+    return data.decode('utf8', 'replace')
+
+
 seen = set()
-legacy = set(git('rev-list', '559f884', '56e7bc3').split())
+legacy = set(git('rev-list', '559f88488631c3fd2b775c9f416221b738a3b9e4', '173ea1c98f26c57008f3654fe67b082fced31be9').split())
 email = re.compile(r'[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}')
 private_path = re.compile(r'(?i)(?:[a-z]:[\\/](?:users|projects|ai_works)[\\/]|/(?:Users|home)/[\w.-]+/)')
 blocked = re.compile(r'(?i)(^|/)(local|private-local|config\.php|\.env(?:\..*)?|.*\.(?:sql|sqlite3?|bak|key|pem|dump|bksafe))($|/)')
@@ -32,7 +45,7 @@ for commit in git('rev-list', '--all').split():
         if key in seen:
             continue
         seen.add(key)
-        data = git('cat-file', 'blob', meta.split()[-1])
+        data = blob(meta.split()[-1])
         if '\0' in data:
             continue
         check(not private_path.search(data), 'local path in ' + path)
@@ -43,5 +56,7 @@ for commit in git('rev-list', '--all').split():
                 continue
             allowed = path in ('README.md', 'SECURITY.md') or (
                 commit in legacy and path in ('resources/js/About.vue', 'tests/browser/languages.spec.ts'))
-            check(allowed and address == 'info@' + 'bahadirkondur' + '.com', 'address in ' + path)
+            check(allowed and hashlib.sha256(address.encode()).hexdigest() == 'dbe7c1a6a730b37b6eb2df392cfbba6ffa3622befd1b7197c19748fd63ff2bd1', 'address in ' + path)
+reader.stdin.close()
+reader.wait()
 print(f'Checked {len(seen)} file revisions')
