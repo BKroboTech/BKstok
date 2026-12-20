@@ -4,6 +4,9 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [0.33.2] — 2026-12-20
 
+### Güvenlik
+- `guzzlehttp/guzzle` 8.8.1 ve `guzzlehttp/psr7` 3.7.0'a güncellendi (GHSA-jxpx-53gf-mvvw). Kurulumda `composer.lock` ile bağımlılıkları yenileyin.
+
 ### Eklendi
 - `docs/GIT_WORKFLOW.md` (+ `.en.md`, `.de.md`): BKroboTech projeleri için ortak dal, commit, sürüm ve release notu düzeni.
 - `VERSION` dosyası (`package.json` ile aynı sürüm), `.gitleaks.toml` ve tam geçmişi tarayan gizli bilgi taraması iş akışı.
