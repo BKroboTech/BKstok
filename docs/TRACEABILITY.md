@@ -95,9 +95,9 @@
 | MED-008 | Çoklu yükleme | v0.6 | T-MED-008 | Uygulandı · [kapsam ve testler](MEDIA.md) |
 | MED-009 | Sürükle bırak | v0.6 | T-MED-009 | Uygulandı · [kapsam ve testler](MEDIA.md) |
 | MED-010 | Temel düzenleme | v0.6 | T-MED-010 | Uygulandı · [kapsam ve testler](MEDIA.md) |
-| MED-011 | AI düzenleme | v0.10 | T-MED-011 | Kısmi · v0.17 AiTest::test_catalog_preview_is_bounded_private_and_replayable · ışık ve kontrast, üretim açık |
+| MED-011 | AI düzenleme | v0.10 | T-MED-011 | Kısmi · v0.17 AiTest::test_free_only · ışık ve kontrast, üretim açık |
 | MED-012 | AI işaretleme | v0.10 | T-MED-012 | Kısmi · AI önerisi ve temsili medya etiketi |
-| MED-013 | OCR | v0.7 | T-MED-013 | Kısmi · AiTest::test_local_image_and_replay, gerçek OCR doğruluğu açık |
+| MED-013 | OCR | v0.7 | T-MED-013 | Kısmi · AiTest::test_free_only, gerçek OCR doğruluğu açık |
 | MED-014 | Depolama görselleri | v0.6 | T-MED-014 | Uygulandı · [kapsam ve testler](MEDIA.md) |
 | MED-015 | Cihaz görselleri | v0.6 | T-MED-015 | Uygulandı · [kapsam ve testler](MEDIA.md) |
 | MED-016 | Çoklu belge | v0.6 | T-MED-016 | Yerel test · MediaTest::test_technical_files_and_encrypted_scoped_archive · PDF, TXT ve STEP |
@@ -129,7 +129,7 @@
 | AI-014 | Açıklama | v0.10 | T-AI-014 | Kısmi · [sahte yanıtlarla denendi](AI_API.md) |
 | AI-015 | Kategori | v0.10 | T-AI-015 | Kısmi · [sahte yanıtlarla denendi](AI_API.md) |
 | AI-016 | Etiket | v0.10 | T-AI-016 | Kısmi · [sahte yanıtlarla denendi](AI_API.md) |
-| AI-017 | Katalog görseli | v0.10 | T-AI-017 | Kısmi · v0.17 AiTest::test_catalog_preview_is_bounded_private_and_replayable · ışık ve kontrast, üretim açık |
+| AI-017 | Katalog görseli | v0.10 | T-AI-017 | Kısmi · v0.17 AiTest::test_free_only · ışık ve kontrast, üretim açık |
 | AI-018 | Veri paketi | v0.7 | T-AI-018 | Kısmi · v0.23 tek ürün ve seçili ek, [paket kapsamı](AI_PACKAGE.md) |
 | AI-019 | .bkstok import | v0.7 | T-AI-019 | Kısmi · ImportTest::test_approved_package_attachment_transfer_and_export · tek ürün, onaylı ek |
 | AI-020 | .bkstok export | v0.7 | T-AI-020 | Kısmi · v0.23 tek ek veya eşleşen kaynaklar, çoklu ek açık |

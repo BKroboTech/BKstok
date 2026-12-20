@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/BKroboTech/BKstok/releases"><img alt="Sürüm" src="https://img.shields.io/badge/sürüm-v0.33.1-orange"></a>
+  <a href="https://github.com/BKroboTech/BKstok/releases"><img alt="Sürüm" src="https://img.shields.io/badge/sürüm-v0.33.2-orange"></a>
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/lisans-MIT-blue"></a>
   <img alt="PHP 8.3+" src="https://img.shields.io/badge/PHP-8.3%2B-777bb4">
   <img alt="Laravel 13" src="https://img.shields.io/badge/Laravel-13-ff4136">
@@ -169,7 +169,7 @@ npm run build
 php vendor/bin/phpunit
 ```
 
-[Gereksinimler](docs/REQUIREMENTS.md) · [Mimari](docs/ARCHITECTURE.md) · [Test kapsamı](docs/TRACEABILITY.md) · [Değişiklik geçmişi](CHANGELOG.md)
+[Gereksinimler](docs/REQUIREMENTS.md) · [Mimari](docs/ARCHITECTURE.md) · [Test kapsamı](docs/TRACEABILITY.md) · [Değişiklik geçmişi](CHANGELOG.md) · Git: [TR](docs/GIT_WORKFLOW.md) · [EN](docs/GIT_WORKFLOW.en.md) · [DE](docs/GIT_WORKFLOW.de.md)
 
 Yeni bir özellik için önce bir [öneri açın](https://github.com/BKroboTech/BKstok/issues/new). · Please open an issue first. · Bitte zuerst ein Issue eröffnen.
 
