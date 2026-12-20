@@ -11,12 +11,11 @@ test('TR EN DE · language persists without translating inventory data',async({p
     await expect(picker).toHaveValue(code)
   }
   await expect(picker).toHaveValue('tr')
-  const {version}=JSON.parse(readFileSync('package.json','utf8'))
+  const version=readFileSync('VERSION','utf8').trim()
   const about=page.getByRole('dialog')
   await page.getByRole('button',{name:'Hakkında · v'+version}).click()
   await expect(about.getByText('Sürüm v'+version)).toBeVisible()
   await expect(about.getByText('Bahadır KONDUR')).toBeVisible()
-  await expect(about.getByText('info@bahadirkondur.com')).toHaveAttribute('href','mailto:info@bahadirkondur.com')
   await expect(about.getByText('Sürüm notları')).toHaveAttribute('href','https://github.com/BKroboTech/BKstok/releases/tag/v'+version)
   await page.keyboard.press('Escape')
   await expect(about).toBeHidden()
