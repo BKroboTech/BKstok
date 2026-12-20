@@ -98,7 +98,7 @@ Release metni `CHANGELOG.md`'deki ilgili bölümden üretilir. Başlık: `<Proje
 `VERSION`, `docs/INSTALL*.md`, `docs/USER_GUIDE*.md` (her biri TR/EN/DE), `.gitignore`, `.gitleaks.toml`,
 `.github/workflows/ci.yml` ve `release.yml`.
 
-> BKstok notu: kurulum, tanıtım ve özellikler `KURULUM.md`, `TANITIM.md`, `OZELLIKLER.md` dosyalarındadır; TR/EN/DE tek `README.md` içindedir. Sürüm `VERSION` ile `package.json` içinde aynı tutulur.
+> Tek sürüm kaynağı kökteki `VERSION` dosyasıdır. Yayın öncesi elle test sonuçlarını paylaşın ve sürüme özel onay alın.
 
 ## Diller
 

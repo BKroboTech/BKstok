@@ -98,7 +98,7 @@ Der Release-Text wird aus dem passenden Abschnitt von `CHANGELOG.md` erzeugt. Ti
 `VERSION`, `docs/INSTALL*.md`, `docs/USER_GUIDE*.md` (jeweils TR/EN/DE), `.gitignore`, `.gitleaks.toml`,
 `.github/workflows/ci.yml` und `release.yml`.
 
-> Hinweis zu BKstok: Installation, Vorstellung und Funktionen stehen in `KURULUM.md`, `TANITIM.md` und `OZELLIKLER.md`; TR/EN/DE teilen sich eine `README.md`. Die Version steht gleich in `VERSION` und `package.json`.
+> Die Datei `VERSION` im Stammverzeichnis ist maßgeblich. Teilen Sie die manuellen Testergebnisse mit und holen Sie vor der Veröffentlichung die Freigabe für diese Version ein.
 
 ## Sprachen
 

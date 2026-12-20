@@ -1,3 +1,7 @@
+[Türkçe](README.md) · [English](README.en.md) · [Deutsch](README.de.md)
+
+[Installation](docs/INSTALL.md) · [Guide](docs/USER_GUIDE.md) · [Git](docs/GIT_WORKFLOW.md) · [VERSION](VERSION)
+
 <p align="center">
   <img src="public/icons/icon-512.png" alt="BKstok" width="160">
 </p>

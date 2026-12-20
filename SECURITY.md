@@ -25,3 +25,15 @@ Parola, çerez, anahtar, kişisel bilgi, sunucu adresi, ham günlük veya yedek 
 - Yalnızca `public/` dizinini web üzerinden erişime açın. Ortam dosyalarını ve yedekleri bu dizinin dışında tutun.
 - Ortak cihazlarda oturumu kapatın. Kaybolan cihazların güvenini **Hesap güvenliği** bölümünden kaldırın.
 - Yedek parolasını arşivden ayrı saklayın. [Geri yüklemeyi](docs/SYSTEM_RECOVERY.md) deneme ortamında kontrol edin.
+
+## English
+
+Report the version, affected feature, reproduction steps with fictional data, expected and observed behavior and potential impact. Test only in your own environment. Omit passwords, cookies, keys, personal data, hosts, raw logs and backups.
+
+Expose only `public/`. Keep environment files and backups outside it. Sign out on shared devices and revoke lost devices in account security. Store the backup password separately and [test recovery](docs/SYSTEM_RECOVERY.md) in isolation.
+
+## Deutsch
+
+Nennen Sie Version, Funktion, Schritte mit Testdaten, erwartetes und beobachtetes Verhalten sowie mögliche Folgen. Testen Sie nur in Ihrer eigenen Umgebung. Senden Sie keine Passwörter, Cookies, Schlüssel, personenbezogenen Daten, Serveradressen, Rohprotokolle oder Sicherungen.
+
+Geben Sie nur `public/` frei. Bewahren Sie Umgebungsdateien und Sicherungen außerhalb auf. Melden Sie sich auf gemeinsam genutzten Geräten ab und entziehen Sie verlorenen Geräten das Vertrauen in den Kontoeinstellungen. Bewahren Sie das Sicherungspasswort getrennt auf und [testen Sie die Wiederherstellung](docs/SYSTEM_RECOVERY.md) isoliert.

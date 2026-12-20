@@ -1,0 +1,9 @@
+[Türkçe](SPEC.md) · [English](SPEC.en.md) · [Deutsch](SPEC.de.md)
+
+# v0.33.3 compatibility
+
+The root `VERSION` file is authoritative. Share manual test results and obtain explicit approval for this version before publishing.
+
+CI checks dependencies and all Git history. An annotated tag on main produces a source ZIP, SHA-256 and changelog notes. Keep the contact address in README and SECURITY only. Preserve old tags and commits. No schema, access or hosting changes.
+
+[REQUIREMENTS](REQUIREMENTS.md) · [TRACEABILITY](TRACEABILITY.md)
