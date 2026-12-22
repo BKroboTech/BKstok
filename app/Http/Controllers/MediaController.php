@@ -111,7 +111,7 @@ final class MediaController
                 $filename = $f->getClientOriginalName();
                 $imagePath = $f->getRealPath();
                 if ($request->has('attachment')) {
-                    abort_unless($admin && $subject === 'product' && $product->status === 'draft', 403);
+                    abort_unless($admin && $subject === 'product' && isset($product) && $product->status === 'draft', 403);
                     $input = $request->validate(['review' => 'required|uuid', 'attachment' => 'required|string|max:130', 'confirmed' => 'required|accepted', 'previous' => 'prohibited', 'purchase_id' => 'prohibited']);
                     abort_unless(strtolower($f->getClientOriginalExtension()) === 'bkstok', 422);
                     $review = DB::table('import_reviews')->where($scope)->where(['id' => $input['review'], 'created_by' => $actor->user_id, 'product_id' => $record, 'state' => 'approved'])->lockForUpdate()->firstOrFail();
@@ -184,6 +184,9 @@ final class MediaController
                 DB::table('media_files')->insert($key + ['id' => $id, 'purchase_id' => $purchaseId, 'series' => $series, 'revision' => $revision, 'created_by' => $actor->user_id, 'kind' => $data['kind'], 'source' => $data['source'] ?? null, 'description' => $data['description'] ?? null, 'name' => $filename, 'bytes' => strlen($raw), 'mime' => $mime, 'sha256' => $hash, 'settings' => json_encode($settings), 'created_at' => now()]);
 
                 if (isset($review)) {
+                    if (! isset($attachment)) {
+                        abort(422);
+                    }
                     $payload['transferred'][$attachment] = $id;
                     DB::table('import_reviews')->where($scope)->where('created_by', $actor->user_id)->where('id', $review->id)->update(['payload' => json_encode($payload, JSON_THROW_ON_ERROR), 'updated_at' => now()]);
                 }
