@@ -87,3 +87,13 @@ npx playwright test --workers=1 trust.spec.ts workspace.spec.ts languages.spec.t
 ### Canlı ortama geçmeden önce
 
 Web kökünü yalnızca `public/` dizinine yönlendirin. HTTPS, üretim ortamı, kapalı hata gösterimi, ayrı erişim yetkileri ve güvenli çerezleri doğrulayın. Demo veritabanını taşımayın. `php artisan bkstok:preflight` sonucunu inceleyin. Dosya taramasını, zamanlanmış görevleri ve [yalıtılmış geri yüklemeyi](SYSTEM_RECOVERY.md) ayrıca sınayın.
+
+## SFTP
+
+Varsayılan olarak kapalıdır. Zamanlanmış envanter yedeklerini kopyalamak için yalnız ilgili harici plan kaydına `"remote": true` ekleyin. Ayrı bir SFTP hesabı kullanın. Anahtarı proje ve web kökü dışında saklayın. Sunucunun SHA256 parmak izini bağımsız bir kanaldan doğrulayın. Kopyalar otomatik silinmez. Uzak kopyayı indirip yalıtılmış ortamda geri yüklemeyi sınayın.
+
+`BKSTOK_VAULT_PLAN_FILE`, `BKSTOK_SFTP_HOST`, `BKSTOK_SFTP_PORT`, `BKSTOK_SFTP_USER`, `BKSTOK_SFTP_KEY_FILE`, `BKSTOK_SFTP_FINGERPRINT`, `BKSTOK_SFTP_ROOT`
+
+```sh
+php artisan bkstok:vault-due
+```

@@ -76,5 +76,9 @@ final class VaultSchedule
                 throw $error;
             }
         }
+
+        if (($plan['remote'] ?? false) === true) {
+            VaultReplica::sync($scope, $actor, $time);
+        }
     }
 }

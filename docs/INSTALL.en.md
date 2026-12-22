@@ -38,3 +38,13 @@ php artisan serve --host=127.0.0.1
 ```
 
 Sign in at http://127.0.0.1:8000 as demo-admin with the generated password. Keep demo data out of production.
+
+## SFTP
+
+Off by default. Add `"remote": true` only to selected entries in the external inventory backup plan. Use a dedicated SFTP account. Store the key outside the project and web root. Verify the SHA256 host fingerprint independently. Copies are never pruned automatically. Download and test restores in isolation.
+
+`BKSTOK_VAULT_PLAN_FILE`, `BKSTOK_SFTP_HOST`, `BKSTOK_SFTP_PORT`, `BKSTOK_SFTP_USER`, `BKSTOK_SFTP_KEY_FILE`, `BKSTOK_SFTP_FINGERPRINT`, `BKSTOK_SFTP_ROOT`
+
+```sh
+php artisan bkstok:vault-due
+```

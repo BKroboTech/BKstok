@@ -38,3 +38,13 @@ php artisan serve --host=127.0.0.1
 ```
 
 Melden Sie sich unter http://127.0.0.1:8000 als demo-admin mit dem erzeugten Passwort an. Verwenden Sie die Testdaten nur lokal.
+
+## SFTP
+
+Standardmäßig deaktiviert. Setzen Sie `"remote": true` nur in ausgewählten Einträgen des externen Sicherungsplans. Verwenden Sie ein separates SFTP-Konto. Speichern Sie den Schlüssel außerhalb von Projekt und Webverzeichnis. Prüfen Sie den SHA256-Fingerabdruck unabhängig. Kopien werden nicht automatisch gelöscht. Laden Sie die Kopie herunter und testen Sie die Wiederherstellung isoliert.
+
+`BKSTOK_VAULT_PLAN_FILE`, `BKSTOK_SFTP_HOST`, `BKSTOK_SFTP_PORT`, `BKSTOK_SFTP_USER`, `BKSTOK_SFTP_KEY_FILE`, `BKSTOK_SFTP_FINGERPRINT`, `BKSTOK_SFTP_ROOT`
+
+```sh
+php artisan bkstok:vault-due
+```
