@@ -70,6 +70,7 @@ Tags sind immer **annotiert**: `git tag -a vX.Y.Z -m "vX.Y.Z - Zusammenfassung"`
 - [ ] Zusammenfassung und manuelle Testschritte dem Entwickler vorgelegt, **Freigabe erhalten**.
 - [ ] `develop` → `main` (`--no-ff`), annotierter Tag, Push.
 - [ ] Die CI hat das Release gebaut: Paket (`.zip`) und `.sha256` angehängt.
+- [ ] Unter GitHub Releases ist nur noch dieses Release (ältere gelöscht, Tags bleiben).
 - [ ] Gemergter `feature/*`-Zweig gelöscht.
 
 ## Vorlage für Versionshinweise
@@ -94,7 +95,7 @@ Der Release-Text wird aus dem passenden Abschnitt von `CHANGELOG.md` erzeugt. Ti
 
 ## Jedes Repository enthält
 
-`README.md` (+ `README.en.md`, `README.de.md`), `LICENSE`, `SECURITY.md`, `CHANGELOG.md` (Keep a Changelog),
+`README.md` (eine Datei mit TR/EN/DE-Abschnitten), `LICENSE`, `SECURITY.md`, `CHANGELOG.md` (Keep a Changelog),
 `VERSION`, `docs/INSTALL*.md`, `docs/USER_GUIDE*.md` (jeweils TR/EN/DE), `.gitignore`, `.gitleaks.toml`,
 `.github/workflows/ci.yml` und `release.yml`.
 
@@ -117,7 +118,28 @@ Jedes Repo sieht auf der GitHub-Startseite gleich aus.
 - Lizenz (MIT) und Sichtbarkeit kommen aus GitHubs eigenen Feldern und müssen zu den README-Abzeichen passen.
 - Beschreibung und Themen bei jedem MAJOR-Release und bei Funktionsänderungen prüfen; mit `gh repo edit` aktualisieren.
 
-## Datenschutz
+## Nur das neueste Release
+
+Auf der GitHub-Seite **Releases** steht **nur die neueste Version**. Wird eine neue Version veröffentlicht, werden ältere Releases gelöscht
+(`gh release delete vX.Y.Z --yes`). **Tags und Git-Verlauf bleiben**; `--cleanup-tag` wird nie verwendet.
+Das ist der letzte Schritt der Release-Checkliste.
+
+## README-Vorlage (in jedem Projekt gleich)
+
+Eine Datei: `README.md`. Der türkische, englische und deutsche Text stehen in derselben Datei in drei Abschnitten (`## Türkçe`, `## English`, `## Deutsch`); es gibt keine getrennten `README.en.md` / `README.de.md`.
+Beispiel: die READMEs von BKtiroid und BKmail.
+
+**Kopfblock (zentriert):** App-Symbol (`icon-512.png`, Breite 160) · Projektname (`h1`) · dreisprachiger Untertitel · `by BKroboTech` ·
+Ein-Satz-Versprechen (TR fett, EN klein) · Badges (Release, Lizenz, PHP, Sprache) · Sprachlinks (`#türkçe · #english · #deutsch`) ·
+**4 Screenshots** (2 helles, 2 dunkles Design; Breite 200; Dateien in `docs/screenshots/`) · Hinweis auf erfundene Beispieldaten.
+
+**Reihenfolge in jedem Sprachabschnitt (gleiche Überschriften):**
+1. Einleitung: Problem und Lösung, 2–3 Absätze; endet mit einem fetten „<Projekt> löst das.“
+2. `### Für wen?`
+3. `### Was bringt es Ihnen?` (Emoji-Punkte, Schluss mit Hinweis „aus echtem Bedarf entstanden“)
+4. `### Funktionen`
+5. `### Installation` (mit Zeitschätzung; Voraussetzungen und Dokument-Links)
+6. `### Datenschutz
 
 Ob das Repository öffentlich ist oder nicht: Arbeiten Sie, **als wäre es öffentlich**.
 

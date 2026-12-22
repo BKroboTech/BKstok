@@ -70,6 +70,7 @@ Tags are always **annotated**: `git tag -a vX.Y.Z -m "vX.Y.Z - summary"`.
 - [ ] Summary and manual test steps shared with the maintainer, **approval received**.
 - [ ] `develop` → `main` (`--no-ff`), annotated tag, push.
 - [ ] CI built the release: package (`.zip`) and `.sha256` attached.
+- [ ] Only this release is left on GitHub Releases (older ones deleted, tags kept).
 - [ ] Merged `feature/*` branch deleted.
 
 ## Release notes template
@@ -94,7 +95,7 @@ The release text is generated from the matching `CHANGELOG.md` section. Title: `
 
 ## Every repository must contain
 
-`README.md` (+ `README.en.md`, `README.de.md`), `LICENSE`, `SECURITY.md`, `CHANGELOG.md` (Keep a Changelog),
+`README.md` (one file with TR/EN/DE sections), `LICENSE`, `SECURITY.md`, `CHANGELOG.md` (Keep a Changelog),
 `VERSION`, `docs/INSTALL*.md`, `docs/USER_GUIDE*.md` (each in TR/EN/DE), `.gitignore`, `.gitleaks.toml`,
 `.github/workflows/ci.yml` and `release.yml`.
 
@@ -117,7 +118,28 @@ Every repo looks the same on its GitHub home page.
 - License (MIT) and visibility come from GitHub's own fields; they must agree with the README badges.
 - Review description and topics on every MAJOR release and when features change; update with `gh repo edit`.
 
-## Privacy
+## Only the latest release
+
+The GitHub **Releases** page shows **only the latest version**. When a new version is published, older releases are deleted
+(`gh release delete vX.Y.Z --yes`). **Tags and git history stay**; never use `--cleanup-tag`.
+This is the last step of the release checklist.
+
+## README template (identical in every project)
+
+One file: `README.md`. The TR, EN and DE text live in the same file as three sections (`## Türkçe`, `## English`, `## Deutsch`); there is no separate `README.en.md` / `README.de.md`.
+Example: the BKtiroid and BKmail READMEs.
+
+**Header block (centered):** app icon (`icon-512.png`, width 160) · project name (`h1`) · trilingual subtitle · `by BKroboTech` ·
+one-sentence promise (TR bold, EN small) · badges (release, license, PHP, language) · language links (`#türkçe · #english · #deutsch`) ·
+**4 screenshots** (2 light, 2 dark theme; width 200; files in `docs/screenshots/`) · a "made-up sample data" note.
+
+**Order inside each language section (same headings):**
+1. Intro: the problem and the solution, 2–3 paragraphs; ends with a bold "<Project> fixes that."
+2. `### Who is it for?`
+3. `### What do you get?` (emoji bullets, ends with a "born from a real need" note)
+4. `### Features`
+5. `### Installation` (with a time estimate; requirements and document links)
+6. `### Privacy
 
 Whether or not the repository is public, work **as if it were public**.
 
