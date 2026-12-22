@@ -212,14 +212,14 @@ async function save(){
 </div>
 </template>
 <style scoped>
-.exchange,.exchange fieldset{display:grid;gap:14px;min-width:0;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
-.exchange h2{font-size:1.3rem;font-weight:700}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.exchange button,.actions label{border:1px solid var(--line);border-radius:12px;padding:10px;justify-content:center;min-height:44px}
-.exchange textarea,.exchange select{width:100%;min-width:0}
-.exchange ol{max-height:40dvh;overflow:auto}
-.exchange li{border-bottom:1px solid var(--line);padding:8px}
+.exchange,.exchange fieldset{display:grid;gap:var(--size-14px);min-width:0;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+.exchange h2{font-size:var(--size-1_3rem);font-weight:700}
+.actions{display:flex;gap:var(--size-8px);flex-wrap:wrap}
+.exchange button,.actions label{border:var(--size-1px) solid var(--line);border-radius:var(--size-12px);padding:var(--size-10px);justify-content:center;min-height:var(--size-44px)}
+.exchange textarea,.exchange select{width:var(--size-100pct);min-width:0}
+.exchange ol{max-height:var(--size-40dvh);overflow:auto}
+.exchange li{border-bottom:var(--size-1px) solid var(--line);padding:var(--size-8px)}
 .exchange summary{cursor:pointer;font-weight:600}
-.exchange p{font-size:.9rem;color:var(--muted)}
-.exchange [role=alert]{border-left:3px solid #f7821b;padding-left:12px}
+.exchange p{font-size:var(--size-_9rem);color:var(--muted)}
+.exchange [role=alert]{border-left:var(--size-3px) solid var(--color-f7821b);padding-left:var(--size-12px)}
 </style>

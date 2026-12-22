@@ -122,18 +122,18 @@ async function save(){
 </form>
 </template>
 <style scoped>
-.bulk fieldset,.group{display:grid;gap:12px;min-width:0;grid-template-columns:minmax(0,1fr)}
-.bulk{margin-block:12px}
-.group,.preview{padding:12px;border:1px solid var(--line);border-radius:14px}
-.choices{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.choices button:not(.primary){border:1px solid var(--line);border-radius:12px;padding:8px 12px}
-.level{display:grid;gap:8px;grid-template-columns:2fr 1fr 1fr}
+.bulk fieldset,.group{display:grid;gap:var(--size-12px);min-width:0;grid-template-columns:minmax(0,1fr)}
+.bulk{margin-block:var(--size-12px)}
+.group,.preview{padding:var(--size-12px);border:var(--size-1px) solid var(--line);border-radius:var(--size-14px)}
+.choices{display:flex;gap:var(--size-8px);flex-wrap:wrap;align-items:center;justify-content:space-between}
+.choices button:not(.primary){border:var(--size-1px) solid var(--line);border-radius:var(--size-12px);padding:var(--size-8px) var(--size-12px)}
+.level{display:grid;gap:var(--size-8px);grid-template-columns:2fr 1fr 1fr}
 .level>*{min-width:0}
-.bulk :is(input,select){width:100%;min-width:0}
-.preview{max-height:34dvh;overflow:auto;overflow-wrap:anywhere}
-.preview li{padding:4px 12px}
+.bulk :is(input,select){width:var(--size-100pct);min-width:0}
+.preview{max-height:var(--size-34dvh);overflow:auto;overflow-wrap:anywhere}
+.preview li{padding:var(--size-4px) var(--size-12px)}
 .preview .root{padding-left:0;font-weight:700;background:var(--bg)}
-.preview b{display:inline-block;min-width:8em;color:var(--fg)}
-.bulk [role=alert]{overflow-wrap:anywhere;border-left:4px solid #f7821b;padding-left:10px}
+.preview b{display:inline-block;min-width:var(--size-8em);color:var(--fg)}
+.bulk [role=alert]{overflow-wrap:anywhere;border-left:var(--size-4px) solid var(--color-f7821b);padding-left:var(--size-10px)}
 @media(max-width:520px){.level{grid-template-columns:repeat(2,minmax(0,1fr))}.level label:first-child{grid-column:1/-1}}
 </style>

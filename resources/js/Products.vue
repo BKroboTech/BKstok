@@ -160,17 +160,17 @@ async function save(action:string,data:Record<string,unknown>){
 </template>
 <style scoped>
 .products{overflow-wrap:anywhere}
-.stock-pill{display:block;border-radius:9px;background:var(--soft);color:var(--fg);padding:4px;margin-top:4px;max-width:110px}
+.stock-pill{display:block;border-radius:var(--size-9px);background:var(--soft);color:var(--fg);padding:var(--size-4px);margin-top:var(--size-4px);max-width:var(--size-110px)}
 .products .back{border:0;padding:0}
-.products .product-row{width:100%;text-align:left;padding:14px 10px;border:1px solid var(--edge);border-radius:16px;margin:10px 0;background:var(--card);box-shadow:0 5px 16px #0c5b8d10}
-.products :deep(small){font-size:13px;font-weight:400;color:var(--muted)}
+.products .product-row{width:var(--size-100pct);text-align:left;padding:var(--size-14px) var(--size-10px);border:var(--size-1px) solid var(--edge);border-radius:var(--size-16px);margin:var(--size-10px) 0;background:var(--card);box-shadow:0 var(--size-5px) var(--size-16px) var(--color-0c5b8d10)}
+.products :deep(small){font-size:var(--size-13px);font-weight:400;color:var(--muted)}
 .products :deep(h2){font-weight:600}
-.products :deep(.record){padding:16px;background:var(--bg);margin-top:12px;border-radius:14px}
-.products :deep(dl){display:grid;grid-template-columns:1fr 2fr;gap:8px 16px;padding:16px 0}
+.products :deep(.record){padding:var(--size-16px);background:var(--bg);margin-top:var(--size-12px);border-radius:var(--size-14px)}
+.products :deep(dl){display:grid;grid-template-columns:1fr 2fr;gap:var(--size-8px) var(--size-16px);padding:var(--size-16px) 0}
 .products :deep(dt){color:var(--muted)}
-.products :deep(textarea){display:block;margin:6px 0;width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;font-weight:400}
-.products :deep(select),.products :deep(input){max-width:100%;min-width:0}
-.products :deep(.field-panel){padding:12px;background:var(--bg);border-radius:12px}
-.products :deep([role=alert]){padding:10px;border-left:4px solid #ef5350;background:var(--bg)}
-@media(max-width:440px){.products :deep(button){padding:8px;font-size:13px;gap:5px}}
+.products :deep(textarea){display:block;margin:var(--size-6px) 0;width:var(--size-100pct);padding:var(--size-10px);border:var(--size-1px) solid var(--line);border-radius:var(--size-12px);font-weight:400}
+.products :deep(select),.products :deep(input){max-width:var(--size-100pct);min-width:0}
+.products :deep(.field-panel){padding:var(--size-12px);background:var(--bg);border-radius:var(--size-12px)}
+.products :deep([role=alert]){padding:var(--size-10px);border-left:var(--size-4px) solid var(--color-ef5350);background:var(--bg)}
+@media(max-width:440px){.products :deep(button){padding:var(--size-8px);font-size:var(--size-13px);gap:var(--size-5px)}}
 </style>

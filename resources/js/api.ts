@@ -1,8 +1,8 @@
 
-import {tr} from './locale'
+import {tr,language} from './locale'
 export async function api(path:string,method='GET',data?:unknown){
   const response=await fetch(path,{
-    method,cache:'no-store',headers:{Accept:'application/json','Content-Type':'application/json',
+    method,cache:'no-store',headers:{'X-BK-Language':language,Accept:'application/json','Content-Type':'application/json',
       'X-CSRF-TOKEN':document.querySelector<HTMLElement>('#app')!.dataset.token!},
     body:data?JSON.stringify(data):undefined
   })
@@ -14,7 +14,7 @@ export async function api(path:string,method='GET',data?:unknown){
     }
     if(response.status===422 && path.includes('/products')){
       const result=await response.json()
-      throw Error(result.errors?.structure?.[0]||tr('Ürün alanlarını, tarihleri ve sayısal değerleri kontrol edin.'))
+      throw Error(tr(result.errors?.structure?.[0]??"")||tr('Ürün alanlarını, tarihleri ve sayısal değerleri kontrol edin.'))
     }
     const messages:Record<number,string>={
       401:tr('Oturumu ve doğrulama kodunu kontrol edin.'),403:tr('Yetki, parola veya PIN doğrulanamadı.'),

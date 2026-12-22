@@ -90,5 +90,5 @@ function submit(event:Event,r?:Assignment){
 </div>
 </template>
 <style scoped>
-.work,.work .grid{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}.work :is(input,select,label,button){min-width:0;max-width:100%}
+.work,.work .grid{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}.work :is(input,select,label,button){min-width:0;max-width:var(--size-100pct)}
 </style>

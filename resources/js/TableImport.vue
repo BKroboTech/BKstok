@@ -47,7 +47,7 @@ async function send(action:'inspect'|'preview'|'confirm'){
     const data=await res.json().catch(()=>({}))
     if(!res.ok){
       if(res.status===409)reset()
-      throw Error(res.status===409?tr('Önizleme değişti, daha önce kullanıldı veya süresi doldu. Listeyi yenileyip tekrar inceleyin.'):res.status===403?tr('Ürün oluşturma yetkiniz yok.'):res.status===429?tr('İstek sınırına ulaşıldı. Bir dakika bekleyin.'):data.errors?.file?.[0]||tr('Dosyayı, alanları ve kategori seçimini kontrol edin.'))
+      throw Error(res.status===409?tr('Önizleme değişti, daha önce kullanıldı veya süresi doldu. Listeyi yenileyip tekrar inceleyin.'):res.status===403?tr('Ürün oluşturma yetkiniz yok.'):res.status===429?tr('İstek sınırına ulaşıldı. Bir dakika bekleyin.'):tr(data.errors?.file?.[0]??'')||tr('Dosyayı, alanları ve kategori seçimini kontrol edin.'))
     }
     if(action==='inspect'){
       sheet.value=data
@@ -106,13 +106,13 @@ async function send(action:'inspect'|'preview'|'confirm'){
 </div>
 </template>
 <style scoped>
-fieldset,.mapping{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);min-width:0;margin:16px 0}
-.mapping{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
-.mapping label,.review{min-width:0;background:var(--bg);border-radius:16px;padding:12px}
+fieldset,.mapping{display:grid;gap:var(--size-14px);grid-template-columns:minmax(0,1fr);min-width:0;margin:var(--size-16px) 0}
+.mapping{grid-template-columns:repeat(auto-fit,minmax(min(var(--size-210px),var(--size-100pct)),1fr))}
+.mapping label,.review{min-width:0;background:var(--bg);border-radius:var(--size-16px);padding:var(--size-12px)}
 .mapping small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.review{max-height:46vh;overflow:auto}
-.review article{padding:12px;border-bottom:1px solid var(--edge)}
-.review strong{display:flex;align-items:center;gap:10px}
-.review svg{flex:none;width:20px}
-input::file-selector-button{background:var(--soft);padding:10px;border-radius:12px;margin-right:8px;cursor:pointer}
+.review{max-height:var(--size-46vh);overflow:auto}
+.review article{padding:var(--size-12px);border-bottom:var(--size-1px) solid var(--edge)}
+.review strong{display:flex;align-items:center;gap:var(--size-10px)}
+.review svg{flex:none;width:var(--size-20px)}
+input::file-selector-button{background:var(--soft);padding:var(--size-10px);border-radius:var(--size-12px);margin-right:var(--size-8px);cursor:pointer}
 </style>

@@ -59,7 +59,7 @@ async function logout(){
 }
 window.addEventListener('offline',()=>{offline.value=true})
 window.addEventListener('online',()=>{if(offline.value)reload()})
-const lightLabel={tr:'Açık',en:'Light',de:'Hell'}[language]
+const lightLabel=tr('ui.Açık')
 const themes = [{name:'Sistem',icon:Monitor},{name:'Açık',icon:Sun},{name:'Koyu',icon:Moon}]
 const theme = ref(localStorage.getItem('bk-theme') || 'Sistem')
 function select(name:string) {

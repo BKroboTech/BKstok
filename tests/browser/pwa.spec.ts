@@ -143,3 +143,20 @@ for(const width of [375,412,1920]){
     }finally{await context.close()}
   })
 }
+
+for(const code of ['en','de']){
+  test('Offline language '+code,async({page,context})=>{
+    await page.addInitScript(lang=>localStorage.setItem('bk-language',lang),code)
+    await page.goto('/')
+    await page.waitForFunction(()=>!!navigator.serviceWorker.controller)
+    await context.setOffline(true)
+    try{
+      await page.reload()
+      await expect(page.locator('html')).toHaveAttribute('lang',code)
+      await expect(page.getByRole('heading')).toHaveText('Offline')
+      await expect(page.getByRole('link')).toHaveText(code==='en'?'Retry':'Erneut versuchen')
+    }finally{
+      await context.setOffline(false)
+    }
+  })
+}

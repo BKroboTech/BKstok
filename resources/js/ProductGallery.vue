@@ -27,8 +27,8 @@ onMounted(async()=>{
 </template>
 <style scoped>
 .gallery{min-width:0}
-.gallery>img{background:var(--bg);border-radius:18px;width:100%;height:clamp(180px,32vh,380px);object-fit:contain}
-.gallery button{flex:none;width:72px;height:58px;padding:3px;background:var(--bg)}
-.gallery button[aria-pressed=true]{border:3px solid #ff881c}
-.gallery button img{width:100%;height:100%;object-fit:contain}
+.gallery>img{background:var(--bg);border-radius:var(--size-18px);width:var(--size-100pct);height:clamp(var(--size-180px),var(--size-32vh),var(--size-380px));object-fit:contain}
+.gallery button{flex:none;width:var(--size-72px);height:var(--size-58px);padding:var(--size-3px);background:var(--bg)}
+.gallery button[aria-pressed=true]{border:var(--size-3px) solid var(--accent)}
+.gallery button img{width:var(--size-100pct);height:var(--size-100pct);object-fit:contain}
 </style>
