@@ -70,6 +70,7 @@ Tag her zaman **açıklamalı** olur: `git tag -a vX.Y.Z -m "vX.Y.Z - özet"`.
 - [ ] Geliştirici özeti ve elle test adımları paylaşıldı, **onay alındı**.
 - [ ] `develop` → `main` (`--no-ff`), açıklamalı tag, push.
 - [ ] CI release'i üretti: paket (`.zip`) ve `.sha256` ekli.
+- [ ] GitHub Releases'te yalnızca bu sürüm kaldı (eskiler silindi, tag'ler duruyor).
 - [ ] Birleşen `feature/*` dalı silindi.
 
 ## Release notu şablonu
@@ -94,7 +95,7 @@ Release metni `CHANGELOG.md`'deki ilgili bölümden üretilir. Başlık: `<Proje
 
 ## Her depoda bulunması gerekenler
 
-`README.md` (+ `README.en.md`, `README.de.md`), `LICENSE`, `SECURITY.md`, `CHANGELOG.md` (Keep a Changelog, Türkçe),
+`README.md` (tek dosya, TR/EN/DE bölümleri), `LICENSE`, `SECURITY.md`, `CHANGELOG.md` (Keep a Changelog, Türkçe),
 `VERSION`, `docs/INSTALL*.md`, `docs/USER_GUIDE*.md` (her biri TR/EN/DE), `.gitignore`, `.gitleaks.toml`,
 `.github/workflows/ci.yml` ve `release.yml`.
 
@@ -117,7 +118,28 @@ Her repo GitHub ana sayfasında aynı düzende görünür.
 - Lisans (MIT) ve görünürlük GitHub'ın kendi alanlarından görünür; README'deki rozetlerle çelişmemelidir.
 - Açıklama ve konular her ana sürümde (MAJOR) ve özellik değişince gözden geçirilir; `gh repo edit` ile güncellenir.
 
-## Gizlilik
+## Yalnızca son release
+
+GitHub **Releases** sayfasında yalnızca **en son sürüm** durur. Yeni sürüm yayınlanınca eski release'ler silinir
+(`gh release delete vX.Y.Z --yes`). **Tag'ler ve git geçmişi silinmez**; `--cleanup-tag` kullanılmaz.
+Sürüm kontrol listesinin son adımı budur.
+
+## README şablonu (tüm projelerde aynı)
+
+Tek dosya: `README.md`. TR, EN ve DE içerik aynı dosyada, üç bölümde durur (`## Türkçe`, `## English`, `## Deutsch`); ayrı `README.en.md` / `README.de.md` olmaz.
+Örnek: BKtiroid ve BKmail README'si.
+
+**Başlık bloğu (ortalı):** uygulama ikonu (`icon-512.png`, genişlik 160) · proje adı (`h1`) · üç dilli alt başlık · `by BKroboTech` ·
+tek cümlelik vaat (TR kalın, EN küçük) · rozetler (sürüm, lisans, PHP, dil) · dil bağlantıları (`#türkçe · #english · #deutsch`) ·
+**4 ekran görüntüsü** (2 açık, 2 koyu tema; genişlik 200; dosyalar `docs/screenshots/`) · "uydurma örnek veri" notu.
+
+**Her dil bölümünün sırası (başlıklar aynı):**
+1. Giriş: sorun ve çözüm, 2–3 paragraf; sonda kalın "<Proje> bunu çözer."
+2. `### Kimler için?`
+3. `### Size ne kazandırır?` (emojili maddeler, sonda "gerçek ihtiyaçtan doğdu" notu)
+4. `### Özellikler`
+5. `### Kurulum` (süre tahmini ile; gereksinimler ve belge bağlantıları)
+6. `### Gizlilik
 
 Depo public olsun ya da olmasın, **herkese açıkmış gibi** çalışılır.
 

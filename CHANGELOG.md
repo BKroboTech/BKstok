@@ -2,6 +2,12 @@
 
 Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır; proje [Semantik Sürümleme](https://semver.org/lang/tr/) kullanır. 0.33.1 ve öncesi sade madde listesidir.
 
+## [0.34.1] - 2026-12-22
+
+### Değişti
+- README tek dosyada toplandı: üç dilde aynı bölümler, iki açık ve iki koyu ekran görüntüsü.
+- Git iş akışı belgelerine son sürüm, README ve ikon standartları eklendi.
+
 ## [0.34.0] - 2026-12-22
 
 ### Eklendi
