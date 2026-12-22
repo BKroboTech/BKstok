@@ -48,3 +48,7 @@ Off by default. Add `"remote": true` only to selected entries in the external in
 ```sh
 php artisan bkstok:vault-due
 ```
+
+## Fixed web root
+
+Keep the application directly in the domain directory across updates without a version subdirectory. Expose only public_html/ to the web. Mirror public/ into public_html/ including hidden files and built assets, using deploy/public_html/index.php as the sole replacement for index.php. Preserve .env and storage/ contents and permissions. Keep archives and backups outside the domain directory.

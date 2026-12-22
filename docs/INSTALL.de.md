@@ -48,3 +48,7 @@ Standardmäßig deaktiviert. Setzen Sie `"remote": true` nur in ausgewählten Ei
 ```sh
 php artisan bkstok:vault-due
 ```
+
+## Festes Webverzeichnis
+
+Behalten Sie die Anwendung bei jedem Update direkt im Domainverzeichnis ohne Versionsunterordner. Geben Sie nur public_html/ für das Web frei. Spiegeln Sie public/ einschließlich versteckter Dateien und erstellter Assets nach public_html/. Verwenden Sie für index.php ausschließlich deploy/public_html/index.php. Bewahren Sie Inhalt und Rechte von .env und storage/. Lagern Sie Archive und Sicherungen außerhalb des Domainverzeichnisses.

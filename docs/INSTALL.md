@@ -86,7 +86,7 @@ npx playwright test --workers=1 trust.spec.ts workspace.spec.ts languages.spec.t
 
 ### Canlı ortama geçmeden önce
 
-Web kökünü yalnızca `public/` dizinine yönlendirin. HTTPS, üretim ortamı, kapalı hata gösterimi, ayrı erişim yetkileri ve güvenli çerezleri doğrulayın. Demo veritabanını taşımayın. `php artisan bkstok:preflight` sonucunu inceleyin. Dosya taramasını, zamanlanmış görevleri ve [yalıtılmış geri yüklemeyi](SYSTEM_RECOVERY.md) ayrıca sınayın.
+Web kökü değiştirilebiliyorsa yalnızca `public/` dizinine yönlendirin. HTTPS, üretim ortamı, kapalı hata gösterimi, ayrı erişim yetkileri ve güvenli çerezleri doğrulayın. Demo veritabanını taşımayın. `php artisan bkstok:preflight` sonucunu inceleyin. Dosya taramasını, zamanlanmış görevleri ve [yalıtılmış geri yüklemeyi](SYSTEM_RECOVERY.md) ayrıca sınayın.
 
 ## SFTP
 
@@ -97,3 +97,7 @@ Varsayılan olarak kapalıdır. Zamanlanmış envanter yedeklerini kopyalamak i�
 ```sh
 php artisan bkstok:vault-due
 ```
+
+## Sabit web kökü
+
+Her güncellemede uygulamayı doğrudan alan adı dizininde tutun. Sürüm klasörü oluşturmayın. Yalnız public_html/ web erişimine açık olmalıdır. public/ içeriğini gizli dosyalar ve derlenmiş varlıklarla birlikte public_html/ içine eşitleyin. index.php için yalnız deploy/public_html/index.php şablonunu kullanın. .env ve storage/ içeriğini ve izinlerini koruyun. Arşivleri ve yedekleri alan adı dizini dışında tutun.
