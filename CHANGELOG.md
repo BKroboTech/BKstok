@@ -4,6 +4,16 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır
 
 ## [Yayımlanmadı]
 
+### Eklendi
+- Türkçe, İngilizce ve Almanca JSON sözlükleri, anahtar ve yer tutucu denetimi, çevrimdışı ekran testleri ve PHPStan analizi eklendi.
+- Zamanlanmış envanter yedekleri için isteğe bağlı, bütünlüğü doğrulanan SFTP kopyası eklendi.
+
+### Değişti
+- Arayüz renkleri ve ölçüleri ortak CSS değişkenlerine taşındı. CSV ve XLSX raporları seçilen dilde başlıklarla indirilebilir.
+
+### Güvenlik
+- league/commonmark 2.11.1 sürümüne güncellendi.
+
 ### Düzeltildi
 - Yayın işinde açıklamalı etiketin yerel kopyasının commit ile değiştirilmesi önlendi. Etiket hedefi ve main ucu ayrıca doğrulanır.
 

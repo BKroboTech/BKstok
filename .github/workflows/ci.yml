@@ -3,7 +3,7 @@ on:
   workflow_call:
   pull_request:
   push:
-    branches: [develop, main]
+    branches: [develop, main, 'feature/**', 'fix/**']
 permissions:
   contents: read
 jobs:
@@ -47,6 +47,8 @@ jobs:
           composer validate --strict
           composer install --no-interaction --prefer-dist
           composer audit
+          php vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+          python3 tests/catalog_test.py
           find app config database routes tests -name "*.php" -print0 | xargs -0 -n1 php -l > /dev/null
           php artisan key:generate
           php artisan migrate --env=testing

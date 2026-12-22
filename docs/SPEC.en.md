@@ -9,3 +9,5 @@ CI checks dependencies and all Git history. An annotated tag on main produces a 
 [REQUIREMENTS](REQUIREMENTS.md) · [TRACEABILITY](TRACEABILITY.md)
 
 Release checkout uses the event commit. The annotated tag, HEAD and origin/main must resolve to the same commit. CI rehearses packaging in a temporary repository without publishing.
+
+Centralize TR/EN/DE catalogs and CSS variables. Check placeholders, offline language selection and PHP code in CI. Keep inventory values unchanged. Replicate only verified encrypted inventory backups when explicitly configured.
