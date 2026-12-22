@@ -1,4 +1,23 @@
 :root {
+  --login-width: 460px;
+  --check-size: 1.1rem;
+  --shadow-offset: -4px;
+  --tracking-tight: -.03em;
+  --stock-ready: #22c55e;
+  --stock-low: #f59e0b;
+  --stock-critical: #ef5350;
+  --breakpoint-440: 440px;
+  --breakpoint-480: 480px;
+  --breakpoint-520: 520px;
+  --breakpoint-540: 540px;
+  --breakpoint-740: 740px;
+  --breakpoint-741: 741px;
+  --breakpoint-767: 767px;
+  --breakpoint-959: 959px;
+  --breakpoint-960: 960px;
+  --breakpoint-1220: 1220px;
+  --breakpoint-1259: 1259px;
+  --breakpoint-1260: 1260px;
   --accent: #ff881c;
   --color-06132655: #06132655;
   --color-061326aa: #061326aa;

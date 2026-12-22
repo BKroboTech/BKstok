@@ -161,5 +161,5 @@ function close(){
 .stock .critical{border-color:var(--accent)}.stock .empty{border-color:var(--color-ef5350)}.stock .low{border-color:var(--color-f59e0b)}.stock .normal{border-color:var(--color-22c55e)}.stock .excess{border-color:var(--color-1d91d5)}
 .stock [role=alert]{border-left:var(--size-4px) solid var(--color-ef5350);padding:var(--size-10px);background:var(--bg)}
 .stock :deep(select),.stock :deep(input){max-width:var(--size-100pct);min-width:0}
-@media(max-width:440px){.stock :deep(button){font-size:var(--size-13px);padding:var(--size-8px);gap:var(--size-4px)}.stat{padding:var(--size-9px)}.stat strong{font-size:var(--size-15px)}}
+@media(max-width:var(--breakpoint-440)){.stock :deep(button){font-size:var(--size-13px);padding:var(--size-8px);gap:var(--size-4px)}.stat{padding:var(--size-9px)}.stat strong{font-size:var(--size-15px)}}
 </style>

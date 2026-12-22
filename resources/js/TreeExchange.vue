@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {defaultColor} from './theme'
 import FilePicker from "./FilePicker.vue"
 import {computed,onMounted,ref,watch} from 'vue'
 import {tr} from './locale'
@@ -47,7 +48,7 @@ function make(){
         let row=index.get(key)
         if(!row){
           if(result.length>=1000)throw Error(tr('En fazla 1000 satır.'))
-          row={Ref:'N'+(result.length+1),Parent:up,Name:name,Position:String(result.length+1),Color:'#0D70B0',Icon:'Folder',Tags:'[]',Fields:depth?'[]':JSON.stringify(fields.value),Revision:''}
+          row={Ref:'N'+(result.length+1),Parent:up,Name:name,Position:String(result.length+1),Color:defaultColor(),Icon:'Folder',Tags:'[]',Fields:depth?'[]':JSON.stringify(fields.value),Revision:''}
           index.set(key,row);result.push(row)
         }else if(!depth&&row.Revision&&fields.value.length&&!result.includes(row)){
           const prior:Field[]=JSON.parse(row.Fields)
@@ -120,7 +121,7 @@ async function read(e:Event){
         row[k]=String(row[k]).trim()
       }
       row.Position||='0'
-      if(props.cat){row.Fields||='[]';row.Tags||='[]';row.Color||='#0D70B0';row.Icon||='Folder'}
+      if(props.cat){row.Fields||='[]';row.Tags||='[]';row.Color||=defaultColor();row.Icon||='Folder'}
     }
     filename.value=file.name;lines.value=data
   }catch(e){error.value=(e as Error).message}

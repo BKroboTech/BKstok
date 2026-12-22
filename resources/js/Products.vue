@@ -172,5 +172,5 @@ async function save(action:string,data:Record<string,unknown>){
 .products :deep(select),.products :deep(input){max-width:var(--size-100pct);min-width:0}
 .products :deep(.field-panel){padding:var(--size-12px);background:var(--bg);border-radius:var(--size-12px)}
 .products :deep([role=alert]){padding:var(--size-10px);border-left:var(--size-4px) solid var(--color-ef5350);background:var(--bg)}
-@media(max-width:440px){.products :deep(button){padding:var(--size-8px);font-size:var(--size-13px);gap:var(--size-5px)}}
+@media(max-width:var(--breakpoint-440)){.products :deep(button){padding:var(--size-8px);font-size:var(--size-13px);gap:var(--size-5px)}}
 </style>

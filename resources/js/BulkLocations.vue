@@ -135,5 +135,5 @@ async function save(){
 .preview .root{padding-left:0;font-weight:700;background:var(--bg)}
 .preview b{display:inline-block;min-width:var(--size-8em);color:var(--fg)}
 .bulk [role=alert]{overflow-wrap:anywhere;border-left:var(--size-4px) solid var(--color-f7821b);padding-left:var(--size-10px)}
-@media(max-width:520px){.level{grid-template-columns:repeat(2,minmax(0,1fr))}.level label:first-child{grid-column:1/-1}}
+@media(max-width:var(--breakpoint-520)){.level{grid-template-columns:repeat(2,minmax(0,1fr))}.level label:first-child{grid-column:1/-1}}
 </style>
