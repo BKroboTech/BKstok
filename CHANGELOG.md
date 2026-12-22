@@ -2,7 +2,7 @@
 
 Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır; proje [Semantik Sürümleme](https://semver.org/lang/tr/) kullanır. 0.33.1 ve öncesi sade madde listesidir.
 
-## [Yayımlanmadı]
+## [0.34.0] - 2026-12-22
 
 ### Eklendi
 - Türkçe, İngilizce ve Almanca JSON sözlükleri, anahtar ve yer tutucu denetimi, çevrimdışı ekran testleri ve PHPStan analizi eklendi.
