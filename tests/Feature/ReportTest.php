@@ -62,6 +62,11 @@ class ReportTest extends TestCase
         DB::table('products')->where($this->scope)->where('id', $this->id)->update(['name' => '=1+1']);
         $this->getJson($this->url.'?format=json')->assertJsonPath('0.name', '=1+1');
         $this->assertStringContainsString("'=1+1", $this->get($this->url.'?format=csv')->assertOk()->getContent());
+        foreach (['tr' => 'Ürün adı', 'de' => 'Produktname', 'en' => 'Product name'] as $lang => $label) {
+            $csv = $this->get($this->url.'?format=csv&lang='.$lang)->assertOk()->getContent();
+            $this->assertStringContainsString($label, $csv);
+            $this->assertStringContainsString("'=1+1", $csv);
+        }
         $xlsx = $this->get($this->url.'?format=xlsx')->assertOk()->getContent();
         $file = tmpfile();
         fwrite($file, $xlsx);
@@ -137,6 +142,32 @@ class ReportTest extends TestCase
         DB::table('inventory_audit')->insert($this->scope + ['actor_id' => $this->admin->id, 'action' => 'vault_auto', 'success' => false]);
         $this->getJson($url)->assertJsonPath('monitor.last.success', 0);
         $this->assertDatabaseHas('inventory_audit', $this->scope + ['action' => 'vault_monitor', 'success' => true]);
+    }
+
+    public function test_remote_replication_is_opt_in_scoped_and_verified(): void
+    {
+        $at = Carbon::parse('2026-11-02 03:30:00', 'Europe/Istanbul');
+        $remote = Storage::fake('vault_remote');
+        $plan = $this->scope + ['actor_id' => $this->admin->id, 'password' => Str::random(48)];
+        VaultSchedule::run($plan, $at);
+        $this->assertSame([], $remote->allFiles());
+        $plan['remote'] = true;
+        config(['filesystems.disks.vault_remote.host' => 'example.com',
+            'filesystems.disks.vault_remote.username' => 'fixture',
+            'filesystems.disks.vault_remote.privateKey' => 'fixture',
+            'filesystems.disks.vault_remote.hostFingerprint' => 'SHA256:'.str_repeat('A', 43)]);
+        VaultSchedule::run($plan, $at);
+        VaultSchedule::run($plan, $at);
+        $files = $remote->allFiles();
+        $this->assertCount(1, $files);
+        $path = $files[0];
+        $this->assertStringStartsWith('backups/81/81/', $path);
+        $this->assertStringEndsWith('.bksafe', $path);
+        $this->assertSame(Storage::disk('local')->get($path), $remote->get($path));
+        $this->assertStringNotContainsString($plan['password'], $remote->get($path));
+        $remote->put($path, 'corrupt');
+        $this->expectException(\Symfony\Component\HttpKernel\Exception\HttpException::class);
+        VaultSchedule::run($plan, $at);
     }
 
     public function test_scheduled_vault_verifies_once_and_requires_active_admin(): void

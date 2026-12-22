@@ -151,15 +151,15 @@ function close(){
 </template>
 <style scoped>
 .stock{overflow-wrap:anywhere}
-.stock h1{margin-top:8px}
+.stock h1{margin-top:var(--size-8px)}
 .stock small{display:block;color:var(--muted);font-weight:400}
-.stock .stock-row{display:flex;text-align:left;width:100%;gap:12px;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:14px 4px}
-.panel,.stat{padding:14px;background:var(--bg);border-radius:14px}
-.panel{margin:12px 0}
-.stat strong{font-size:18px}
-.stock :is(.empty,.critical,.low,.normal,.excess){border-left:5px solid;padding-left:8px}
-.stock .critical{border-color:#ff881c}.stock .empty{border-color:#ef5350}.stock .low{border-color:#f59e0b}.stock .normal{border-color:#22c55e}.stock .excess{border-color:#1d91d5}
-.stock [role=alert]{border-left:4px solid #ef5350;padding:10px;background:var(--bg)}
-.stock :deep(select),.stock :deep(input){max-width:100%;min-width:0}
-@media(max-width:440px){.stock :deep(button){font-size:13px;padding:8px;gap:4px}.stat{padding:9px}.stat strong{font-size:15px}}
+.stock .stock-row{display:flex;text-align:left;width:var(--size-100pct);gap:var(--size-12px);border:none;border-bottom:var(--size-1px) solid var(--line);border-radius:0;padding:var(--size-14px) var(--size-4px)}
+.panel,.stat{padding:var(--size-14px);background:var(--bg);border-radius:var(--size-14px)}
+.panel{margin:var(--size-12px) 0}
+.stat strong{font-size:var(--size-18px)}
+.stock :is(.empty,.critical,.low,.normal,.excess){border-left:var(--size-5px) solid;padding-left:var(--size-8px)}
+.stock .critical{border-color:var(--accent)}.stock .empty{border-color:var(--color-ef5350)}.stock .low{border-color:var(--color-f59e0b)}.stock .normal{border-color:var(--color-22c55e)}.stock .excess{border-color:var(--color-1d91d5)}
+.stock [role=alert]{border-left:var(--size-4px) solid var(--color-ef5350);padding:var(--size-10px);background:var(--bg)}
+.stock :deep(select),.stock :deep(input){max-width:var(--size-100pct);min-width:0}
+@media(max-width:var(--breakpoint-440)){.stock :deep(button){font-size:var(--size-13px);padding:var(--size-8px);gap:var(--size-4px)}.stat{padding:var(--size-9px)}.stat strong{font-size:var(--size-15px)}}
 </style>

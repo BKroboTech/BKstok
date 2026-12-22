@@ -3,7 +3,7 @@ on:
   workflow_call:
   pull_request:
   push:
-    branches: [develop, main]
+    branches: [develop, main, 'feature/**', 'fix/**']
 permissions:
   contents: read
 jobs:
@@ -47,6 +47,8 @@ jobs:
           composer validate --strict
           composer install --no-interaction --prefer-dist
           composer audit
+          php vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+          python3 tests/catalog_test.py
           find app config database routes tests -name "*.php" -print0 | xargs -0 -n1 php -l > /dev/null
           php artisan key:generate
           php artisan migrate --env=testing
@@ -58,10 +60,11 @@ jobs:
           npm run check
           npm run build
           php vendor/bin/phpunit
-          npx playwright install --with-deps chromium
+          npx playwright install --with-deps chromium webkit
           # Separate fixture databases keep login limits independent.
           npx playwright test --workers=1 --grep-invert 'Kalıcı cihaz|F5 korunur|Envanter paneli|TR EN DE'
           npx playwright test --workers=1 trust.spec.ts workspace.spec.ts languages.spec.ts
+          npx playwright test --config=playwright.mobile.config.ts --workers=1
   gitleaks:
     name: Gitleaks (full history)
     runs-on: ubuntu-latest

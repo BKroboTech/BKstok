@@ -16,7 +16,7 @@
   },
   "type": "module",
   "scripts": {
-    "build": "vite build",
+    "build": "node resources/offline.mjs && vite build",
     "check": "vue-tsc --noEmit",
     "dev": "vite"
   },

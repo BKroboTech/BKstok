@@ -61,7 +61,7 @@ final class DeviceTrust
         if ($id || ($opening && ! Auth::check() && $secret)) {
             $device = is_string($secret) ? DB::table('trusted_devices')
                 ->where('digest', hash('sha256', $secret))->first() : null;
-            $user = $device ? User::find($device->user_id) : null;
+            $user = $device ? User::query()->find($device->user_id) : null;
             if (! $user?->active || $user->must_change || $user->session_version !== (int) $device->version
                 || ($id && ($id !== (int) $device->id || Auth::id() !== $user->id))) {
                 Auth::logout();

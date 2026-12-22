@@ -48,6 +48,10 @@ Geçerli oturumda açık form korunur. Kurtarma kodları penceresi gizlenirken k
 3. Uygulamayı arka plana alın. Başka bir oturumdan erişimi kaldırıp geri dönün. Eski envanter ekranda kalmamalı. Ayrı bir denemede geçerli oturumla form korunmalı.
 4. Bağlantıyı kesin, uygulamayı yeniden açın ve sonra bağlantıyı geri getirin. Çıkış ve geri gezinme sonrasında özel kayıtlar görünmemeli.
 
+## Mobil tarayıcı denetimi
+
+`npx playwright install chromium webkit` sonrasında `npx playwright test --config=playwright.mobile.config.ts --workers=1` komutu iPhone 13 ve Pixel 7 profillerinde dil değişimini, oturum açmayı, veri adlarını ve dar ekran yerleşimini sınar. Testler yalnızca geçici SQLite verileri kullanır. Masaüstü Chromium paketi çevrimdışı ekranı üç dilde denetler. Fiziksel cihaz kabulü için yukarıdaki adımlar ayrıca uygulanır.
+
 ## Yayın öncesi açık kontroller
 
 Gerçek iPhone ve Android cihazlarda yükleme, simge, bağımsız açılış, kamera, QR, kilit ve uygulamalar arası geçiş doğrulanmadı. Canlı HTTPS, hosting sınırları, uzak CI, canlı ortama geri dönüş ve büyük veri yük testleri açık. Edge uygunluk kontrolü bir cihaza fiilen kurulum yapıldığı anlamına gelmez.

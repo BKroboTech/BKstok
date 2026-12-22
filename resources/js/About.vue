@@ -35,19 +35,19 @@ defineExpose({open:()=>dialog.value?.showModal()})
 </template>
 
 <style scoped>
-.about{margin:auto;width:min(390px,94vw);max-height:90dvh;overflow:auto;background:var(--card);color:var(--fg);padding:24px;border-radius:22px;border-top:4px solid #ff881c;box-shadow:0 22px 70px #06132655;text-align:center}
-.about::backdrop{background:#061326aa}
-.dismiss{position:absolute;right:8px;top:8px}
-.about img{margin:0 auto 10px}
-h2{font-size:22px;font-weight:600}
-p{margin:2px 0 12px}
-strong{display:inline-block;border-radius:24px;background:#0d70b0;color:white;font-size:13px;padding:5px 14px}
-.contact{margin:18px 0 12px;padding:14px 8px 4px;border-radius:14px;background:var(--bg)}
+.about{margin:auto;width:min(var(--size-390px),var(--size-94vw));max-height:var(--size-90dvh);overflow:auto;background:var(--card);color:var(--fg);padding:var(--size-24px);border-radius:var(--size-22px);border-top:var(--size-4px) solid var(--accent);box-shadow:0 var(--size-22px) var(--size-70px) var(--color-06132655);text-align:center}
+.about::backdrop{background:var(--color-061326aa)}
+.dismiss{position:absolute;right:var(--size-8px);top:var(--size-8px)}
+.about img{margin:0 auto var(--size-10px)}
+h2{font-size:var(--size-22px);font-weight:600}
+p{margin:var(--size-2px) 0 var(--size-12px)}
+strong{display:inline-block;border-radius:var(--size-24px);background:var(--primary);color:var(--color-white);font-size:var(--size-13px);padding:var(--size-5px) var(--size-14px)}
+.contact{margin:var(--size-18px) 0 var(--size-12px);padding:var(--size-14px) var(--size-8px) var(--size-4px);border-radius:var(--size-14px);background:var(--bg)}
 small,b{display:block}
-small{color:var(--muted);font-size:12px}
-a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-size:14px;color:light-dark(#075f9c,#88ceff);overflow-wrap:anywhere}
+small{color:var(--muted);font-size:var(--size-12px)}
+a{display:flex;align-items:center;justify-content:center;gap:var(--size-8px);min-height:var(--size-44px);font-size:var(--size-14px);color:light-dark(var(--color-075f9c),var(--color-88ceff));overflow-wrap:anywhere}
 a:hover{text-decoration:underline}
-.resource{justify-content:flex-start;border-bottom:1px solid var(--line);font-weight:600}
+.resource{justify-content:flex-start;border-bottom:var(--size-1px) solid var(--line);font-weight:600}
 .resource:last-child{border:0}
 .resource svg:last-child{margin-left:auto}
 </style>

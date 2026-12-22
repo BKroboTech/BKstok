@@ -27,5 +27,13 @@ with zipfile.ZipFile(archive) as package:
     assert package.testzip() is None
     assert package.read(archive.stem + '/VERSION').decode().strip() == version
     assert archive.stem + '/.env' not in package.namelist()
+    root = archive.stem + '/'
+    assert root + 'public/index.php' in package.namelist()
+    wrapper = root + 'deploy/public_html/index.php'
+    assert [n for n in package.namelist() if n.startswith(root + 'deploy/public_html/')
+            and not n.endswith('/')] == [wrapper]
+    assert package.read(wrapper).decode().splitlines() == [
+        '<?php', "require __DIR__.'/../public/index.php';"
+    ]
 body = (out / 'notes.md').read_text(encoding='utf8')
 assert body.strip() and '\n## ' not in body

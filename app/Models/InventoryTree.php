@@ -24,7 +24,7 @@ final class InventoryTree
     public static function ensure(bool $valid, string $message): void
     {
         if (! $valid) {
-            throw ValidationException::withMessages(['structure' => $message]);
+            throw ValidationException::withMessages(['structure' => __($message)]);
         }
     }
 

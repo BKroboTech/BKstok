@@ -12,7 +12,7 @@ final class ProductTable
     private static function check(bool $ok, string $message = 'Dosya yapısını kontrol edin.'): void
     {
         if (! $ok) {
-            throw ValidationException::withMessages(['file' => $message]);
+            throw ValidationException::withMessages(['file' => __($message)]);
         }
     }
 
@@ -28,7 +28,7 @@ final class ProductTable
             $rows = match ($format) {
                 'json' => self::json($raw),
                 'csv' => self::csv($raw),
-                default => throw ValidationException::withMessages(['file' => 'CSV, JSON veya XLSX seçin.']),
+                default => throw ValidationException::withMessages(['file' => __('CSV, JSON veya XLSX seçin.')]),
             };
         }
         self::check(count($rows) >= 2 && count($rows) <= 201, 'Başlık ve 1–200 ürün gerekir.');

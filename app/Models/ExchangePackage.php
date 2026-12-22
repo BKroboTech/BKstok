@@ -17,7 +17,7 @@ final class ExchangePackage
         try {
             $obj = json_decode($text, false, 20, JSON_THROW_ON_ERROR | JSON_BIGINT_AS_STRING);
         } catch (\JsonException) {
-            self::check(false);
+            $obj = null;
         }
         self::check(is_object($obj));
         foreach (['files', 'sources', 'attributes'] as $k) {

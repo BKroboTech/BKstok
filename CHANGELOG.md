@@ -2,7 +2,17 @@
 
 Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) esas alınır; proje [Semantik Sürümleme](https://semver.org/lang/tr/) kullanır. 0.33.1 ve öncesi sade madde listesidir.
 
-## [Yayımlanmadı]
+## [0.34.0] - 2026-12-22
+
+### Eklendi
+- Türkçe, İngilizce ve Almanca JSON sözlükleri, anahtar ve yer tutucu denetimi, çevrimdışı ekran testleri ve PHPStan analizi eklendi.
+- Zamanlanmış envanter yedekleri için isteğe bağlı, bütünlüğü doğrulanan SFTP kopyası eklendi.
+
+### Değişti
+- Arayüz renkleri ve ölçüleri ortak CSS değişkenlerine taşındı. CSV ve XLSX raporları seçilen dilde başlıklarla indirilebilir.
+
+### Güvenlik
+- league/commonmark 2.11.1 sürümüne güncellendi.
 
 ### Düzeltildi
 - Yayın işinde açıklamalı etiketin yerel kopyasının commit ile değiştirilmesi önlendi. Etiket hedefi ve main ucu ayrıca doğrulanır.

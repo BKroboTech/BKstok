@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {defaultColor} from './theme'
 import {tr,language} from './locale'
 
 import MediaPanel from './MediaPanel.vue'
@@ -73,7 +74,7 @@ function switchTab(value:boolean){
 function edit(row?:Row,parent_id:number|null=null){
   draft.value=row?JSON.parse(JSON.stringify(row)):{
     id:0,parent_id,name:'',position:0,path:'',depth:0,archived:false,kind:tr('Kutu'),
-    fields:[],color:'#0D70B0',icon:'Folder',tags:[]
+    fields:[],color:defaultColor(),icon:'Folder',tags:[]
   }
   if(draft.value)draft.value.fields??=[]
   message.value=''
@@ -213,14 +214,14 @@ async function save(action:string){
 </template>
 <style scoped>
 .structure{overflow-wrap:anywhere}
-.branch{display:flex;align-items:center;gap:5px}
+.branch{display:flex;align-items:center;gap:var(--size-5px)}
 .branch button[aria-expanded]{padding:0;border:none;color:var(--accent)}
 .branch .tree-row{min-width:0;flex:1}
-h1,h2{margin:10px 0 16px;font-weight:600}
-:deep(.field-panel){border-radius:16px;background:var(--bg);padding:14px}
-.structure .tree-row{display:flex;width:100%;padding:14px 10px;border:0;border-bottom:1px solid var(--line);border-radius:0}
+h1,h2{margin:var(--size-10px) 0 var(--size-16px);font-weight:600}
+:deep(.field-panel){border-radius:var(--size-16px);background:var(--bg);padding:var(--size-14px)}
+.structure .tree-row{display:flex;width:var(--size-100pct);padding:var(--size-14px) var(--size-10px);border:0;border-bottom:var(--size-1px) solid var(--line);border-radius:0}
 .tree-row small{display:block;color:var(--muted);font-weight:400}
 .structure .back{border:0;padding:0}
-.structure :is(input,select){min-width:0;max-width:100%}
-@media(max-width:440px){.structure button{font-size:13px;padding:8px;gap:4px}.structure button>svg{width:16px}}
+.structure :is(input,select){min-width:0;max-width:var(--size-100pct)}
+@media(max-width:var(--breakpoint-440)){.structure button{font-size:var(--size-13px);padding:var(--size-8px);gap:var(--size-4px)}.structure button>svg{width:var(--size-16px)}}
 </style>

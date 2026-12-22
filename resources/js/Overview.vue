@@ -31,7 +31,7 @@ const ring=computed(()=>{
   if(!total)return 'var(--edge)'
   const first=100*stats.value[2].n/total
   const second=first+100*stats.value[3].n/total
-  return 'conic-gradient(#22c55e '+first+'%,#f59e0b 0 '+second+'%,#ef5350 0)'
+  return 'conic-gradient(var(--stock-ready) '+first+'%,var(--stock-low) 0 '+second+'%,var(--stock-critical) 0)'
 })
 const searchBox=ref<HTMLInputElement>()
 const status=ref(''),place=ref(0),cards=ref(false),page=ref(0)

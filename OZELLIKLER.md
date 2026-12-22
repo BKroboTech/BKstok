@@ -18,7 +18,7 @@ Giriş ekranında veya sol menüde **Hakkında**, telefonda **Diğer → Hakkın
 
 ## Dil seçimi
 
-Üst menüde TR, EN veya DE seçin. Tercih tarayıcıya özeldir. Ürün adları, kategori adları ve notlar özgün dilinde kalır. Sunucu mesajları, dosya çıktıları ve çevrimdışı ekran Türkçe metin içerebilir.
+Üst menüde TR, EN veya DE seçin. Tercih tarayıcıya özeldir. Ürün adları, kategori adları ve notlar özgün dilinde kalır. Çevrimdışı ekran ile CSV ve XLSX rapor başlıkları seçilen dili kullanır. JSON alan adları sabittir. Bazı sunucu ve yönetim mesajları Türkçe kalabilir.
 
 ## Günlük kullanım
 

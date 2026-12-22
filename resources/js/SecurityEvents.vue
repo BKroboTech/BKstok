@@ -35,9 +35,9 @@ const labels:Record<string,string>={
 </template>
 <style scoped>
 .security-events{min-width:0;overflow-wrap:anywhere}
-ol{max-height:400px;overflow:auto}
-li{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:10px 0;border-top:1px solid var(--edge);font-size:14px}
-small{width:100%;color:var(--muted)}
-span{display:flex;align-items:center;gap:4px;font-weight:600;font-size:12px;color:var(--accent)}
-.failure{color:light-dark(#a21b1b,#ffaaaa)}
+ol{max-height:var(--size-400px);overflow:auto}
+li{display:flex;align-items:center;flex-wrap:wrap;gap:var(--size-4px) var(--size-10px);padding:var(--size-10px) 0;border-top:var(--size-1px) solid var(--edge);font-size:var(--size-14px)}
+small{width:var(--size-100pct);color:var(--muted)}
+span{display:flex;align-items:center;gap:var(--size-4px);font-weight:600;font-size:var(--size-12px);color:var(--accent)}
+.failure{color:light-dark(var(--color-a21b1b),var(--color-ffaaaa))}
 </style>

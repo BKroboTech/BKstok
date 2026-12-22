@@ -59,7 +59,7 @@ async function logout(){
 }
 window.addEventListener('offline',()=>{offline.value=true})
 window.addEventListener('online',()=>{if(offline.value)reload()})
-const lightLabel={tr:'Açık',en:'Light',de:'Hell'}[language]
+const lightLabel=tr('ui.Açık')
 const themes = [{name:'Sistem',icon:Monitor},{name:'Açık',icon:Sun},{name:'Koyu',icon:Moon}]
 const theme = ref(localStorage.getItem('bk-theme') || 'Sistem')
 function select(name:string) {
@@ -202,7 +202,7 @@ async function login(event:Event){
     <div class="wide profile"><b>{{user.slice(0,2).toLocaleUpperCase('tr')}}</b><div>{{user}}<small>{{labels[current.role]}}</small></div></div>
     <button class="mobile" :aria-expanded="more" @click="more=!more"><Ellipsis/><span>{{ tr('Diğer') }}</span></button>
   </nav>
-  <main class="mx-auto px-4 pb-12" :class="user?'max-w-3xl':'max-w-[460px]'">
+  <main class="mx-auto px-4 pb-12" :class="user?'max-w-3xl':'max-w-[var(--login-width)]'">
     <section v-if="offline">
       <h1>{{ tr('Bağlantı yok') }}</h1>
       <p>{{ tr('Envanter erişimi durduruldu. Yeniden bağlandığınızda oturum kontrol edilecek.') }}</p>
@@ -236,7 +236,7 @@ async function login(event:Event){
         </template>
         <label v-else>{{ tr('İki aşamalı doğrulama kodu (etkinse)') }}<span><input name="code" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code"></span></label>
         <div v-if="!recovering" class="grid gap-2">
-          <label class="flex items-center gap-2"><input v-model="trust" type="checkbox" name="trust" value="1" style="width:1.1rem;height:1.1rem">{{ tr('Bu cihaza güven') }}</label>
+          <label class="flex items-center gap-2"><input v-model="trust" type="checkbox" name="trust" value="1" style="width:var(--check-size);height:var(--check-size)">{{ tr('Bu cihaza güven') }}</label>
           <label v-if="trust">{{ tr('Cihaz adı') }}<input name="device_label" required maxlength="64" pattern=".*\S.*" :placeholder="tr('Örn. Ev bilgisayarım')"></label>
           <small>{{trust?tr('Bu tarayıcıda parola ve doğrulama kodu sorulmaz. Ortak cihazlarda seçmeyin.'):tr('Yeni açılışta parola gerekir. Aynı sekmede yenileme oturumu korur.')}}</small>
         </div>
