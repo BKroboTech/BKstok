@@ -91,6 +91,9 @@ final class VaultController
                     abort_unless($file && $file->isValid() && $file->getSize() <= InventoryVault::LIMIT, 422);
                     $in = fopen($file->getRealPath(), 'rb');
                 } else {
+                    if (! isset($path)) {
+                        abort(422);
+                    }
                     $in = $disk->readStream($path);
                 }
                 abort_unless(is_resource($in), 422);

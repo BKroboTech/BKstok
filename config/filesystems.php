@@ -30,6 +30,21 @@ return [
 
     'disks' => [
 
+        'vault_remote' => [
+            'driver' => 'sftp',
+            'host' => env('BKSTOK_SFTP_HOST'),
+            'port' => (int) env('BKSTOK_SFTP_PORT', 22),
+            'username' => env('BKSTOK_SFTP_USER'),
+            'privateKey' => env('BKSTOK_SFTP_KEY_FILE'),
+            'hostFingerprint' => env('BKSTOK_SFTP_FINGERPRINT'),
+            'root' => env('BKSTOK_SFTP_ROOT', 'bkstok'),
+            'visibility' => 'private',
+            'directory_visibility' => 'private',
+            'throw' => true,
+            'timeout' => 15,
+            'maxTries' => 2,
+        ],
+
         'local' => [
             'driver' => 'local',
             'root' => env('APP_ENV')==='local' && env('DB_CONNECTION')==='sqlite' ? env('MEDIA_TEST_ROOT',storage_path('app/private')) : storage_path('app/private'),

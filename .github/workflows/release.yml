@@ -15,12 +15,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # Fetch by commit so checkout cannot remap an annotated tag to its commit.
+          ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - run: |
-          test "$(git cat-file -t "refs/tags/$GITHUB_REF_NAME")" = tag
-          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
-          python3 .github/release.py "$GITHUB_REF_NAME"
+      - name: Validate release refs and build archive
+        run: python3 .github/release.py "$GITHUB_REF_NAME" --verify-refs
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |

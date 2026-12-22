@@ -1,19 +1,18 @@
 <script setup lang="ts">
 import FilePicker from "./FilePicker.vue"
 import {ref,reactive} from 'vue'
-import {language} from './locale'
+import {tr as t} from './locale'
 import {api} from './api'
 
 const props=defineProps<{path:string}>()
 const emit=defineEmits<{inspect:[string]}>()
-const t=(tr:string,en:string,de:string)=>({tr,en,de})[language]
 const fields={
- name:t('Ürün adı','Product name','Produktname'),barcode:t('Barkod','Barcode','Barcode'),
- category:t('Kategori yolu','Category path','Kategoriepfad'),brand:t('Marka','Brand','Marke'),model:t('Model','Model','Modell'),
- isbn:'ISBN',author:t('Yazar','Author','Autor'),publisher:t('Yayınevi','Publisher','Verlag'),
- publication_year:t('Basım yılı','Publication year','Erscheinungsjahr'),edition:t('Baskı','Edition','Auflage'),
- page_count:t('Sayfa sayısı','Page count','Seitenzahl'),language:t('Dil','Language','Sprache'),series:t('Seri','Series','Reihe'),
- description:t('Açıklama','Description','Beschreibung'),tags:t('Etiketler','Tags','Schlagwörter')
+ name:t('Ürün adı'),barcode:t('Barkod'),
+ category:t('Kategori yolu'),brand:t('Marka'),model:t('Model'),
+ isbn:'ISBN',author:t('Yazar'),publisher:t('Yayınevi'),
+ publication_year:t('Basım yılı'),edition:t('Baskı'),
+ page_count:t('ui.Sayfa sayısı'),language:t('Dil'),series:t('ui.Seri'),
+ description:t('Açıklama'),tags:t('ui.Etiketler')
 }
 const values=reactive<Record<string,string>>({})
 const code=ref(''),paste=ref(''),busy=ref(false),note=ref(''),confirmed=ref(false),files=ref<File[]>([])
@@ -36,7 +35,7 @@ function parse(raw:string){
 async function run(job:()=>Promise<void>){
  if(busy.value)return
  busy.value=true;note.value=''
- try{await job()}catch{note.value=t('İşlem tamamlanamadı. Bilgileri elle girebilirsin.','Could not complete. Enter details manually.','Manuelle Eingabe möglich.')}
+ try{await job()}catch{note.value=t('İşlem tamamlanamadı. Bilgileri elle girebilirsin.')}
  finally{busy.value=false}
 }
 async function lookup(){
@@ -44,7 +43,7 @@ async function lookup(){
  try{
   populate(await api(props.path,'POST',{action:'lookup',isbn,consent:true}))
   note.value='Open Library · '+isbn
- }catch(e){note.value=(e as Error).message+' '+t('ISBN’yi kontrol et veya bilgileri elle gir.','Check ISBN or enter manually.','ISBN prüfen oder manuell eingeben.')}
+ }catch(e){note.value=(e as Error).message+' '+t('ISBN’yi kontrol et veya bilgileri elle gir.')}
 }
 async function scan(input:HTMLInputElement){
  const f=input.files?.[0];input.value=''
@@ -64,7 +63,7 @@ async function analyze(){
  const model=(window as any).LanguageModel
  const opts={expectedInputs:[{type:'text',languages:['en']},{type:'image'}],expectedOutputs:[{type:'text',languages:['en']}]}
  if(!model||await model.availability(opts)!=='available'){
-  note.value=t('Cihazda hazır görsel model bulunamadı. ISBN veya ChatGPT seçeneğini kullan.','No local vision model. Use ISBN or ChatGPT.','Kein lokales Bildmodell. ISBN oder ChatGPT verwenden.')
+  note.value=t('Cihazda hazır görsel model bulunamadı. ISBN veya ChatGPT seçeneğini kullan.')
   return
  }
  const session=await model.create(opts)
@@ -91,34 +90,34 @@ async function pack(download:boolean){
 </script>
 <template>
 <section class="record free-import">
-<h2>{{t('Ücretsiz ürün asistanı','Free product assistant','Kostenloser Produktassistent')}}</h2>
+<h2>{{t('Ücretsiz ürün asistanı')}}</h2>
 <fieldset :disabled="busy" class="grid gap-3 min-w-0">
 <label>ISBN / {{fields.barcode}}<input v-model="code" @input="values.barcode=code.trim();confirmed=false" maxlength="24" placeholder="978…"></label>
-<label>{{t('Barkod fotoğrafı','Barcode photo','Barcodefoto')}}<FilePicker kind="barcode"><input :aria-label="t('Barkod fotoğrafı','Barcode photo','Barcodefoto')" type="file" accept="image/*" @change="run(()=>scan($event.target as HTMLInputElement))"></FilePicker></label>
-<small>{{t('Sorguda yalnız ISBN gönderilir. Yeni sonuç aşağıdaki formu değiştirir.','Only ISBN is sent. New results replace the form.','Nur ISBN wird gesendet. Ergebnisse ersetzen das Formular.')}}</small>
-<button type="button" :disabled="!code" @click="run(lookup)">{{t('ISBN ile Open Library’de ara','Search Open Library by ISBN','ISBN bei Open Library suchen')}}</button>
-<details><summary>{{t('Cihazda fotoğraf analizi','On-device vision','Lokale Bildanalyse')}}</summary>
-<label>{{t('1–3 fotoğraf · desteklenen cihazlarda','1–3 photos · supported devices','1–3 Fotos · unterstützte Geräte')}}<FilePicker kind="image"><input :aria-label="t('1–3 fotoğraf · desteklenen cihazlarda','1–3 photos · supported devices','1–3 Fotos · unterstützte Geräte')" type="file" multiple accept="image/*" @change="files=Array.from(($event.target as HTMLInputElement).files||[])"></FilePicker></label>
-<button type="button" :disabled="!files.length||files.length>3" @click="run(analyze)">{{t('Cihazda analiz et','Analyze locally','Lokal analysieren')}}</button></details>
+<label>{{t('Barkod fotoğrafı')}}<FilePicker kind="barcode"><input :aria-label="t('Barkod fotoğrafı')" type="file" accept="image/*" @change="run(()=>scan($event.target as HTMLInputElement))"></FilePicker></label>
+<small>{{t('Sorguda yalnız ISBN gönderilir. Yeni sonuç aşağıdaki formu değiştirir.')}}</small>
+<button type="button" :disabled="!code" @click="run(lookup)">{{t('ISBN ile Open Library’de ara')}}</button>
+<details><summary>{{t('Cihazda fotoğraf analizi')}}</summary>
+<label>{{t('1–3 fotoğraf · desteklenen cihazlarda')}}<FilePicker kind="image"><input :aria-label="t('1–3 fotoğraf · desteklenen cihazlarda')" type="file" multiple accept="image/*" @change="files=Array.from(($event.target as HTMLInputElement).files||[])"></FilePicker></label>
+<button type="button" :disabled="!files.length||files.length>3" @click="run(analyze)">{{t('Cihazda analiz et')}}</button></details>
 <details><summary>ChatGPT · JSON</summary>
-<p>{{t('Sorguyu fotoğraflarla birlikte ChatGPT’ye gönder. JSON yanıtını aşağıya yapıştır.','Send prompt with photos in ChatGPT. Paste JSON below.','Anfrage mit Fotos an ChatGPT senden. JSON unten einfügen.')}}</p>
+<p>{{t('Sorguyu fotoğraflarla birlikte ChatGPT’ye gönder. JSON yanıtını aşağıya yapıştır.')}}</p>
 <textarea readonly :value="prompt" aria-label="Prompt"></textarea>
-<button type="button" @click="run(copyPrompt)">{{t('Sorguyu kopyala','Copy prompt','Anfrage kopieren')}}</button>
+<button type="button" @click="run(copyPrompt)">{{t('Sorguyu kopyala')}}</button>
 <textarea v-model="paste" aria-label="JSON" maxlength="16000"></textarea>
-<button type="button" @click="run(async()=>parse(paste))">{{t('Formu doldur','Fill form','Formular ausfüllen')}}</button></details>
-<p role="status" v-if="busy||note">{{busy?t('İşleniyor…','Working…','Verarbeitung…'):note}}</p>
-<details :open="!!values.name||!!values.barcode"><summary>{{t('Kontrol et veya elle gir','Review or enter manually','Prüfen oder manuell eingeben')}}</summary>
+<button type="button" @click="run(async()=>parse(paste))">{{t('Formu doldur')}}</button></details>
+<p role="status" v-if="busy||note">{{busy?t('İşleniyor…'):note}}</p>
+<details :open="!!values.name||!!values.barcode"><summary>{{t('Kontrol et veya elle gir')}}</summary>
 <div class="grid gap-2 sm:grid-cols-2">
 <label v-for="(label,k) in fields" :key="k">{{label}}<input v-model="values[k]" @input="confirmed=false" :maxlength="['description','tags'].includes(k)?450:180"></label>
 </div>
-<label><input type="checkbox" v-model="confirmed">{{t('Alanları kontrol ettim ve doğruladım.','I verified the fields.','Angaben geprüft und bestätigt.')}}</label>
-<button type="button" class="primary" :disabled="!confirmed||!values.name" @click="run(()=>pack(false))">{{t('İncelemeye aktar','Send for review','Zur Prüfung senden')}}</button>
-<button type="button" :disabled="!confirmed||!values.name" @click="run(()=>pack(true))">{{t('Paketi indir','Download package','Paket herunterladen')}} (.bkstok)</button>
+<label><input type="checkbox" v-model="confirmed">{{t('Alanları kontrol ettim ve doğruladım.')}}</label>
+<button type="button" class="primary" :disabled="!confirmed||!values.name" @click="run(()=>pack(false))">{{t('İncelemeye aktar')}}</button>
+<button type="button" :disabled="!confirmed||!values.name" @click="run(()=>pack(true))">{{t('Paketi indir')}} (.bkstok)</button>
 </details>
 </fieldset>
 </section>
 </template>
 <style scoped>
-.free-import,.free-import :is(input,button,textarea,label,details){max-width:100%;min-width:0;overflow-wrap:anywhere}
-textarea{display:block;width:100%;min-height:6rem}
+.free-import,.free-import :is(input,button,textarea,label,details){max-width:var(--size-100pct);min-width:0;overflow-wrap:anywhere}
+textarea{display:block;width:var(--size-100pct);min-height:var(--size-6rem)}
 </style>

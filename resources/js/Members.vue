@@ -108,6 +108,6 @@ async function save(action:string,form?:HTMLFormElement,device?:number){
 </div>
 </template>
 <style scoped>
-td,th{padding:9px 12px;border-bottom:1px solid var(--edge);white-space:nowrap}
+td,th{padding:var(--size-9px) var(--size-12px);border-bottom:var(--size-1px) solid var(--edge);white-space:nowrap}
 thead th{background:var(--soft)}
 </style>

@@ -145,5 +145,5 @@ async function submit(cancel=false){
 </section>
 </template>
 <style scoped>
-.review{overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}.review :is(label,input,button,select){max-width:100%;min-width:0;white-space:normal}
+.review{overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}.review :is(label,input,button,select){max-width:var(--size-100pct);min-width:0;white-space:normal}
 </style>

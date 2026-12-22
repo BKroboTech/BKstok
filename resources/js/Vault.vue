@@ -116,5 +116,5 @@ async function run(e:Event){
 </section>
 </template>
 <style scoped>
-.vault,.vault fieldset{grid-template-columns:minmax(0,1fr)}.vault :is(input,select,label,button,fieldset){min-width:0;max-width:100%;white-space:normal}
+.vault,.vault fieldset{grid-template-columns:minmax(0,1fr)}.vault :is(input,select,label,button,fieldset){min-width:0;max-width:var(--size-100pct);white-space:normal}
 </style>

@@ -1,5 +1,5 @@
 
-import {tr} from './locale'
+import {tr,language} from './locale'
 import {createApp} from 'vue'
 import '@fontsource/poppins/latin-ext-400.css'
 import '@fontsource/poppins/latin-400.css'
@@ -32,7 +32,7 @@ if(root.dataset.pending==='1'){
 createApp(App, {token: root.dataset.token, user: root.dataset.user,locked: root.dataset.locked==='1',mustChange: root.dataset.change==='1'}).mount(root)
 
 if(import.meta.env.PROD && window.isSecureContext && 'serviceWorker' in navigator){
-  navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'}).catch(()=>{
+  navigator.serviceWorker.register('/sw.js?lang='+language,{scope:'/',updateViaCache:'none'}).catch(()=>{
     console.warn(tr('BKstok çevrimdışı bağlantı ekranı etkinleştirilemedi.'))
   })
 }

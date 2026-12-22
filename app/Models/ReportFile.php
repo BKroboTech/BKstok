@@ -13,6 +13,9 @@ final class ReportFile
             return response()->json($rows, 200, $headers);
         }
         $table = [array_keys($rows[0] ?? ['code' => '', 'name' => '', 'category' => '', 'unit' => '', 'available' => '', 'reserved' => '', 'loaned' => '', 'faulty' => '', 'owned' => '', 'physical' => ''])];
+        if (request()->has('lang')) {
+            $table[0] = array_map(fn ($column) => __('report.'.$column), $table[0]);
+        }
         foreach ($rows as $row) {
             $table[] = array_values($row);
         }

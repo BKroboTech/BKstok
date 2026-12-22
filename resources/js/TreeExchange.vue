@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import {defaultColor} from './theme'
 import FilePicker from "./FilePicker.vue"
 import {computed,onMounted,ref,watch} from 'vue'
 import {tr} from './locale'
@@ -47,7 +48,7 @@ function make(){
         let row=index.get(key)
         if(!row){
           if(result.length>=1000)throw Error(tr('En fazla 1000 satır.'))
-          row={Ref:'N'+(result.length+1),Parent:up,Name:name,Position:String(result.length+1),Color:'#0D70B0',Icon:'Folder',Tags:'[]',Fields:depth?'[]':JSON.stringify(fields.value),Revision:''}
+          row={Ref:'N'+(result.length+1),Parent:up,Name:name,Position:String(result.length+1),Color:defaultColor(),Icon:'Folder',Tags:'[]',Fields:depth?'[]':JSON.stringify(fields.value),Revision:''}
           index.set(key,row);result.push(row)
         }else if(!depth&&row.Revision&&fields.value.length&&!result.includes(row)){
           const prior:Field[]=JSON.parse(row.Fields)
@@ -120,7 +121,7 @@ async function read(e:Event){
         row[k]=String(row[k]).trim()
       }
       row.Position||='0'
-      if(props.cat){row.Fields||='[]';row.Tags||='[]';row.Color||='#0D70B0';row.Icon||='Folder'}
+      if(props.cat){row.Fields||='[]';row.Tags||='[]';row.Color||=defaultColor();row.Icon||='Folder'}
     }
     filename.value=file.name;lines.value=data
   }catch(e){error.value=(e as Error).message}
@@ -212,14 +213,14 @@ async function save(){
 </div>
 </template>
 <style scoped>
-.exchange,.exchange fieldset{display:grid;gap:14px;min-width:0;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
-.exchange h2{font-size:1.3rem;font-weight:700}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.exchange button,.actions label{border:1px solid var(--line);border-radius:12px;padding:10px;justify-content:center;min-height:44px}
-.exchange textarea,.exchange select{width:100%;min-width:0}
-.exchange ol{max-height:40dvh;overflow:auto}
-.exchange li{border-bottom:1px solid var(--line);padding:8px}
+.exchange,.exchange fieldset{display:grid;gap:var(--size-14px);min-width:0;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+.exchange h2{font-size:var(--size-1_3rem);font-weight:700}
+.actions{display:flex;gap:var(--size-8px);flex-wrap:wrap}
+.exchange button,.actions label{border:var(--size-1px) solid var(--line);border-radius:var(--size-12px);padding:var(--size-10px);justify-content:center;min-height:var(--size-44px)}
+.exchange textarea,.exchange select{width:var(--size-100pct);min-width:0}
+.exchange ol{max-height:var(--size-40dvh);overflow:auto}
+.exchange li{border-bottom:var(--size-1px) solid var(--line);padding:var(--size-8px)}
 .exchange summary{cursor:pointer;font-weight:600}
-.exchange p{font-size:.9rem;color:var(--muted)}
-.exchange [role=alert]{border-left:3px solid #f7821b;padding-left:12px}
+.exchange p{font-size:var(--size-_9rem);color:var(--muted)}
+.exchange [role=alert]{border-left:var(--size-3px) solid var(--color-f7821b);padding-left:var(--size-12px)}
 </style>

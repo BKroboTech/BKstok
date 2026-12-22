@@ -115,5 +115,5 @@ async function feature(id:string){
 </section>
 </template>
 <style scoped>
-.media{overflow-wrap:anywhere}.media :is(input,select,fieldset,label,button){min-width:0;max-width:100%}.media summary,.media a{cursor:pointer;text-decoration:underline}
+.media{overflow-wrap:anywhere}.media :is(input,select,fieldset,label,button){min-width:0;max-width:var(--size-100pct)}.media summary,.media a{cursor:pointer;text-decoration:underline}
 </style>

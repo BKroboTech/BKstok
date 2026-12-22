@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {tr} from './locale'
+import {tr,language} from './locale'
 
 import {ref,onMounted} from 'vue'
 import Vault from './Vault.vue'
@@ -14,7 +14,7 @@ const revision=ref(0),vault=ref(false),data=ref<Summary>(),category=ref(''),busy
 function url(format?:string){
  const params=new URLSearchParams()
  if(category.value)params.set('category',category.value)
- if(format)params.set('format',format)
+ if(format){params.set('format',format);params.set('lang',language)}
  return props.path+'/reports?'+params
 }
 async function load(){
@@ -63,6 +63,6 @@ onMounted(load)
 </section>
 </template>
 <style scoped>
-.report{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}.report article{padding:14px;border:1px solid var(--line);border-radius:14px;break-inside:avoid}.report dt,small{font-size:12px;color:var(--muted)}.report dd{font-weight:600}.report select{max-width:100%}
-@media print{.controls,:global(header),:global(form[action="/logout"]){display:none!important}.report,.report *{color:black!important;background:white!important}}
+.report{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}.report article{padding:var(--size-14px);border:var(--size-1px) solid var(--line);border-radius:var(--size-14px);break-inside:avoid}.report dt,small{font-size:var(--size-12px);color:var(--muted)}.report dd{font-weight:600}.report select{max-width:var(--size-100pct)}
+@media print{.controls,:global(header),:global(form[action="/logout"]){display:none!important}.report,.report *{color:var(--color-black)!important;background:var(--color-white)!important}}
 </style>

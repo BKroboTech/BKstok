@@ -87,7 +87,7 @@ class AccountController
         $request->validate(['trust'=>'sometimes|boolean','device_label'=>'required_if:trust,1|nullable|string|max:64']);
         $at = (int) (microtime(true) * 1000000);
         $user = DB::transaction(function () use ($request, $fields) {
-            $user = User::where('username', $fields['username'])->lockForUpdate()->first();
+            $user = User::query()->where('username', $fields['username'])->lockForUpdate()->first();
             $request->attributes->set('event_owner', $user?->id);
             $valid = Hash::check($fields['password'], $user?->password ?? '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
             abort_unless($user?->active && $valid, 401);
@@ -124,7 +124,7 @@ class AccountController
     {
         $data = $request->validate(['email' => 'required|email', 'token' => 'required|string', 'password' => self::passwordRules()]);
         $result = DB::transaction(function () use ($data, $request) {
-            User::where('email', $data['email'])->lockForUpdate()->first();
+            User::query()->where('email', $data['email'])->lockForUpdate()->first();
 
             return Password::reset($data, function (User $user, string $password) use ($request) {
                 $request->attributes->set('event_owner', $user->id);
@@ -183,7 +183,7 @@ class AccountController
         }
 
         return DB::transaction(function () use ($action, $request, $session) {
-            $user = User::lockForUpdate()->findOrFail($request->user()->id);
+            $user = User::query()->lockForUpdate()->findOrFail($request->user()->id);
             abort_unless($user->active && $user->session_version === $session->get('version', 0), 401);
             $request->validate(['current_password' => 'required|string|max:255']);
             abort_unless(Hash::check($request->current_password, $user->password), 403);
