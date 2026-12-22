@@ -52,3 +52,9 @@ v0.26 ile yalıtılmış deneme her stok bakiyesi için aynı arşivde ürün ve
 VaultIntegrityTest sınırlı bir SQLite şemasıyla şifreli arşiv üretir. Geçerli yedeği, başka envanterdeki konumu, farklı ürüne bağlı cihazı ve negatif miktarı sınar. Bu test tam sistem kurtarmasını kapsamaz.
 
 tests/Feature/ReportTest.php para birimi ayrımı, fiyat seçimi, dosya biçimleri, yetkiler ve geri yüklemeyi sınar. tests/browser/products.spec.ts kategori filtresi, arşiv oluşturma ve yalıtılmış denemeyi yerel Edge üzerinde yapay verilerle çalıştırır.
+
+## Şifreli SFTP kopyası
+
+[Kurulum ayarlarını](INSTALL.md#sftp) yalnız bağımsız ve erişimi kısıtlanmış bir sunucu için tanımlayın. Uzak kopya varsayılan olarak kapalıdır. Zamanlayıcı ilgili plan için etkin yönetici üyeliğini ve duraklatma durumunu yeniden kontrol eder. Saklama süresi dolmamış otomatik envanter arşivlerini çalışma alanı ve envanter bazında ayrı dizinlere kopyalar. Anahtar ve parola gönderilmez. Geçici dosya geri okunarak SHA-256 doğrulanır ve ardından son adına taşınır. Mevcut dosya farklıysa üzerine yazılmaz. Komut hata döndürür. Sonraki çalıştırma eksik kopyaları yeniden dener. Süresi geçen uzak dosyaların yönetimi sunucu yöneticisine aittir.
+
+Bu işlem tam sistem arşivi oluşturmaz. Veri hacmi ve zamanlama için tüm etkin arşivlerin geri okunacağı hesaba katılmalıdır. Uzak geri yükleme tatbikatı yapılmadan bağımsız yedek doğrulanmış sayılmaz.
